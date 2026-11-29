@@ -18,7 +18,7 @@ Audiorium は、VRChat のワールドに配置する音響・演出コンソー
 
 ユーザーがワールド内で操作するコンソールです。[コンソールの操作](../console/operation.md)で説明します。
 
-![AudioriumSetup の Inspector。スピーカーの節を開いた状態](/img/setup/speakers.png "full")
+![AudioriumSetup の Inspector。スピーカーセクションを開いた状態](/img/setup/speakers.png "full")
 
 ワールド制作者が Unity で使う、`AudioriumSetup` の Inspector です。[セットアップ](../setup/video-player.md)の各ページで説明します。
 
@@ -28,7 +28,7 @@ Audiorium は、VRChat のワールドに配置する音響・演出コンソー
 
 | 機能 | 詳細 |
 | --- | --- |
-| 動画の音を、前方・横と後方・上方のスピーカーから鳴らす | [スピーカー](../setup/speakers.md) |
+| 動画の音を前方・側方・後方・上方のスピーカーから鳴らす | [スピーカー](../setup/speakers.md) |
 | 音の響きをプリセットで切り替える | [Sound Mode](../setup/sound-mode.md) |
 | スピーカーごとに EQ・Reverb・音量を調整する | [コンソールの操作](../console/operation.md#speaker-eq) |
 | コンソールの配色と台を選択する | [Audiorium コンソール](../setup/console.md) |

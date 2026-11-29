@@ -2,86 +2,75 @@
 title: コンソールの操作
 sidebar_label: コンソールの操作
 sidebar_position: 1
-description: コンソールの各タブの表示条件と操作、反映される範囲、操作権限
+description: コンソールの各タブの表示条件、反映範囲、操作権限と主な機能
 ---
 
 # コンソールの操作
 
 ワールド内のコンソールに表示されるタブは、ワールドの設定によって変わります。
 
-| タブ | 反映される範囲 | 操作権限 | 表示条件 |
+| タブ | 反映範囲 | 操作権限 | 表示条件 |
 | --- | --- | --- | --- |
 | Sound Mode | ワールド全体（GLOBAL） | 必要 | 常に表示 |
 | Speaker EQ | ワールド全体（GLOBAL） | 必要 | 常に表示 |
-| Live | ワールド全体（GLOBAL） | 必要 | 照明システムが有効化されている |
+| Live | ワールド全体（GLOBAL） | 必要 | 照明システムが有効 |
 | Effects | 操作したユーザーの画面のみ（LOCAL） | 不要 | 「Effects を有効化」がオン |
 
-操作できるユーザーは、`AudioriumSetup` の Inspector の [詳細](../setup/advanced.md#操作権限) で設定します。FX Bypass・Reverb・プリセットは、ワールドに置いたスイッチからも切り替えられます（[スイッチから操作する](../setup/switches.md)）。
+操作権限は [詳細](../setup/advanced.md#操作権限) で設定します。FX Bypass・Reverb・プリセットはワールド内のスイッチからも切り替えられます（[スイッチから操作する](../setup/switches.md)）。
 
 ## Sound Mode
 
-音の響きのプリセットを切り替えます。
+音の響きのプリセットと残響（Reverb）を切り替えます。
 
 ![コンソールの Sound Mode タブ](/img/console/sound.webp)
 
-| 項目 | 内容 |
-| --- | --- |
-| PRESETS | ワールド制作者が用意したプリセット |
-| Slot A・B・C | ユーザーが調整した音の保存枠。「保存」または「上書き」を押し、確認画面で確定します。保存済みの枠を押すと、その音をワールド全体に反映します。保存した内容は保存したユーザーだけが呼び出せ、次に入室したときも残ります |
-| CURRENT STATE | 今のプリセットと Reverb の種類 |
-| REVERB | Reverb の種類（Room・Hall・Cathedral・Off）と、Wet、Reverb Level、Decay、HF Decay、Pre-Delay |
+- **PRESETS**：ワールド制作者が用意した 5 つのプリセットを切り替えます。
+- **Slot A・B・C**：調整した音を保存・呼び出しできる枠です。呼び出すとワールド全体に反映されます。保存内容は保存したユーザー本人だけが利用でき、次回入室時も残ります。
+- **REVERB**：種類（Room・Hall・Cathedral・Off）と、Wet・Reverb Level・Decay・HF Decay・Pre-Delay を調整します。
 
 ## Speaker EQ
 
-スピーカーごとに EQ・Reverb・音量を調整します。
+スピーカーごとに EQ（LOW CUT / HIGH CUT / Q）・REVERB・VOLUME を調整します。MASTER では全体のフィルター（FILTER）と、EQ の一時無効化（EQ Bypass）を操作できます。
 
 ![コンソールの Speaker EQ タブ](/img/console/speaker-eq.webp)
 
-| 項目 | 内容 |
-| --- | --- |
-| SPEAKERS | 調整するスピーカーの選択 |
-| グラフ | 選択したスピーカーの周波数特性 |
-| LOW CUT・HIGH CUT・LOW Q・HIGH Q | カットする周波数と傾きの鋭さ |
-| VOLUME・REVERB | 音量と、Reverb へ送る量 |
-| MASTER | FILTER（全体のローカット・ハイカット）と、EQ Bypass（EQ を一時的に無効にする） |
-
 ## Live
 
-照明の色、パターン、速さ、キューを操作します。別売またはフルセットに含まれる [照明システム](../setup/lights.md) を配置すると表示されます。
+別売またはフルセットに含まれる [照明システム](../setup/lights.md) を配置すると表示されます。
 
 ![コンソールの Live タブ](/img/console/live.webp)
 
 | 項目 | 内容 |
 | --- | --- |
-| SOUND | 全体の音のフィルターと、押している間だけ低音（Low）・全体（Kill）・高音（High）を切る操作 |
-| LIGHTS | 照明の色。カラーホイールと、Auto・White・Ice・Blue・Amber・Magenta・Red |
-| PATTERN | 照明の型（Auto と 7 つの型）、SPEED、MODE。型の名前は MODE によって変わります |
-| CUE | Blinder・Wash・Blackout・Strobe。押している間だけ有効です（カードの Hold の表示） |
+| SOUND | 全体の音フィルターと、押している間だけ低音（Low）・全体（Kill）・高音（High）を切る操作 |
+| LIGHTS | 照明の色（カラーホイール、Auto とプリセット 6 色） |
+| PATTERN | 照明パターン（Auto と 7 種類）、SPEED、MODE（パターン名は MODE により変化） |
+| CUE | Blinder・Wash・Blackout・Strobe（押している間だけ有効） |
 
 ### MODE A と MODE B
 
-照明の動き方を 2 通りから選びます。デフォルトは MODE B です。
+照明の動き方を 2 通りから選択します（デフォルト：MODE B）。
 
-| MODE | 動き方 | 型 |
+| MODE | 動き方 | パターン |
 | --- | --- | --- |
-| MODE A | 灯体を型の形に向けたまま、曲のキックに合わせて、点く灯体の組を切り替えます。曲が流れていないときは切り替えません | Fan・Cross・Tent・Flow・Checker・Swing・Pillar |
-| MODE B | ムービングライトが首を振って、型の形を描きます。動きの速さは SPEED で変えます | Fan・Cross・Tent・Wave・Circle・Sweep・Pillar |
+| MODE A | 灯体を各パターンの向きに固定したまま、曲のキックに合わせて点灯する灯体の組み合わせを切り替え（無音時は切り替えなし） | Fan・Cross・Tent・Flow・Checker・Swing・Pillar |
+| MODE B | ムービングライトが首を振って各パターンの軌跡を描画（速さは SPEED で変更） | Fan・Cross・Tent・Wave・Circle・Sweep・Pillar |
 
-照明の点滅に配慮が必要な場合は、[入場時の光過敏の警告](../setup/entry-notice.md) を表示できます。
+照明の点滅への配慮には [入場時の光過敏の警告](../setup/entry-notice.md) を利用できます。
 
 ## Effects
 
-視界エフェクトと LTCGI の光を調整します。操作は、操作したユーザーの画面にのみ反映されます。LTCGI の項目は、Scene に LTCGI がある場合に表示されます。
+視界エフェクトと LTCGI の光を調整します（操作したユーザーの画面にのみ反映）。LTCGI は Scene に LTCGI がある場合のみ表示されます。
 
 ![コンソールの Effects タブ](/img/console/effects.webp)
 
 | 区分 | 項目 | 内容 |
 | --- | --- | --- |
-| BEAT | Tremor・Radial・Chroma・Glitch | AudioLink に反応して、視界にエフェクトを発生させます |
-| LOOK | NTSC・VHS・Bleach・Dither・Cel・Sketch・Neon | 視界全体にエフェクトを掛けます |
-| WORLD | Echo | 動画プレイヤーのスクリーンに AudioLink に反応するエフェクトを掛けます |
-| WORLD | Invert | AudioLink に反応して、白く大きい立方体をランダムに出現させます |
-| WORLD | LTCGI | 動画プレイヤーのスクリーンの光を、ワールドに落とします。LTCGI Light のスライダーで明るさを調整できます |
-| FX Bypass | — | LTCGI を除く、すべてのエフェクトを無効化します。 |
+| BEAT | Tremor・Radial・Chroma・Glitch | AudioLink に反応して視界にエフェクトを発生 |
+| LOOK | NTSC・VHS・Bleach・Dither・Cel・Sketch・Neon | 視界全体の質感を変更 |
+| WORLD | Echo | 動画プレイヤーのスクリーンに AudioLink 連動エフェクトを追加 |
+| WORLD | Invert | AudioLink に反応して白い立方体をランダムに出現 |
+| WORLD | LTCGI | 動画スクリーンの光を壁や床に反映（LTCGI Light で明るさ調整） |
+| FX Bypass | — | LTCGI を除くすべてのエフェクトを一時無効化 |
 
 視界エフェクトは画面酔いを起こすことがあります。注意文の表示は [視界エフェクト](../setup/visual-effects.md) で設定します。
