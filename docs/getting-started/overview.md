@@ -1,7 +1,7 @@
 ---
 title: 概要
 sidebar_position: 1
-description: Audiorium の概要と、主な機能の一覧。詳細は各ページで説明します
+description: Audiorium の概要と主な機能
 ---
 
 # 概要
@@ -16,11 +16,11 @@ Audiorium は、VRChat のワールドに配置する音響・演出コンソー
 
 ![コンソール](/img/console/sound.webp "full")
 
-ユーザーがワールド内で操作するコンソールです。[コンソールの操作](../console/operation.md)で説明します。
+ユーザーがワールド内で操作するコンソールです。詳細は [コンソールの操作](../console/operation.md) を参照してください。
 
 ![AudioriumSetup の Inspector。スピーカーセクションを開いた状態](/img/setup/speakers.png "full")
 
-ワールド制作者が Unity で使う、`AudioriumSetup` の Inspector です。[セットアップ](../setup/video-player.md)の各ページで説明します。
+ワールド制作者が Unity で使う、`AudioriumSetup` の Inspector です。設定手順は [セットアップ](../setup/video-player.md) を参照してください。
 
 - **表示言語**：Inspector の Language で切り替えます（English・日本語・简体中文・한국어）。
 

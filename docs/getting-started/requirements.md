@@ -35,7 +35,7 @@ description: Audiorium の動作環境と、構成ごとの必要な外部パッ
 :::warning 未導入時に動作が停止するパッケージ
 
 - **YamaPlayer・VizVid**：どちらも未導入だと Audiorium は動作しません。
-- **VRC Light Volumes（LTCGI と併用する場合）**：LTCGI 1.7.4 がコンパイルエラーとなり、Audiorium も動作しません。サンプルシーンの一部 Prefab も Missing になります。
+- **VRC Light Volumes（LTCGI と併用する場合）**：LTCGI 1.7.4 がコンパイルエラーになり、Audiorium も動作しません。サンプルシーンの一部 Prefab も Missing になります。
 
 :::
 
@@ -45,4 +45,4 @@ description: Audiorium の動作環境と、構成ごとの必要な外部パッ
 
 LTCGI と VRC Light Volumes の光を壁や床に映すには対応シェーダーが必要です。設定は [トラブルシューティング](../help/troubleshooting.md#ltcgi-や-vrc-light-volumes-の光がワールドの壁や床に映らない) を参照してください。
 
-インポートの順番は [インストール](./install.md) で説明します。
+インポート手順は [インストール](./install.md) を参照してください。

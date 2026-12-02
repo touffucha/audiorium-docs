@@ -65,7 +65,7 @@ Packages\idv.jlchntoz.vvmw\Editor\VVMW\Designer\ScreenConfiguratorEditor.cs(114,
 
 **対処方法**：Hierarchy で `AudioriumSetup` を選択し、接続する動画プレイヤーを Inspector の「動画プレイヤー」欄へドラッグします（[クイックスタート](../getting-started/quick-start.md#audiorium-を配置する)）。
 
-### 「既に AudioriumSetup がシーン上に存在します。」と表示される
+### 「このシーンには AudioriumSetup がすでに配置されています。」と表示される
 
 **原因**：Audiorium は 1 つの Scene に 1 つまでしか配置できません。
 
@@ -140,7 +140,7 @@ Unity 標準の Standard シェーダーは対応していません。光を映�
 
 ## お問い合わせ
 
-解決しない場合は、BOOTH ショップのメッセージよりお問い合わせください。次の情報があるとスムーズにご案内できます。
+解決しない場合は、次の情報を添えて BOOTH ショップのメッセージよりお問い合わせください。
 
 - Audiorium のバージョン
 - Unity と VRChat SDK のバージョン

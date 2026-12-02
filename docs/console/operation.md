@@ -44,17 +44,8 @@ description: コンソールの各タブの表示条件、反映範囲、操作�
 | --- | --- |
 | SOUND | 全体の音フィルターと、押している間だけ低音（Low）・全体（Kill）・高音（High）を切る操作 |
 | LIGHTS | 照明の色（カラーホイール、Auto とプリセット 6 色） |
-| PATTERN | 照明パターン（Auto と 7 種類）、SPEED、MODE（パターン名は MODE により変化） |
+| PATTERN | 照明パターン（Auto と 7 種類：Fan・Cross・Tent・Wave・Circle・Sweep・Pillar）、SPEED |
 | CUE | Blinder・Wash・Blackout・Strobe（押している間だけ有効） |
-
-### MODE A と MODE B
-
-照明の動き方を 2 通りから選択します（デフォルト：MODE B）。
-
-| MODE | 動き方 | パターン |
-| --- | --- | --- |
-| MODE A | 灯体を各パターンの向きに固定したまま、曲のキックに合わせて点灯する灯体の組み合わせを切り替え（無音時は切り替えなし） | Fan・Cross・Tent・Flow・Checker・Swing・Pillar |
-| MODE B | ムービングライトが首を振って各パターンの軌跡を描画（速さは SPEED で変更） | Fan・Cross・Tent・Wave・Circle・Sweep・Pillar |
 
 照明の点滅への配慮には [入場時の光過敏の警告](../setup/entry-notice.md) を利用できます。
 

@@ -1,7 +1,7 @@
 ---
 title: 更新履歴
 sidebar_position: 99
-description: Audiorium の版ごとの変更
+description: Audiorium のバージョンごとの変更履歴
 hide_table_of_contents: true
 ---
 
@@ -10,7 +10,7 @@ hide_table_of_contents: true
 <div className="changelog">
 
 <details className="changelog-version">
-<summary><span className="changelog-version__name">v1.0.0（発売準備中）</span><span className="changelog-version__lead">最初の版です。</span></summary>
+<summary><span className="changelog-version__name">v1.0.0（発売準備中）</span><span className="changelog-version__lead">最初のバージョンです。</span></summary>
 
 </details>
 
@@ -84,7 +84,7 @@ LuraSwitch2、UI の Button、自作の Udon などから、FX Bypass・Reverb�
 #### 照明システム
 
 - 照明を追加・削除すると、縦にしたトラスが横向きに戻る。
-- トラスの長さを変えると、トラスに吊った物が削除される場合がある。
+- トラスの長さを変えると、トラスに吊った照明が削除される場合がある。
 - 照明をすべて削除すると、入場時の警告も削除される。
 
 #### 連携
