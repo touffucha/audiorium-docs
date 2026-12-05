@@ -22,7 +22,7 @@ Audiorium は、VRChat のワールドに配置する音響・演出コンソー
 
 ワールド制作者が Unity で使う、`AudioriumSetup` の Inspector です。設定手順は [セットアップ](../setup/video-player.md) を参照してください。
 
-- **表示言語**：Inspector の Language で切り替えます（English・日本語・简体中文・한국어）。
+- **表示言語**：Inspector の Language で切り替えます（English・日本語・简体中文・한국어）。切り替えると、Scene 上のコンソールの表示言語も連動して変わります（VRChat 内では、各ユーザーの言語設定に合わせて表示されます）。
 
 ## 主な機能
 

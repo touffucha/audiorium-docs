@@ -36,8 +36,10 @@ description: AudioriumSetup の Inspector の「Sound Mode」セクション。�
 | Reverb Send | 音を Reverb へ送る量（大きいほど残響が増えます） |
 | Reverb Level | 最初の反射に続く余韻の音量（上げると全体の音も大きく聞こえることがあります） |
 | Decay | 残響が消えるまでの時間 |
-| HF Decay | 高域の残響が残る時間（上げると明るく、短くすると暗く聞こえます） |
+| HF Decay | 高域の残響が残る時間。上限は Decay と同じ長さです（上げると明るく、短くすると暗く聞こえます） |
 | Pre-Delay | 音が鳴ってから最初の反射が始まるまでの時間 |
+
+Type が Off のプリセットでは、Decay と HF Decay は「Off」と表示され操作できません。
 
 ## 初期値に戻す
 

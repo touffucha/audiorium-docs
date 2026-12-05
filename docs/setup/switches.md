@@ -24,9 +24,13 @@ import TabItem from '@theme/TabItem';
 | `_ReverbHall` | Reverb を Hall に変更 | ワールド全体 | 必要 |
 | `_ReverbCathedral` | Reverb を Cathedral に変更 | ワールド全体 | 必要 |
 | `_ReverbOff` | Reverb を Off に変更 | ワールド全体 | 必要 |
+| `_ReverbBypassOn` | Reverb Bypass をオンにし、残響を停止 | 押したユーザーの音のみ | 不要 |
+| `_ReverbBypassOff` | Reverb Bypass をオフにし、残響を再開 | 押したユーザーの音のみ | 不要 |
+| `_ReverbBypassToggle` | Reverb Bypass のオン／オフを切り替え | 押したユーザーの音のみ | 不要 |
 | `_Preset1`〜`_Preset5` | Sound Mode の左から 1〜5 番目のプリセットに切り替え（初期値：Cinema・Concert・Lounge・Submerged・Radio） | ワールド全体 | 必要 |
 
 - FX Bypass で止まるのは Effects タブのエフェクト（LTCGI を除く）のみで、照明システムの光は止まりません。また、コンソールに Effects タブが表示されるワールドで動作します（[表示条件](visual-effects.md#effects-タブが表示される条件)）。
+- Reverb Bypass はコンソールには表示されず、外部スイッチからのみ切り替えられます。切り替えた状態は、同じワールドへ次に入ったときも保持されます。
 - 操作権限は [詳細](advanced.md#操作権限) で設定します。権限のないユーザーが Reverb やプリセットのスイッチを押しても変化しません。
 
 ## 設定手順

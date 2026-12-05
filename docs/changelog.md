@@ -15,6 +15,104 @@ hide_table_of_contents: true
 </details>
 
 <details className="changelog-version" open>
+<summary><span className="changelog-version__name">v0.20（β・2026-12-05）</span><span className="changelog-version__lead">照明システムの拡張（パーライト・ブラインダー・VRC Light Volumes・完成セットの Prefab）とライトショーの刷新、外部スイッチによる Reverb Bypass が追加されます。</span></summary>
+
+### 照明システム関連
+
+#### パーライト・ブラインダーと完成セットの Prefab が追加されます
+
+照明の種類にパーライトとブラインダーが追加されます。また、Scene へドラッグして配置できる完成セットの Prefab が 3 種類（Simple・Standard・LiveHouse）追加されます。
+
+#### VRC Light Volumes の連動と「Scene で向きを表示」が追加されます
+
+照明システムの Inspector と個別の照明の Inspector に「VRC Light Volumes」が追加されます。また、選択した照明の向きを Scene ビューに表示する「Scene で向きを表示」が追加されます。
+
+#### ライトショーが作り直されます
+
+MODE A / B が撤去されます。拍をキックとスネアから取得し、曲のブレイクと勢いに反応するようになります。また、Beam Light の描画が軽量化されます。
+
+#### 入場時の光過敏の警告の動作が変更されます
+
+通行止めの範囲が撤去され、ユーザーが同意ボタンを押すまでライトショーと視界エフェクトを停止するようになります。
+
+### コンソール関連
+
+#### マテリアルに「ダークウッド」が追加されます
+
+コンソールの枠と台のマテリアルに「ダークウッド」が追加されます。マテリアルを手動で差し替えた場合は「カスタム」と表示されます。
+
+#### コンソールの画面に液晶のガラスが追加されます
+
+#### Reverb の図と HF Decay の上限が変更されます
+
+コンソールの Reverb の図が作り直されます。HF Decay の上限が Decay と同じ長さになり、Cathedral の初期値も合わせられます。
+
+#### Tips の台詞が見直されます
+
+### セットアップ関連
+
+#### サンプルシーンが YamaPlayer 用と VizVid 用の 4 つになります
+
+本体と照明システムのサンプルシーンが、それぞれ YamaPlayer 用・VizVid 用の 2 つずつ（計 4 シーン）になります。
+
+#### Inspector の言語に Scene 上のコンソールの表示言語が連動します
+
+#### Inspector のテーマのプレビューと文言が見直されます
+
+Inspector のテーマのプレビューの見た目が変更され、Inspector の文言が統一されます。
+
+#### 音声処理が軽量化されます
+
+### 連携関連
+
+#### 外部スイッチから自分だけ残響を切る Reverb Bypass が追加されます
+
+外部スイッチのイベントに `_ReverbBypassOn`・`_ReverbBypassOff`・`_ReverbBypassToggle` が追加されます。押したユーザーの音のみ残響を切り替えられ、操作権限は不要です。
+
+<p className="changelog-note">※使い方は「<a href="./setup/switches">スイッチから操作する</a>」をご覧ください。</p>
+
+### 不具合修正
+
+以下の不具合が修正されます。
+
+#### スピーカーと音
+
+- 曲を切り替えると前の曲が一瞬鳴る。
+- Inspector とコンソールで周波数の表示が 59 Hz／60 Hz と食い違う。
+- 動画プレイヤーを差し替えると、Stereo Mix・Subwoofer の届く範囲が前の動画プレイヤーのままになる。
+
+#### コンソール
+
+- 権限の無いユーザーが Live タブのキューを離すと、操作者の保持が解除される。
+- ほかのユーザーが切り替えたスイッチを押すと、オンとオフの操作音が逆になる。
+- ボタンを押したままページを切り替えると、押された見た目が残る。
+- コンソールの地図で点を押してもスピーカーが選択されない。
+- 入場時にコンソールが非表示の場合、Slot と Tips の保存した設定が復元されない。
+- 言語を切り替えても、表示中の Tips の吹き出しが前の言語のままになる。
+
+#### 視界エフェクト
+
+- VR で視界エフェクト・Echo・Invert が正しく描画されない。
+
+#### 照明システム
+
+- ムービングライトが 16 台を超えていると、照明を削除できない。
+
+#### 連携
+
+- 部屋の Prefab の中にある動画プレイヤーに接続できない。
+- VizVid を配置した直後に LTCGI を接続すると、画面の光が映らない。
+- VizVid のフェード時間が長い場合、ミュート解除後に音量が二重に下がる。
+- VizVid の LTCGI のチェックを外すと、自分で追加した画面まで削除される。
+- 別の Scene にある LTCGI を数えて「接続済み」と表示される。
+
+#### Inspector
+
+- 音声バッファの切り替えが 1 回の Undo で元に戻らない。
+
+</details>
+
+<details className="changelog-version">
 <summary><span className="changelog-version__name">v0.14（β）</span><span className="changelog-version__lead">コンソールの Tips モードと、外部のスイッチからの操作が追加されます。また、コンソールの枠と台のマテリアルに木目が追加されます。</span></summary>
 
 ### 更新関連
@@ -80,6 +178,7 @@ LuraSwitch2、UI の Button、自作の Udon などから、FX Bypass・Reverb�
 
 - 操作の権限が無いユーザーのコンソールで、ほかのユーザーがコンソールの全体（Kill）ボタンを押しても、ボタンが点灯しない。
 - VR で、コンソールの UI の一部が片目にしか表示されない場合がある。
+- コンソールの FX Bypass の印が途中で止まる。
 
 #### 照明システム
 

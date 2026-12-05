@@ -10,14 +10,10 @@ description: Inspector に表示される警告と、よくある問題の原因
 
 問題がある場合、`AudioriumSetup` の Inspector 上部（Language の下）に黄色の警告が表示されます。まずここを確認してください。
 
-![動画プレイヤーが原点から遠いときの警告](/img/setup/issue-far-origin.png)
-
 | 警告 | 原因 | 対処方法 |
 | --- | --- | --- |
 | ビルド先が PC（Windows）ではありません | ビルド先が Android などになっている | **File › Build Settings** で PC（Windows）に切り替え（PC 専用） |
 | TMP Essentials がプロジェクトにないため、コンソールの文字が表示されません | TMP Essentials が未導入 | 警告内の「TMP Essentials を導入」を押す |
-| 動画プレイヤーが原点から約 ○ km 離れています | 動画プレイヤーが原点（0, 0, 0）から 5 km 以上離れている | 動画プレイヤーと `AudioriumSetup` を原点付近へ移動（[詳細](#コンソールの文字やアイコンが欠けて見える)） |
-| VizVid に LTCGI を自動で接続できませんでした | VizVid のバージョンが動作確認済みと異なる場合など | LTCGI_Controller の Inspector で VizVid の Auto-Configure を押す |
 | コンソールがありません | コンソールが削除された | Ctrl+Z で元に戻すか、`AudioriumSetup` を削除して Add Audiorium をやり直す（設定は初期化されます） |
 | スピーカーがありません | スピーカーがすべて削除された | Ctrl+Z で元に戻すか、[スピーカー](../setup/speakers.md) の一覧で再度追加する |
 
@@ -88,6 +84,12 @@ Packages\idv.jlchntoz.vvmw\Editor\VVMW\Designer\ScreenConfiguratorEditor.cs(114,
 **原因**：Scene がすでに別のライトショーに接続しています。
 
 **対処方法**：照明システムの Inspector にある「ライトショー」欄を空にしてから照明を配置します。
+
+### Console に「VizVid に LTCGI を自動で接続できませんでした」と表示される
+
+**原因**：VizVid のバージョンが動作確認済みと異なる場合など、自動接続に対応できない構成です。
+
+**対処方法**：`LTCGI_Controller` の Inspector で、VizVid の Auto-Configure を押します。
 
 ## 動作・見た目・音の問題
 
