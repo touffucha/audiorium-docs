@@ -208,7 +208,7 @@ body {
   letter-spacing: 0.04em;
 }
 
-/* 題字だけ、卓と同じ書体（いろはマル Light）にする。本文と見出しは読める太さの書体 */
+/* 題字だけ、コンソールと同じ書体（いろはマル Light）にする。本文と見出しは読める太さの書体 */
 .markdown h1 {
   font-family: var(--font-display);
   font-weight: 300;

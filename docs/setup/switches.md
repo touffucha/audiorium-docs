@@ -19,14 +19,14 @@ import TabItem from '@theme/TabItem';
 | --- | --- | --- | --- |
 | `_FxBypassOn` | FX Bypass をオンにし、視界エフェクトを停止 | 押したユーザーの画面のみ | 不要 |
 | `_FxBypassOff` | FX Bypass をオフにし、視界エフェクトを再開 | 押したユーザーの画面のみ | 不要 |
-| `_FxBypassToggle` | FX Bypass のオン／オフを切り替え | 押したユーザーの画面のみ | 不要 |
+| `_FxBypassToggle` | FX Bypass のオン・オフを切り替え | 押したユーザーの画面のみ | 不要 |
 | `_ReverbRoom` | Reverb を Room に変更 | ワールド全体 | 必要 |
 | `_ReverbHall` | Reverb を Hall に変更 | ワールド全体 | 必要 |
 | `_ReverbCathedral` | Reverb を Cathedral に変更 | ワールド全体 | 必要 |
 | `_ReverbOff` | Reverb を Off に変更 | ワールド全体 | 必要 |
 | `_ReverbBypassOn` | Reverb Bypass をオンにし、残響を停止 | 押したユーザーの音のみ | 不要 |
 | `_ReverbBypassOff` | Reverb Bypass をオフにし、残響を再開 | 押したユーザーの音のみ | 不要 |
-| `_ReverbBypassToggle` | Reverb Bypass のオン／オフを切り替え | 押したユーザーの音のみ | 不要 |
+| `_ReverbBypassToggle` | Reverb Bypass のオン・オフを切り替え | 押したユーザーの音のみ | 不要 |
 | `_Preset1`〜`_Preset5` | Sound Mode の左から 1〜5 番目のプリセットに切り替え（初期値：Cinema・Concert・Lounge・Submerged・Radio） | ワールド全体 | 必要 |
 
 - FX Bypass で止まるのは Effects タブのエフェクト（LTCGI を除く）のみで、照明システムの光は止まりません。また、コンソールに Effects タブが表示されるワールドで動作します（[表示条件](visual-effects.md#effects-タブが表示される条件)）。
@@ -63,7 +63,7 @@ import TabItem from '@theme/TabItem';
 
 </div>
 
-- External に設定したスイッチにはオン／オフの状態表示は行われません。Sync Mode は変更不要です。
+- External に設定したスイッチにはオン・オフの状態表示は行われません。Sync Mode は変更不要です。
 - スイッチの見た目の変更は [LuraSwitch2 のマニュアル](https://lurathunder.github.io/lura-switch-docs/) を参照してください。
 
 <details>

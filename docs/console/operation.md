@@ -25,7 +25,7 @@ description: コンソールの各タブの表示条件、反映範囲、操作�
 ![コンソールの Sound Mode タブ](/img/console/sound.webp)
 
 - **PRESETS**：ワールド制作者が用意した 5 つのプリセットを切り替えます。
-- **Slot A・B・C**：調整した音を保存・呼び出しできる枠です。呼び出すとワールド全体に反映されます。保存内容は保存したユーザー本人だけが利用でき、次回入室時も残ります。
+- **Slot A・B・C**：調整した音を保存・呼び出しできる枠です。呼び出すとワールド全体に反映されます。保存内容は保存したユーザー本人だけが利用でき、次回入場時も残ります。
 - **REVERB**：種類（Room・Hall・Cathedral・Off）と、Wet・Reverb Level・Decay・HF Decay・Pre-Delay を調整します。
 
 ## Speaker EQ

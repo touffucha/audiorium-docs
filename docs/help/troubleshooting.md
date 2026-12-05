@@ -101,13 +101,13 @@ Packages\idv.jlchntoz.vvmw\Editor\VVMW\Designer\ScreenConfiguratorEditor.cs(114,
 
 ### LTCGI や VRC Light Volumes の光が、ワールドの壁や床に映らない
 
-Unity 標準の Standard シェーダーは対応していません。光を映したいマテリアルを対応シェーダー（Filamented、Mochie Standard など）に切り替え、LTCGI と Light Volumes を有効にしてください（サンプルシーンは Filamented を使用）。動画の光を映す場合は、[外部設定](../setup/external.md#ltcgi) で動画プレイヤーと LTCGI が接続されていることも確認します。
+Unity 標準の Standard シェーダーは対応していません。光を映したいマテリアルを対応シェーダー（Filamented、Mochie Standard など）に切り替え、LTCGI と VRC Light Volumes を有効にしてください（サンプルシーンは Filamented を使用）。動画の光を映す場合は、[外部設定](../setup/external.md#ltcgi) で動画プレイヤーと LTCGI が接続されていることも確認します。
 
 各シェーダーの設定手順：
 
 - [LTCGI 対応シェーダー一覧](https://ltcgi.dev/Getting%20Started/Installation/Compatible_Shaders)（英語）
 - [Filamented：Standard マテリアルの一括置換](https://gitlab.com/s-ilent/filamented/-/wikis/ja/1.-%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB#マテリアルの一括置換) / [LTCGI・VRC Light Volumes の設定](https://gitlab.com/s-ilent/filamented/-/wikis/ja/4.-%E5%A4%96%E9%83%A8%E3%83%84%E3%83%BC%E3%83%AB%E9%80%A3%E6%90%BA#vrc-light-volumes-vrclv)
-- [Mochie Standard：一括置換](https://github.com/MochiesCode/Mochies-Unity-Shaders/wiki/Utilities#swap-shaders)（英語） / [LTCGI・Light Volumes の設定](https://github.com/MochiesCode/Mochies-Unity-Shaders/wiki/Standard-Shader#ltcgi)（英語）
+- [Mochie Standard：一括置換](https://github.com/MochiesCode/Mochies-Unity-Shaders/wiki/Utilities#swap-shaders)（英語） / [LTCGI・VRC Light Volumes の設定](https://github.com/MochiesCode/Mochies-Unity-Shaders/wiki/Standard-Shader#ltcgi)（英語）
 
 ### Play モードで音が鳴らない
 

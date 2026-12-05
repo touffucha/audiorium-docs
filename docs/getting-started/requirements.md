@@ -20,7 +20,7 @@ description: Audiorium の動作環境と、構成ごとの必要な外部パッ
 
 利用する構成に合わせて、必要なパッケージを導入してください。
 
-| パッケージ | 動作確認済み | 本体のみ | 照明あり | サンプルシーン | 入手先 |
+| パッケージ | 動作確認済み | 本体のみ | 照明システムあり | サンプルシーン | 入手先 |
 | --- | --- | --- | --- | --- | --- |
 | YamaPlayer | 1.5.19 | いずれか必須 | いずれか必須 | いずれか必須 | [BOOTH](https://booth.pm/ja/items/4768863) |
 | VizVid | 1.8.3 | いずれか必須 | いずれか必須 | いずれか必須 | [BOOTH](https://booth.pm/ja/items/5056077) |
@@ -39,9 +39,9 @@ description: Audiorium の動作環境と、構成ごとの必要な外部パッ
 
 :::
 
-- **AudioLink**：視界エフェクト（BEAT・LOOK・Echo・Invert・FX Bypass と注意文）、Speaker EQ のスペクトル表示、照明の音連動が使えません。
+- **AudioLink**：視界エフェクト（BEAT・LOOK・Echo・Invert・FX Bypass と注意文）、Speaker EQ のスペクトル表示、照明システムの音連動が使えません。
 - **LTCGI**：画面の光が壁や床に映らず、Effects タブに LTCGI の項目が表示されません。
-- **VRC Light Volumes（単独で未導入の場合）**：照明の光が壁・床・アバターに反映されません。
+- **VRC Light Volumes（単独で未導入の場合）**：照明システムの光が壁・床・アバターに反映されません。
 
 LTCGI と VRC Light Volumes の光を壁や床に映すには対応シェーダーが必要です。設定は [トラブルシューティング](../help/troubleshooting.md#ltcgi-や-vrc-light-volumes-の光がワールドの壁や床に映らない) を参照してください。
 
