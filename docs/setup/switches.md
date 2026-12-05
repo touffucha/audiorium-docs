@@ -1,7 +1,7 @@
 ---
 title: スイッチから操作する
 sidebar_label: スイッチから操作する
-description: ワールドに配置したスイッチやボタンから、コンソールを使わずに FX Bypass・Reverb・プリセットを切り替える
+description: ワールドに配置したスイッチやボタンから、コンソールを使わずに FX Bypass・Reverb Bypass・Reverb・プリセットを切り替える
 ---
 
 import Tabs from '@theme/Tabs';
@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 # スイッチから操作する
 
-視界エフェクトの停止（FX Bypass）、Reverb、プリセットの切り替えを、ワールド内のスイッチやボタンに割り当てられます。イベント入口にスイッチを配置して、ユーザーがワンクリックで視界エフェクトを切るような使い方ができます。
+視界エフェクトや残響の停止（FX Bypass・Reverb Bypass）、Reverb、プリセットの切り替えを、ワールド内のスイッチやボタンに割り当てられます。イベント入口にスイッチを配置して、ユーザーがワンクリックで視界エフェクトや残響を切るような使い方ができます。
 
 ## 切り替えられる操作
 
@@ -20,18 +20,18 @@ import TabItem from '@theme/TabItem';
 | `_FxBypassOn` | FX Bypass をオンにし、視界エフェクトを停止 | 押したユーザーの画面のみ | 不要 |
 | `_FxBypassOff` | FX Bypass をオフにし、視界エフェクトを再開 | 押したユーザーの画面のみ | 不要 |
 | `_FxBypassToggle` | FX Bypass のオン・オフを切り替え | 押したユーザーの画面のみ | 不要 |
+| `_ReverbBypassOn` | Reverb Bypass をオンにし、残響を停止 | 押したユーザーのみ | 不要 |
+| `_ReverbBypassOff` | Reverb Bypass をオフにし、残響を再開 | 押したユーザーのみ | 不要 |
+| `_ReverbBypassToggle` | Reverb Bypass のオン・オフを切り替え | 押したユーザーのみ | 不要 |
 | `_ReverbRoom` | Reverb を Room に変更 | ワールド全体 | 必要 |
 | `_ReverbHall` | Reverb を Hall に変更 | ワールド全体 | 必要 |
 | `_ReverbCathedral` | Reverb を Cathedral に変更 | ワールド全体 | 必要 |
 | `_ReverbOff` | Reverb を Off に変更 | ワールド全体 | 必要 |
-| `_ReverbBypassOn` | Reverb Bypass をオンにし、残響を停止 | 押したユーザーの音のみ | 不要 |
-| `_ReverbBypassOff` | Reverb Bypass をオフにし、残響を再開 | 押したユーザーの音のみ | 不要 |
-| `_ReverbBypassToggle` | Reverb Bypass のオン・オフを切り替え | 押したユーザーの音のみ | 不要 |
 | `_Preset1`〜`_Preset5` | Sound Mode の左から 1〜5 番目のプリセットに切り替え（初期値：Cinema・Concert・Lounge・Submerged・Radio） | ワールド全体 | 必要 |
 
 - FX Bypass で止まるのは Effects タブのエフェクト（LTCGI を除く）のみで、照明システムの光は止まりません。また、コンソールに Effects タブが表示されるワールドで動作します（[表示条件](visual-effects.md#effects-タブが表示される条件)）。
-- Reverb Bypass はコンソールには表示されず、外部スイッチからのみ切り替えられます。切り替えた状態は、同じワールドへ次に入ったときも保持されます。
-- 操作権限は [詳細](advanced.md#操作権限) で設定します。権限のないユーザーが Reverb やプリセットのスイッチを押しても変化しません。
+- Reverb Bypass は押したユーザー本人の残響のみを停止します（コンソール上に専用ボタンはなく、外部スイッチから操作します）。状態はユーザーごとに保存され、次回入場時も維持されます。オンの間に部屋側の Reverb やプリセットが変わっても停止したままになり、オフにするとその時点の部屋の設定が反映されます。
+- 操作権限は [詳細](advanced.md#操作権限) で設定します。権限のないユーザーが `_ReverbRoom`〜`_ReverbOff` やプリセットのスイッチを押しても変化しません（`_FxBypass*`・`_ReverbBypass*` は権限なしで操作できます）。
 
 ## 設定手順
 
@@ -153,4 +153,4 @@ Build & Test で VRChat に入って確認し、反応しない場合は次を�
 - **イベント名**：表の表記と完全一致しているか（大文字・小文字、先頭の `_` を含む）
 - **送り先**：LuraSwitch2 は Mode が External かつ External Script に `SwitchEvents`、UI Button は `SwitchEvents` と `UdonBehaviour › SendCustomEvent (string)` が指定されているか
 - **FX Bypass**：コンソールに Effects タブが表示されているか
-- **Reverb・プリセット**：押したユーザーに操作権限があるか
+- **Reverb（`_ReverbRoom`〜`_ReverbOff`）・プリセット**：押したユーザーに操作権限があるか
