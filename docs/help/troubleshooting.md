@@ -43,6 +43,16 @@ description: Inspector に表示される警告と、よくある問題の原因
 
 **対処方法**：VRC Light Volumes を導入します（バージョン：[動作環境と必要なパッケージ](../getting-started/requirements.md#外部依存パッケージ)）。
 
+### VRC Light Volumes を導入するとセーフモードになる（VizVid）
+
+**原因**：VizVid 1.8.2 以前と VRC Light Volumes 3 の組み合わせによる VizVid 側のコンパイルエラーで、Audiorium の問題ではありません。次のエラーが出ます。
+
+```text
+Packages\idv.jlchntoz.vvmw\Runtime\VVMW\Designer\ScreenConfigurator.cs(37,51): error CS0246: The type or namespace name 'PointLightVolume' could not be found (are you missing a using directive or an assembly reference?)
+```
+
+**対処方法**：Unity を閉じ（セーフモードのウィンドウでは「Quit」）、VCC の「Manage Project」で VizVid を 1.8.3 以上に更新してからプロジェクトを開き直します。
+
 ## 配置・接続時の問題
 
 ### Add Audiorium の後、スピーカーとコンソールが配置されない
