@@ -23,13 +23,12 @@ description: Audiorium の動作環境と、構成ごとの必要な外部パッ
 | パッケージ | 動作確認済み | 本体のみ | 照明システムあり | サンプルシーン | 入手先 |
 | --- | --- | --- | --- | --- | --- |
 | YamaPlayer | 1.5.19 | いずれか必須 | いずれか必須 | いずれか必須 | [BOOTH](https://booth.pm/ja/items/4768863) |
-| VizVid | 1.8.3（※1） | いずれか必須 | いずれか必須 | いずれか必須 | [BOOTH](https://booth.pm/ja/items/5056077) |
-| AudioLink | 3.1.2 | 必須（※2） | 必須 | 必須 | [GitHub](https://github.com/llealloo/audiolink) |
+| VizVid | 1.8.3 | いずれか必須 | いずれか必須 | いずれか必須 | [BOOTH](https://booth.pm/ja/items/5056077) |
+| AudioLink | 3.1.2 | 必須（※） | 必須 | 必須 | [GitHub](https://github.com/llealloo/audiolink) |
 | LTCGI | 1.7.4 | 任意 | 必須 | 必須 | [GitHub](https://github.com/PiMaker/ltcgi#download) |
 | VRC Light Volumes | 3.0.1 | LTCGI 使用時は必須 | 必須 | 必須 | [GitHub](https://github.com/REDSIM/VRCLightVolumes) |
 
-※1 VizVid 1.8.2 以前は VRC Light Volumes 3 と組み合わせるとコンパイルエラーになります（1.8.3 以上を使用してください）。  
-※2 AudioLink が未導入でも、スピーカー・Sound Mode・Speaker EQ の基本機能は動作します。
+※ AudioLink が未導入でも、スピーカー・Sound Mode・Speaker EQ の基本機能は動作します。
 
 ### 未導入時の制限
 

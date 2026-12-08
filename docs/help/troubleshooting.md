@@ -43,15 +43,20 @@ description: Inspector に表示される警告と、よくある問題の原因
 
 **対処方法**：VRC Light Volumes を導入します（バージョン：[動作環境と必要なパッケージ](../getting-started/requirements.md#外部依存パッケージ)）。
 
-### VRC Light Volumes を導入するとセーフモードになる（VizVid）
+### VizVid と VRC Light Volumes を入れるとコンパイルエラーになる（セーフモード）
 
-**原因**：VizVid 1.8.2 以前と VRC Light Volumes 3 の組み合わせによる VizVid 側のコンパイルエラーで、Audiorium の問題ではありません。次のエラーが出ます。
+**原因**：VizVid が入ったプロジェクトに後から VRC Light Volumes を追加すると、VizVid 側でコンパイルエラーが発生します（Audiorium の問題ではありません）。次のようなエラーが出ます。
 
 ```text
-Packages\idv.jlchntoz.vvmw\Runtime\VVMW\Designer\ScreenConfigurator.cs(37,51): error CS0246: The type or namespace name 'PointLightVolume' could not be found (are you missing a using directive or an assembly reference?)
+ScreenConfiguratorEditor.cs(114,32): error CS1061: 'ScreenConfigurator' does not contain a definition for 'CreateLightVolume'
 ```
 
-**対処方法**：Unity を閉じ（セーフモードのウィンドウでは「Quit」）、VCC の「Manage Project」で VizVid を 1.8.3 以上に更新してからプロジェクトを開き直します。
+**対処方法**：
+
+1. Unity を閉じます（セーフモードのウィンドウが表示されている場合は「Quit」を押します）。
+2. VRChat Creator Companion（または ALCOM）のプロジェクトの管理画面で、VizVid を除去します。
+3. プロジェクトを開き、コンパイルが終わるまで待ちます。VizVid の部品が一時的に Missing になるため、**このとき Scene は保存しないでください**。
+4. Unity を閉じ、プロジェクトの管理画面で VizVid を再度追加してからプロジェクトを開きます。
 
 ## 配置・接続時の問題
 
