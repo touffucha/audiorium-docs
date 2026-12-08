@@ -33,19 +33,9 @@ description: Inspector に表示される警告と、よくある問題の原因
 
 ### 照明システムを本体より先にインポートした
 
-**原因**：本体より先に導入すると、UdonSharp のコンパイルエラーが出ることがあります。
+**原因**：照明システム単体では動作せず、本体より先にインポートすると本体を導入するまで UdonSharp のコンパイルエラーが出ます。
 
-**対処方法**：本体をインポートしてから **Tools › Audiorium › Add Audiorium** を実行します（順番：[インストール](../getting-started/install.md#インポートの順番)）。
-
-### VizVid と VRC Light Volumes を同時に導入するとコンパイルエラーが出る
-
-**原因**：VizVid と VRC Light Volumes の導入順によるエラーで、Audiorium 側の問題ではありません。VizVid を先に導入すると次のようなエラーが出ることがあります（`EnsureLightVolumeCookie` や `TryEstimatePlacement` でも同様）。
-
-```text
-Packages\idv.jlchntoz.vvmw\Editor\VVMW\Designer\ScreenConfiguratorEditor.cs(114,32): error CS1061: 'ScreenConfigurator' does not contain a definition for 'CreateLightVolume'
-```
-
-**対処方法**：VRC Light Volumes を先にインポートし、コンパイル完了後に VizVid をインポートします。
+**対処方法**：本体をインポートするとエラーは解消します。その後 **Tools › Audiorium › Add Audiorium** を実行します（手順：[インストール](../getting-started/install.md#インポートの順番)）。
 
 ### LTCGI を導入するとコンパイルエラーが出る
 

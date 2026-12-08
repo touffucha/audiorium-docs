@@ -23,10 +23,9 @@ VRChat Creator Companion（VCC）で作成したワールドのプロジェク�
 
 :::
 
-:::warning インポートの順番の注意
+:::warning インポート時の注意
 
-- **VizVid と VRC Light Volumes を両方導入する場合**：VRC Light Volumes を先に導入します。VizVid が先だとコンパイルエラーが発生することがあります（[トラブルシューティング](../help/troubleshooting.md#vizvid-と-vrc-light-volumes-を同時に導入するとコンパイルエラーが出る)）。
-- **照明システムは本体の後に導入**：先にインポートすると UdonSharp のコンパイルエラーが発生することがあります。また、照明システム単体では動作しません。
+- **照明システムは本体の後に導入**：先にインポートすると、本体をインポートするまでコンパイルエラーになります（照明システム単体では動作しません）。
 - **サンプルシーンを開く場合**：AudioLink・VRC Light Volumes・LTCGI の 3 つをすべて追加します。不足していると一部 Prefab が Missing になります。
 
 :::

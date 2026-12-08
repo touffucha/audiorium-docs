@@ -50,7 +50,7 @@ description: 照明システム（拡張パッケージ）の配置、照明の�
 
 ### 完成セットから配置する
 
-`Assets/Audiorium/Prefabs/LightingSystem/Presets/` に、灯体をまとめた完成セットの Prefab が 3 種類あります（`LightSet_Simple.prefab`・`LightSet_Standard.prefab`・`LightSet_LiveHouse.prefab`）。Scene へドラッグすると、既存の配置を消さずにライトショーへ自動で接続されます。
+`Assets/Audiorium/LightingSystem/Prefabs/Presets/` に、灯体をまとめた完成セットの Prefab が 3 種類あります（`LightSet_Simple.prefab`・`LightSet_Standard.prefab`・`LightSet_LiveHouse.prefab`）。Scene へドラッグすると、既存の配置を消さずにライトショーへ自動で接続されます。
 
 ## 照明の位置を調整する
 
