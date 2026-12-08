@@ -53,10 +53,11 @@ ScreenConfiguratorEditor.cs(114,32): error CS1061: 'ScreenConfigurator' does not
 
 **対処方法**：
 
-1. Unity を閉じます（セーフモードのウィンドウが表示されている場合は「Quit」を押します）。
-2. VRChat Creator Companion（または ALCOM）のプロジェクトの管理画面で、VizVid を除去します。
-3. プロジェクトを開き、コンパイルが終わるまで待ちます。VizVid の部品が一時的に Missing になるため、**このとき Scene は保存しないでください**。
-4. Unity を閉じ、プロジェクトの管理画面で VizVid を再度追加してからプロジェクトを開きます。
+1. Unity を閉じます（セーフモードの表示が出た場合は「Quit」を押します）。
+2. VCC または ALCOM のパッケージ管理画面から、VizVid を除去します。
+3. プロジェクトを再度開き、正常に開くことを確認します。
+4. VCC または ALCOM で改めて VizVid をインストールします。
+5. Unity 側で Ctrl+R などでリフレッシュします。VizVid がインポートされ、エラーが解消した状態で作業を始められます。
 
 ## 配置・接続時の問題
 
