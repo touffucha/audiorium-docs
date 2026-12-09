@@ -23,7 +23,7 @@ hide_table_of_contents: true
     <span className="changelog-version__meta">β</span>
     <span className="changelog-version__meta">2026-12-09</span>
   </span>
-  <span className="changelog-version__lead">展示室サンプルシーンの全面刷新、パッケージ構成の整理、照明システムの機能拡張とライトショー刷新、実行時・Unity エディターの負荷軽減、外部スイッチによる Reverb Bypass の追加などを行いました。</span>
+  <span className="changelog-version__lead">展示室サンプルシーンの一新、パッケージ構成の整理、照明システムの機能拡張とライトショー刷新、全体的な軽量化、外部スイッチによる Reverb Bypass の追加などを行いました。</span>
 </summary>
 
 <nav className="changelog-toc" aria-label="v0.23 の目次">
@@ -34,7 +34,7 @@ hide_table_of_contents: true
   <a href="#v023-setup">セットアップ</a>
   <a href="#v023-performance">軽量化</a>
   <a href="#v023-integrations">外部連携</a>
-  <a href="#v023-fixes" className="changelog-toc__fix">不具合修正</a>
+  <a href="#v023-fixes">不具合修正</a>
 </nav>
 
 <div id="v023-update" className="changelog-callout">
@@ -50,7 +50,7 @@ hide_table_of_contents: true
   3. 本体（`Audiorium`）の unitypackage をインポートし、照明システムを導入している場合は続けて `AudioriumLightingSystem` をインポートします。
   4. 作業中の Scene を開きます。コンソール・台座・視界エフェクトが自動で v0.23 へ更新されるので、完了後に Scene を保存します。
 
-  `Assets/Audiorium` を削除して入れ直しても、Scene に配置済みのスピーカー・視聴位置・コンソール・照明の位置と回転、Inspector の各設定値（Sound Mode のプリセット、Effects の設定、操作権限など）はそのまま引き継がれます。
+  `Assets/Audiorium` を削除して入れ直しても、Scene に配置済みのスピーカー・視聴位置・コンソール・照明の位置と回転、Inspector の各設定値はそのまま引き継がれます。
 
   <div className="changelog-note">
 
@@ -61,23 +61,23 @@ hide_table_of_contents: true
 
 ## サンプルシーン {#v023-samples}
 
-### <span className="changelog-badge changelog-badge--update">変更・改善</span> 展示室のモデル・空間・ライティングを全面刷新
+### <span className="changelog-badge changelog-badge--update">変更・改善</span> 展示室を一新
 
-サンプルシーンの展示室を一新しました。建築モデル・音響パネル・床グレーチング・スピーカー配置・ベイク済みライティングを見直し、実運用に近い空間で音響と照明の演出を確認できるようになりました。展示室刷新に伴う容量・メモリ負荷の増加を抑えるため、スピーカーの網・床の格子・大きな台座の木目など視認性が重要な箇所は 2048 px の高画質を維持しつつ、そのほかのテクスチャを最適化しています。
+サンプルシーンの展示室を一新しました。スクリーンが見やすくなるよう、コンソール台の高さもわずかに低く調整しています。
 
 <div className="changelog-media-grid">
 
-![刷新された展示室の全景](/img/changelog/v022-showroom-wide.webp "full")
+![一新された展示室の全景](/img/changelog/v022-showroom-wide.webp "full")
 
 ![コンソールとスクリーン周りの視点](/img/changelog/v022-showroom-console.webp "full")
 
 </div>
 
-<p className="changelog-caption">刷新されたサンプルシーンの展示室（左：全景／右：コンソールとスクリーン周り）</p>
+<p className="changelog-caption">一新されたサンプルシーンの展示室（左：全景／右：コンソールとスクリーン周り）</p>
 
 ### <span className="changelog-badge changelog-badge--add">追加</span> YamaPlayer 用と VizVid 用の 4 シーンを同梱
 
-サンプルシーンを動画プレイヤーごとに用意し、本体 2 シーン・照明システム 2 シーンの計 4 シーン構成にしました。動画プレイヤーと `AudioriumSetup` はあらかじめ接続済みです。
+お使いの動画プレイヤーですぐ確認できるよう、本体 2 シーン・照明システム 2 シーンの計 4 シーン構成にしました。動画プレイヤーと `AudioriumSetup` はあらかじめ接続済みです。
 
 | サンプルシーン | 動画プレイヤー | シーンファイル | 同梱パッケージ |
 | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ hide_table_of_contents: true
 
 照明の種類に「パーライト」と「ブラインダー」を追加しました。パーライトは個別の Inspector の「光のグループ」で暖色（A）／寒色（B）を切り替えられ、拍に合わせて交互に発光します。
 
-また、`Assets/Audiorium/LightingSystem/Prefabs/Presets/` に灯体をまとめた完成セットの Prefab を 3 種類（`LightSet_Simple`・`LightSet_Standard`・`LightSet_LiveHouse`）追加しました。Scene へドラッグするだけで、既存の配置を消さずにライトショーへ自動で接続されます。
+また、1 台ずつ配置しなくてもすぐ演出を組めるよう、`Assets/Audiorium/LightingSystem/Prefabs/Presets/` に完成セットの Prefab を 3 種類（`LightSet_Simple`・`LightSet_Standard`・`LightSet_LiveHouse`）追加しました。Scene へドラッグするだけで、既存の配置を消さずにライトショーへ自動で接続されます。
 
 ![パーライトとブラインダーを含む照明システムの Inspector](/img/lights/inspector-many.png)
 
@@ -108,7 +108,7 @@ hide_table_of_contents: true
 
 照明システムの Inspector と各灯体の Inspector に「VRC Light Volumes」を追加しました（VRC Light Volumes 3 以降に対応）。オンにすると照明の光がライトショーに連動してアバターや対応シェーダーの壁・床に当たります。Scene に `LightVolumeManager` がある場合はデフォルトでオンになります。
 
-あわせて、選択した照明の照射方向を Scene ビューに線で表示する「Scene で向きを表示」を追加しました。また、小規模な部屋でも壁際のムービングライトが自然に機能するよう自動判定を調整しました。
+あわせて、配置時に照射方向を把握しやすくするため、選択した照明の向きを Scene ビューに線で表示する「Scene で向きを表示」を追加しました。
 
 <div className="changelog-note">
 
@@ -118,14 +118,15 @@ hide_table_of_contents: true
 
 ### <span className="changelog-badge changelog-badge--update">変更・改善</span> ライトショーの制御を刷新
 
-従来の MODE A / B の切り替えを廃止し、音楽への追従性を中心にライトショーを作り直しました。
+従来の MODE A / B の切り替えを廃止し、曲の展開に自然に沿うようライトショーを作り直しました。
 
-- キックとスネアの両方から拍を取得し、A メロでもキックに合わせて動き続けます。
-- 曲のブレイク（音の止まり）やサビの勢いに応じて、暗転・ビルドアップ（盛り上がり）・展開が切り替わります。
+- キックとスネアから拍を取り、A メロでもリズムに合わせて動き続けます。
+- 曲のブレイク（音の止まり）やサビの勢いに応じて、暗転や盛り上がりへ切り替わります。
+- 小規模な部屋でも壁際のムービングライトが自然に動くよう調整しています。
 
-### <span className="changelog-badge changelog-badge--update">変更・改善</span> LED バーの造形・質感と霧の表現を改善
+### <span className="changelog-badge changelog-badge--update">変更・改善</span> LED バーの造形・質感を刷新
 
-LED バーの筐体モデル・レンズのディテール・マテリアルを作り直しました。あわせて、消灯時のレンズが空間の霧に自然に馴染むようシェーダーを調整しました。
+LED バーの筐体モデルとレンズの質感を作り直しました。消灯時のレンズも空間の霧に自然に馴染むよう調整しています。
 
 ![作り直した LED バーのレンズと筐体のディテール](/img/changelog/v022-batten.webp)
 
@@ -133,7 +134,7 @@ LED バーの筐体モデル・レンズのディテール・マテリアルを�
 
 ### <span className="changelog-badge changelog-badge--update">変更・改善</span> 入場時の光過敏の警告の動作を変更
 
-通行止めのコライダー（バリア）を廃止しました。入場時に警告が表示されている間、ユーザーが同意ボタンを押すまでライトショーと視界エフェクトを自動で停止する方式に変更しています。
+通行止めのコライダーを廃止し、ユーザーが同意ボタンを押すまでライトショーと視界エフェクトを停止する方式に変更しました。
 
 <div className="changelog-note">
 
@@ -145,9 +146,9 @@ LED バーの筐体モデル・レンズのディテール・マテリアルを�
 
 ### <span className="changelog-badge changelog-badge--add">追加</span> マテリアルに「ダークウッド」を追加し、カスタムマテリアルを保護
 
-コンソールの枠と台座のマテリアルに、落ち着いた色味の 4 つ目の選択肢「ダークウッド」を追加しました。
+コンソールの枠と台座のマテリアルに、落ち着いた色味の「ダークウッド」を追加しました。
 
-また、枠や台座のマテリアルを手動で差し替えた場合は Inspector に「カスタム」と表示されるようになり、マテリアルの切り替えやパッケージ更新時の自動更新でも差し替えたマテリアルが上書きされなくなりました。Inspector で選び直すと製品のマテリアルに戻せます。
+また、枠や台座のマテリアルを手動で差し替えた場合は Inspector に「カスタム」と表示されるようになり、切り替えやパッケージ更新時に上書きされなくなりました。Inspector で選び直すと製品のマテリアルに戻せます。
 
 <div className="changelog-media-grid">
 
@@ -161,13 +162,13 @@ LED バーの筐体モデル・レンズのディテール・マテリアルを�
 
 ### <span className="changelog-badge changelog-badge--add">追加</span> コンソール画面に液晶ガラスの質感を追加
 
-コンソール画面に無彩色の液晶ガラス表現を追加しました。周囲の照明や色が UI に干渉しにくい自然な反射と質感に調整しています。
+コンソール画面に液晶ガラスの質感を追加しました。周囲の照明や色が UI の見やすさに干渉しにくい無彩色の反射に抑えています。
 
 ### <span className="changelog-badge changelog-badge--update">変更・改善</span> Reverb の残響グラフを刷新し、HF Decay の上限を変更
 
-Sound Mode タブの Reverb グラフを、実測の残響特性に合わせた「残響の山」表示へ作り直しました。スライダーを操作すると、対応する範囲が強調表示されます。
+Sound Mode タブの Reverb グラフを、音の広がりが直感的に分かる「残響の山」表示へ作り直しました。スライダーを操作すると、対応する範囲が強調表示されます。
 
-また、HF Decay の上限を Decay と同じ長さに変更し、Cathedral プリセットの初期値も合わせました。
+また、HF Decay の上限を Decay と同じ長さに揃え、Cathedral プリセットの初期値も合わせました。
 
 ![新しい Reverb グラフを備えたコンソールの Sound Mode タブ](/img/console/sound.webp)
 
@@ -175,24 +176,21 @@ Sound Mode タブの Reverb グラフを、実測の残響特性に合わせた�
 
 ### <span className="changelog-badge changelog-badge--update">変更・改善</span> Tips の対象項目と台詞を見直し
 
-英語名だけでは効果を想像しにくい項目を中心に Tips の対象を整理し、ミニキャラの台詞とツールチップの文言を分かりやすく見直しました。Live タブの BLACKOUT や Speaker EQ の VOLUME にも Tips を追加しています。
+名前だけでは効果が分かりにくい項目を中心に Tips の対象を整理し、ミニキャラの台詞とツールチップを見直しました（Live タブの BLACKOUT や Speaker EQ の VOLUME にも追加）。
 
 ## セットアップ {#v023-setup}
 
 ### <span className="changelog-badge changelog-badge--update">変更・改善</span> 配布パッケージのフォルダー構成を整理
 
-二重になっていた `Assets/Audiorium/Assets/` を廃止し、トップ階層を `README_JP.txt`・`README_EN.txt`・`License`・`Prefabs`・`Runtime`・`Editor`・`LightingSystem`（照明システム導入時）・`Samples` に整理しました。
-
-- 照明システム関連のファイルを `LightingSystem/` に集約しました。
-- サンプルシーンとサンプル専用アセットを `Samples/` に集約しました。サンプルが不要な場合は、インポート時に `Samples` のチェックを外すだけで除外できます。
+二重になっていた `Assets/Audiorium/Assets/` を廃止し、`Prefabs`・`Runtime`・`Editor`・`LightingSystem`（照明システム導入時）・`Samples` といった Unity の標準的な構成へ整理しました。サンプルが不要な場合は、インポート時に `Samples` のチェックを外すだけで除外できます。
 
 ### <span className="changelog-badge changelog-badge--add">追加</span> Inspector の表示言語に Scene 上のコンソール言語が連動
 
-`AudioriumSetup` の Inspector で Language を切り替えると、Scene ビューに配置されたコンソールの表示言語も連動して切り替わるようになりました。VRChat 上では従来どおり各ユーザーの言語に合わせて表示されます。
+編集時に画面を確認しやすくなるよう、`AudioriumSetup` の Inspector で Language を切り替えると Scene ビュー上のコンソール表示言語も連動するようにしました。VRChat 上では従来どおり各ユーザーの言語に合わせて表示されます。
 
-### <span className="changelog-badge changelog-badge--update">変更・改善</span> Inspector のテーマプレビュー・操作感・文言を改善
+### <span className="changelog-badge changelog-badge--update">変更・改善</span> Inspector のテーマプレビューと文言を改善
 
-テーマのプレビュー表示を見やすく刷新し、Inspector 全体の文言と表記を統一しました。また、Inspector 操作時の引っかかりを軽減し、Reverb が Off のプリセットでは Decay と HF Decay を「Off」と表示して操作不可にしました。
+テーマのプレビュー表示を見やすく刷新し、Inspector 全体の文言を統一しました。Reverb が Off のプリセットでは Decay と HF Decay を操作不可にしています。
 
 ![刷新された 16 種類のテーマプレビュー一覧](/img/setup/console-themes.png)
 
@@ -200,36 +198,31 @@ Sound Mode タブの Reverb グラフを、実測の残響特性に合わせた�
 
 ### <span className="changelog-badge changelog-badge--update">変更・改善</span> 利用規約の免責表記を改訂
 
-同梱している `License/LICENSE.txt` の免責条項を、現状提供・仕様変更・損害免責に関する標準的な表現へ改訂しました。
+同梱している `License/LICENSE.txt` の免責表記を改訂しました。
 
 ## 軽量化 {#v023-performance}
 
 ### <span className="changelog-badge changelog-badge--update">変更・改善</span> 照明システムの待機中・描画負荷を軽減
 
-- コンソールで照明をオフ（または明るさ 0）にして消灯した後や、入場時の光過敏の警告に同意する前の待機中、ムービングライトの駆動計算・ビーム情報の転送・フォグ更新を休止するようにしました。
-- 入場時の光過敏の警告を閉じた後の不要な毎フレーム更新を停止しました。
-- ムービングライトのビーム描画と、消灯時の VRC Light Volumes 制御を軽量化しました。
+照明を消灯している間や、入場時の警告に同意する前の待機中は不要な更新を止めて負荷を抑えるようにしました。あわせて、ビーム描画や VRC Light Volumes 連動時の負荷も軽減しています。
 
-### <span className="changelog-badge changelog-badge--update">変更・改善</span> 視界エフェクトの GPU・追従負荷を軽減
+### <span className="changelog-badge changelog-badge--update">変更・改善</span> 視界エフェクトの描画負荷を軽減
 
-- 揺れ・グリッチ・色収差が発生していない平常時の画面読み取り回数を 3 回から 1 回へ削減し、BEAT エフェクトを使っていないときの余分な再読み取りも省きました。
-- 頭への追従処理も、頭の位置や向きが動いたときだけ更新するようにしました。
+エフェクトをかけていない平常時の処理を見直し、VRChat 上での GPU 負荷を軽減しました。
 
-### <span className="changelog-badge changelog-badge--update">変更・改善</span> 音声処理と待機中の負荷を軽減
+### <span className="changelog-badge changelog-badge--update">変更・改善</span> 音声処理の負荷を軽減
 
-- 音声分配処理の負荷を全体的に軽減しました。
-- 動画停止中の待機負荷を約半減し、再生終了時の無音処理も軽量化しました。
+音声処理全体を見直し、再生中・動画停止中ともに負荷を軽減しました。
 
-### <span className="changelog-badge changelog-badge--update">変更・改善</span> コンソール UI と Unity エディター操作を軽快化
+### <span className="changelog-badge changelog-badge--update">変更・改善</span> コンソール UI と Unity エディターの動作を軽快化
 
-- コンソール上で開いていないタブの不要な毎フレーム更新を停止し、コンソールから離れている間の画面内トグル状態のチェック頻度を抑えました。
-- オブジェクト数の多いワールドを Unity で編集しているときのバックグラウンド監視や自動更新処理を軽量化し、エディター操作時の引っかかりを軽減しました。
+開いていないタブやコンソールから離れている間の不要な更新を抑えました。あわせて、オブジェクト数の多いワールドを Unity で編集しているときの引っかかりも軽減しています。
 
 ## 外部連携 {#v023-integrations}
 
 ### <span className="changelog-badge changelog-badge--add">追加</span> 外部スイッチから自分だけ残響を切る「Reverb Bypass」を追加
 
-外部スイッチ用イベントに `_ReverbBypassOn`・`_ReverbBypassOff`・`_ReverbBypassToggle` を追加しました。押したユーザー本人の残響のみをオン・オフでき、操作権限は不要です。切り替え状態はユーザーごとに保存され、次回入場時も維持されます。
+残響が苦手なユーザーが自分の耳だけ残響を切れるよう、外部スイッチ用イベントに `_ReverbBypassOn`・`_ReverbBypassOff`・`_ReverbBypassToggle` を追加しました。操作権限は不要で、切り替え状態は次回入場時も維持されます。
 
 <div className="changelog-note">
 
