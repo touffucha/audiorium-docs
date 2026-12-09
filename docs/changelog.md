@@ -24,10 +24,10 @@ hide_table_of_contents: true
 <div id="v024-update" className="changelog-callout">
   <div className="changelog-callout__title">
     <span className="changelog-badge changelog-badge--notice">重要</span>
-    <span>前の版からの更新手順</span>
+    <span>v0.14 以前からの更新手順</span>
   </div>
 
-  前の版が入ったプロジェクトへそのまま上書きインポートすると、外したテーマのファイルが残りテーマの一覧に混ざります。
+  v0.14 以前の版が入ったプロジェクトへそのまま上書きインポートすると、外したテーマのファイルが残りテーマの一覧に混ざります。
   空の Scene を開いて `Assets/Audiorium` を削除し、本体、照明システム（導入時）の順にインポートした後、作業中の Scene を開いて保存してください。
   詳しい手順は <a href="#v023-update">v0.23 の更新手順</a> を参照してください。
 
