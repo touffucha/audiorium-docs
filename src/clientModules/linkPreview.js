@@ -85,7 +85,7 @@ if (ExecutionEnvironment.canUseDOM && window.matchMedia('(hover: hover)').matche
   };
 
   document.addEventListener('mouseover', (event) => {
-    const link = event.target.closest?.('.markdown a[href]:not(.hash-link):not(.zoomable-image)');
+    const link = event.target.closest?.('.markdown a[href]:not(.hash-link):not(.zoomable-image):not(.changelog-version__link)');
     if (!link) return;
     keep();
     if (link === hovered) return;

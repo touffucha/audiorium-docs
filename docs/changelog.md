@@ -15,13 +15,14 @@ hide_table_of_contents: true
   <span>β テストのフィードバックをもとに正式リリース版を仕上げています。</span>
 </div>
 
-<details className="changelog-version changelog-version--latest" open>
+<details id="v0.23" className="changelog-version changelog-version--latest" open>
 <summary>
   <span className="changelog-version__head">
     <span className="changelog-version__name">v0.23</span>
     <span className="changelog-version__meta changelog-version__meta--latest">最新</span>
     <span className="changelog-version__meta">β</span>
     <span className="changelog-version__meta">2026-12-09</span>
+    <VersionLink id="v0.23" />
   </span>
   <span className="changelog-version__lead">展示室サンプルシーンの一新、パッケージ構成の整理、照明システムの機能拡張とライトショー刷新、全体的な軽量化、外部スイッチによる Reverb Bypass の追加などを行いました。</span>
 </summary>
@@ -270,12 +271,13 @@ Sound Mode タブの Reverb グラフを、音の広がりが直感的に分か�
 
 </details>
 
-<details className="changelog-version">
+<details id="v0.14" className="changelog-version">
 <summary>
   <span className="changelog-version__head">
     <span className="changelog-version__name">v0.14</span>
     <span className="changelog-version__meta">β</span>
     <span className="changelog-version__meta">2026-11-20</span>
+    <VersionLink id="v0.14" />
   </span>
   <span className="changelog-version__lead">コンソールの Tips モード、外部スイッチからの操作、コンソール枠・台座の「木目」マテリアルを追加しました。</span>
 </summary>

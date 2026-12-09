@@ -253,6 +253,80 @@ function CropImage({ crop, children }) {
   );
 }
 
+// 更新履歴の各バージョンへの直リンクをコピーするボタン。summary の中にあるため開閉を止めつつ、右クリックでも URL を取れる <a> を使う
+function VersionLink({ id }) {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef(null);
+  useEffect(() => () => window.clearTimeout(timerRef.current), []);
+
+  const copy = (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      event.stopPropagation();
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    const url = new URL(`#${id}`, window.location.href).href;
+    window.history.replaceState(null, '', `#${id}`);
+    const markCopied = () => {
+      setCopied(true);
+      window.clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => setCopied(false), 1800);
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(url).then(markCopied, () => {
+        fallbackCopy(url);
+        markCopied();
+      });
+    } else {
+      fallbackCopy(url);
+      markCopied();
+    }
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.key === ' ') {
+      copy(event);
+    }
+  };
+
+  return (
+    <a
+      href={`#${id}`}
+      onClick={copy}
+      onKeyDown={handleKeyDown}
+      className={copied ? 'changelog-version__link changelog-version__link--copied' : 'changelog-version__link'}
+      aria-label={`${id} のリンクをコピー`}
+    >
+      <svg className="changelog-version__link-icon" viewBox="0 0 16 16" aria-hidden="true">
+        <path
+          d="M6.8 9.2a3 3 0 0 0 4.2 0l2-2a3 3 0 1 0-4.2-4.2L7.7 4.1M9.2 6.8a3 3 0 0 0-4.2 0l-2 2a3 3 0 1 0 4.2 4.2l1.1-1.1"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="square"
+        />
+      </svg>
+      <span aria-live="polite">{copied ? 'コピーしました' : 'リンク'}</span>
+    </a>
+  );
+}
+
+function fallbackCopy(text) {
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.opacity = '0';
+  document.body.appendChild(area);
+  area.select();
+  try {
+    document.execCommand('copy');
+  } finally {
+    document.body.removeChild(area);
+  }
+}
+
 export default {
   ...MDXComponents,
   img: ZoomableImage,
@@ -262,4 +336,5 @@ export default {
   AnnotatedImage,
   Spot,
   CropImage,
+  VersionLink,
 };

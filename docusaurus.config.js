@@ -34,7 +34,12 @@ const config = {
   ],
 
   plugins: [searchIndex],
-  clientModules: ['./src/clientModules/linkPreview.js', './src/clientModules/motion.js', './src/clientModules/intro.js'],
+  clientModules: [
+    './src/clientModules/linkPreview.js',
+    './src/clientModules/motion.js',
+    './src/clientModules/intro.js',
+    './src/clientModules/changelogHash.js',
+  ],
   headTags: [{ tagName: 'script', attributes: {}, innerHTML: "document.documentElement.dataset.motion = 'ready'; document.documentElement.dataset.intro = '';" }],
 
   presets: [

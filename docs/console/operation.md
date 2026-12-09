@@ -69,38 +69,106 @@ description: コンソールの各タブの表示条件、反映範囲、操作�
 
 ## Speaker EQ
 
-スピーカーごとに EQ（LOW CUT / HIGH CUT / Q）・REVERB・VOLUME を調整します。MASTER では全体のフィルター（FILTER）と、EQ の一時無効化（EQ Bypass）を操作できます。
+スピーカーごとに音質と音量を調整します。
 
-![コンソールの Speaker EQ タブ](/img/console/speaker-eq.webp)
+<AnnotatedImage>
+
+![コンソールの Speaker EQ タブ。1 SPEAKERS、2 EQ・VOLUME・REVERB、3 MASTER](/img/console/speaker-eq.webp)
+
+<Spot n={1} box={[62, 172, 404, 660]} />
+<Spot n={2} box={[490, 172, 1466, 724]} />
+<Spot n={3} box={[62, 945, 1876, 80]} />
+
+</AnnotatedImage>
+
+<div className="spot-guide">
+
+### SPEAKERS
+
+調整するスピーカーを選びます。上の図は、真上から見たスピーカーの配置です。ボタンに「L R」があるスピーカーは、左右 2 つの出力をまとめて調整します。
+
+### EQ・VOLUME・REVERB
+
+選んだスピーカー（左上に名前を表示）の音を調整します。LOW CUT・HIGH CUT は指定した周波数より低い音・高い音をカットし、LOW Q・HIGH Q はその周波数付近の強調の度合いを決めます。VOLUME と REVERB は、このスピーカーの音量と残響の量です。
+
+### MASTER
+
+FILTER は、すべてのスピーカーにかかるフィルターです。中央で Off、左へ動かすと高音が、右へ動かすと低音がカットされます。EQ Bypass を押すと、すべてのスピーカーの EQ を一時的に無効にします。
+
+</div>
 
 ## Live
 
 別売またはフルセットに含まれる [照明システム](../setup/lights.md) を配置すると表示されます。
 
-![コンソールの Live タブ](/img/console/live.webp)
+<AnnotatedImage>
 
-| 項目 | 内容 |
-| --- | --- |
-| SOUND | 全体の音フィルターと、押している間だけ低音（Low）・全体（Kill）・高音（High）を切る操作 |
-| LIGHTS | 照明の色（カラーホイール、Auto とプリセット 6 色） |
-| PATTERN | 照明パターン（Auto と 7 種類：Fan・Cross・Tent・Wave・Circle・Sweep・Pillar）、SPEED |
-| CUE | Blinder・Wash・Blackout・Strobe（押している間だけ有効） |
+![コンソールの Live タブ。1 SOUND、2 LIGHTS、3 PATTERN、4 CUE](/img/console/live.webp)
 
-照明の点滅への配慮には [入場時の光過敏の警告](../setup/entry-notice.md) を利用できます。
+<Spot n={1} box={[62, 172, 392, 830]} />
+<Spot n={2} box={[497, 172, 418, 830]} />
+<Spot n={3} box={[930, 172, 1008, 540]} />
+<Spot n={4} box={[930, 742, 1008, 258]} />
+
+</AnnotatedImage>
+
+<div className="spot-guide">
+
+### SOUND
+
+Filter は全体の音にかかるフィルターです。Low・Kill・High は、押している間だけ低音・全体・高音を切ります。
+
+### LIGHTS
+
+照明の色を、カラーホイールか、Auto とプリセット 6 色のボタンで選びます。
+
+### PATTERN
+
+照明の動きを、Auto と 7 種類（Fan・Cross・Tent・Wave・Circle・Sweep・Pillar）から選びます。SPEED で動きの速さを変えます。
+
+### CUE
+
+Blinder・Wash・Blackout・Strobe は、押している間だけ有効になります。照明の点滅への配慮には [入場時の光過敏の警告](../setup/entry-notice.md) を利用できます。
+
+</div>
 
 ## Effects
 
-視界エフェクトと LTCGI の光を調整します（操作したユーザーの画面にのみ反映）。LTCGI は Scene に LTCGI がある場合のみ表示されます。
+視界エフェクトと LTCGI の光を調整します。操作したユーザーの画面にのみ反映されます。
 
-![コンソールの Effects タブ](/img/console/effects.webp)
+<AnnotatedImage>
 
-| 区分 | 項目 | 内容 |
-| --- | --- | --- |
-| BEAT | Tremor・Radial・Chroma・Glitch | AudioLink に反応して視界にエフェクトを発生 |
-| LOOK | NTSC・VHS・Bleach・Dither・Cel・Sketch・Neon | 視界全体の質感を変更 |
-| WORLD | Echo | 動画プレイヤーのスクリーンに AudioLink 連動エフェクトを追加 |
-| WORLD | Invert | AudioLink に反応して白い立方体をランダムに出現 |
-| WORLD | LTCGI | 動画スクリーンの光を壁や床に反映（LTCGI Light で明るさ調整） |
-| FX Bypass | — | LTCGI を除くすべてのエフェクトを一時無効化 |
+![コンソールの Effects タブ。1 BEAT、2 LOOK、3 WORLD、4 FX Bypass](/img/console/effects.webp)
 
-視界エフェクトは画面酔いを起こすことがあります。注意文の表示は [視界エフェクト](../setup/visual-effects.md) で設定します。
+<Spot n={1} box={[54, 172, 1894, 562]} />
+<Spot n={2} box={[54, 778, 1894, 68]} />
+<Spot n={3} box={[54, 880, 1008, 140]} />
+<Spot n={4} box={[1640, 880, 308, 74]} />
+
+</AnnotatedImage>
+
+<div className="spot-guide">
+
+### BEAT
+
+AudioLink に反応して、視界にエフェクトを発生させます（Tremor・Radial・Chroma・Glitch）。チェックを入れると有効になり、横のスライダーで強さを調整します。
+
+### LOOK
+
+視界全体の質感を変えます（NTSC・VHS・Bleach・Dither・Cel・Sketch・Neon）。
+
+### WORLD
+
+| 項目 | 内容 |
+| --- | --- |
+| LTCGI | 動画スクリーンの光を壁や床に反映します（LTCGI Light で明るさを調整）。Scene に LTCGI がある場合のみ表示されます |
+| Echo | 動画プレイヤーのスクリーンに、AudioLink 連動のエフェクトを追加します |
+| Invert | AudioLink に反応して、白い立方体をランダムに出現させます |
+
+### FX Bypass
+
+LTCGI を除くすべてのエフェクトを、一時的に無効にします。
+
+</div>
+
+視界エフェクトは画面酔いを起こすことがあります。右上の注意文の表示は [視界エフェクト](../setup/visual-effects.md) で設定します。

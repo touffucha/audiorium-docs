@@ -1405,6 +1405,7 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
   border: 0;
   border-radius: 0;
   box-shadow: none;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--space-4));
 }
 
 .changelog .changelog-version > summary {
@@ -1465,6 +1466,48 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
   width: 6px;
   height: 6px;
   background: currentColor;
+}
+
+/* 版の直リンク取得ボタン：目次のチップと同じ右上 6px 切り欠きの静かな枠。押すと反転してコピー完了を示す */
+.changelog-version__head .changelog-version__link {
+  --chip-line: var(--color-border);
+  --chip-fill: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 2px var(--space-3) 2px var(--space-2);
+  background: linear-gradient(
+    225deg,
+    transparent 4.24px,
+    var(--chip-line) 4.24px,
+    var(--chip-line) 5.24px,
+    var(--chip-fill) 5.24px
+  );
+  box-shadow: inset 0 0 0 1px var(--chip-line);
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+  color: var(--color-caption);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease-out);
+}
+
+.changelog-version__link-icon {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.changelog-version__head .changelog-version__link:hover,
+.changelog-version__head .changelog-version__link.changelog-version__link--copied {
+  --chip-line: var(--color-primary);
+  --chip-fill: var(--color-primary);
+  color: var(--color-on-primary);
+  text-decoration: none;
 }
 
 .changelog-version__lead {
@@ -1730,6 +1773,10 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
   .changelog-version__meta:not(.changelog-version__meta--latest) + .changelog-version__meta {
     padding-left: 0;
     border-left: 0;
+  }
+
+  .changelog-version__head .changelog-version__link {
+    margin-left: 0;
   }
 
   .changelog-callout {
