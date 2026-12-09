@@ -18,13 +18,12 @@ description: Audiorium の動作環境と、構成ごとの必要な外部パッ
 
 次のパッケージは Audiorium に含まれていません。各作者の配布先から入手し、それぞれの規約に従ってご利用ください。Audiorium についてのお問い合わせは、各作者ではなく当ショップへお願いいたします。
 
-特別な事情がない限り、次の 5 つのパッケージをすべて導入することをおすすめします。
-構成ごとの必須・任意は、次の表のとおりです。
+特別な事情がない限り、お使いの動画プレイヤー（YamaPlayer か VizVid）と、AudioLink・LTCGI・VRC Light Volumes の導入をおすすめします。
+動画プレイヤーは、[YamaPlayer](https://booth.pm/ja/items/4768863)（動作確認済み 1.5.19）か [VizVid](https://booth.pm/ja/items/5056077)（動作確認済み 1.8.3）のどちらか 1 つが、どの構成でも必須です。
+そのほかのパッケージの構成ごとの必須・任意は、次の表のとおりです。
 
 | パッケージ | 動作確認済み | 本体のみ | 照明システムあり | サンプルシーン | 入手先 |
 | --- | --- | --- | --- | --- | --- |
-| YamaPlayer | 1.5.19 | いずれか必須 | いずれか必須 | いずれか必須 | [BOOTH](https://booth.pm/ja/items/4768863) |
-| VizVid | 1.8.3 | いずれか必須 | いずれか必須 | いずれか必須 | [BOOTH](https://booth.pm/ja/items/5056077) |
 | AudioLink | 3.1.2 | 必須（※） | 必須 | 必須 | [GitHub](https://github.com/llealloo/audiolink) |
 | LTCGI | 1.7.4 | 任意 | 必須 | 必須 | [GitHub](https://github.com/PiMaker/ltcgi#download) |
 | VRC Light Volumes | 3.0.1 | LTCGI 使用時は必須 | 必須 | 必須 | [GitHub](https://github.com/REDSIM/VRCLightVolumes) |
