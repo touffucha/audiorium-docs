@@ -22,11 +22,50 @@ description: コンソールの各タブの表示条件、反映範囲、操作�
 
 音の響きのプリセットと残響（Reverb）を切り替えます。
 
-![コンソールの Sound Mode タブ](/img/console/sound.webp)
+<AnnotatedImage>
 
-- **PRESETS**：ワールド制作者が用意した 5 つのプリセットを切り替えます。
-- **Slot A・B・C**：調整した音を保存・呼び出しできる枠です。呼び出すとワールド全体に反映されます。保存内容は保存したユーザー本人だけが利用でき、次回入場時も残ります。
-- **REVERB**：種類（Room・Hall・Cathedral・Off）と、Wet・Reverb Level・Decay・HF Decay・Pre-Delay を調整します。
+![コンソールの Sound Mode タブ。1 PRESETS、2 Slot A–C、3 CURRENT STATE、4 REVERB](/img/console/sound.webp)
+
+<Spot n={1} box={[62, 172, 1876, 270]} />
+<Spot n={2} box={[62, 459, 1116, 182]} />
+<Spot n={3} box={[1202, 459, 736, 182]} />
+<Spot n={4} box={[62, 658, 1876, 341]} />
+
+</AnnotatedImage>
+
+<div className="spot-guide">
+
+### PRESETS
+
+ワールド制作者が用意した 5 つのプリセットを切り替えます。
+
+### Slot A–C
+
+調整した音を「保存」で保存し、呼び出せる枠です。呼び出すとワールド全体に反映されます。保存内容は保存したユーザー本人だけが利用でき、次回入場時も残ります。
+
+### CURRENT STATE
+
+いまワールドに適用されているプリセットと、残響の種類が表示されます。
+
+### REVERB
+
+<CropImage crop={[20, 648, 960, 360]}>
+
+![REVERB の種類のボタンとグラフ](/img/console/sound.webp)
+
+</CropImage>
+
+残響の種類を選びます。Room・Hall・Cathedral の順に長く響き、Off は残響なしです。ボタンの下のグラフは、残響の大きさと長さを表します。
+
+<CropImage crop={[985, 648, 960, 360]}>
+
+![REVERB のスライダー](/img/console/sound.webp)
+
+</CropImage>
+
+各スライダーで、残響の量や長さを調整します。項目の意味は、Inspector の [Reverb](../setup/sound-mode.md#reverb) と同じです。
+
+</div>
 
 ## Speaker EQ
 

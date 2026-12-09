@@ -788,6 +788,135 @@ body {
   white-space: nowrap;
 }
 
+/* 画面を指して説明する図（MDXComponents の AnnotatedImage・Spot・CropImage）。
+   幅は撮影の倍率で縮めた大きさ（--image-width）を上限に、本文の幅に合わせて縮む。外枠の 2 本の線の分（6 px と 1 px が左右）を足す */
+.markdown .zoomable-image.zoomable-image--sized {
+  display: block;
+  width: 100%;
+  max-width: calc(var(--image-width) + 2 * var(--frame) + 2px);
+}
+
+/* 切り出しの図は、すぐ下の説明・表と組にする（図→説明は 16px、前の説明→次の切り出し図は 40px にして帰属を明確にする） */
+.markdown .figure.figure--crop {
+  margin-bottom: var(--space-3);
+}
+
+.markdown p + .figure.figure--crop,
+.markdown .table-scroll + .figure.figure--crop {
+  margin-top: var(--space-h3);
+}
+
+.annotated-image {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+}
+
+.markdown .annotated-image > img,
+.lightbox .annotated-image > img {
+  width: 100%;
+}
+
+/* 区画の枠：コンソールの CURRENT STATE と同じ、1 px の線と左上・右下の括弧。
+   コンソールの画面はテーマによらず暗いので、線と番号は明るい色に固定し、明るいカード（選択中の Cinema など）に重なる所でも消えないよう墨の縁を付ける */
+.annotated-image__spot {
+  --bracket-line: var(--color-mist-50);
+  --bracket-corner: var(--color-mist-50);
+  position: absolute;
+  background:
+    linear-gradient(var(--bracket-corner), var(--bracket-corner)) left top / 12px 2px no-repeat,
+    linear-gradient(var(--bracket-corner), var(--bracket-corner)) left top / 2px 12px no-repeat,
+    linear-gradient(var(--bracket-corner), var(--bracket-corner)) right bottom / 12px 2px no-repeat,
+    linear-gradient(var(--bracket-corner), var(--bracket-corner)) right bottom / 2px 12px no-repeat,
+    linear-gradient(var(--bracket-line), var(--bracket-line)) left top / 100% 1px no-repeat,
+    linear-gradient(var(--bracket-line), var(--bracket-line)) left bottom / 100% 1px no-repeat,
+    linear-gradient(var(--bracket-line), var(--bracket-line)) left top / 1px 100% no-repeat,
+    linear-gradient(var(--bracket-line), var(--bracket-line)) right top / 1px 100% no-repeat;
+  filter: drop-shadow(0 0 1px var(--color-ink-900));
+  pointer-events: none;
+}
+
+/* 番号：枠の左上の角を挟む位置に置く。狭い画面幅でも画像の左端をはみ出さず文字被りを抑えるよう、コンテナ幅に応じて少し縮める */
+.annotated-image__number {
+  position: absolute;
+  top: -14px;
+  left: -14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: var(--color-mist-50);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%);
+}
+
+@container (max-width: 520px) {
+  .annotated-image__number {
+    top: -8px;
+    left: -8px;
+    width: 16px;
+    height: 16px;
+    font-size: 11px;
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 0 100%);
+  }
+}
+
+/* 切り出し：窓の中で元の画像を大きく置き、はみ出した所を隠す */
+.crop-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.markdown .crop-image > img,
+.lightbox .crop-image > img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+/* 拡大表示の中の図：撮影した大きさで出し、画面より広いときだけ幅に収める */
+.lightbox__frame {
+  flex: none;
+  display: block;
+  max-width: 100%;
+  margin: auto;
+  animation: pop-in 0.34s var(--ease-pop) both;
+}
+
+/* 指差しの図に続く見出し：■ の代わりに、図の番号と同じ番号の四角を置く（図の上では明るい四角、本文の上では墨の四角） */
+.markdown .spot-guide {
+  counter-reset: spot;
+}
+
+.markdown .spot-guide h3 {
+  counter-increment: spot;
+  padding-left: calc(20px + var(--space-2));
+}
+
+.markdown .spot-guide h3::before {
+  content: counter(spot);
+  top: calc(0.725em - 10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%);
+}
+
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
@@ -1108,6 +1237,11 @@ body {
   animation: pop-in 0.34s var(--ease-pop) both;
 }
 
+.lightbox .lightbox__frame img {
+  margin: 0;
+  animation: none;
+}
+
 .link-preview:not([hidden]) {
   animation: rise-in 0.22s var(--ease-out) both;
 }
@@ -1115,6 +1249,7 @@ body {
 /* 画像のフレーム：コンソールで選択中のカードと同じ、明るい帯の内側に細い線を 1 本入れた二重の縁 */
 .zoomable-image.plate {
   --frame: 6px;
+  --plate-cut: polygon(0 0, calc(100% - var(--cut) + 0.6px) 0, 100% calc(var(--cut) - 0.6px), 100% 100%, 0 100%);
   padding: calc(var(--frame) + 1px);
 }
 
@@ -1129,7 +1264,16 @@ body {
 }
 
 .zoomable-image.plate img {
-  clip-path: polygon(0 0, calc(100% - var(--cut) + 0.6px) 0, 100% calc(var(--cut) - 0.6px), 100% 100%, 0 100%);
+  clip-path: var(--plate-cut);
+}
+
+/* 切り出し図は、画像本体ではなく切り出し窓に右上の切り欠きを付ける */
+.zoomable-image.plate .crop-image {
+  clip-path: var(--plate-cut);
+}
+
+.zoomable-image.plate .crop-image > img {
+  clip-path: none;
 }
 
 /* 開いたときの演出：ページを読み込むたびに、ページの上に暗い幕と演出の層を重ねる。暗い幕は、演出の層が最初の 1 コマを描くまで出しておく */

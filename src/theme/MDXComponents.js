@@ -10,15 +10,16 @@ const pageScaleWidth = (image) => Math.round(image.naturalWidth / CaptureScale);
 // <Figure> の中では、画像の段落を figure で包まず、画像だけを出す（図の外枠は <Figure> が持つ）
 const InFigure = createContext(false);
 
-function Lightbox({ src, alt, width, onClose }) {
+// 押して開く拡大表示。中身は画像 1 枚のほか、番号の枠を重ねた図や切り出した図も渡せる
+function Lightbox({ label, onClose, children }) {
   useEffect(() => {
     const closeOnEscape = (event) => event.key === 'Escape' && onClose();
     document.addEventListener('keydown', closeOnEscape);
     return () => document.removeEventListener('keydown', closeOnEscape);
   }, [onClose]);
   return createPortal(
-    <div className="lightbox" role="dialog" aria-modal="true" aria-label={alt} onClick={onClose}>
-      <img src={src} alt={alt} style={{ width }} />
+    <div className="lightbox" role="dialog" aria-modal="true" aria-label={label} onClick={onClose}>
+      {children}
     </div>,
     document.body,
   );
@@ -60,7 +61,11 @@ function ZoomableImage(props) {
       <a href={src} onClick={zoom} className={full ? 'zoomable-image zoomable-image--full plate' : 'zoomable-image plate'}>
         <img {...rest} src={src} ref={ref} loading="lazy" onLoad={full ? undefined : measure} style={!full && width ? { width } : undefined} />
       </a>
-      {zoomedWidth > 0 && <Lightbox src={src} alt={props.alt} width={zoomedWidth} onClose={() => setZoomedWidth(0)} />}
+      {zoomedWidth > 0 && (
+        <Lightbox label={props.alt} onClose={() => setZoomedWidth(0)}>
+          <img src={src} alt={props.alt} style={{ width: zoomedWidth }} />
+        </Lightbox>
+      )}
     </>
   );
 }
@@ -122,10 +127,139 @@ function Table(props) {
   );
 }
 
+// ── 画面を指して説明する図 ──────────────────────────────
+// 中に Markdown の画像を 1 枚書く（![…](…) は、ビルドで画像の有無と大きさが確かめられる）。
+// 座標はどれも、撮影した画像の px で [左, 上, 幅, 高さ] と書く。画像の上では % に直すので、図と一緒に縮む
+
+// 子の中から Markdown の画像を探す（画像だけの段落は p の中に img がある）
+function findImage(children) {
+  for (const child of React.Children.toArray(children)) {
+    if (!React.isValidElement(child)) continue;
+    if (child.type === ZoomableImage) return child.props;
+    const found = findImage(child.props?.children);
+    if (found) return found;
+  }
+  return null;
+}
+
+function findSpots(children) {
+  return React.Children.toArray(children).flatMap((child) => {
+    if (!React.isValidElement(child)) return [];
+    if (child.type === Spot) return [child];
+    return findSpots(child.props?.children);
+  });
+}
+
+const percentOf = (value, total) => `${(value / total) * 100}%`;
+
+// 図の外枠と、押して拡大する動き。幅は撮影の倍率で縮めた大きさを上限に、本文の幅に合わせて縮む
+function SizedPlate({ href, label, caption, naturalWidth, className, children }) {
+  const [zoomed, setZoomed] = useState(false);
+  const zoom = (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    setZoomed(true);
+  };
+  return (
+    <figure className={className ? `figure ${className}` : 'figure'}>
+      <a
+        href={href}
+        onClick={zoom}
+        className="zoomable-image zoomable-image--sized plate"
+        style={{ '--image-width': `${naturalWidth / CaptureScale}px` }}
+      >
+        {children}
+      </a>
+      {caption && <figcaption className="figure__caption">{caption}</figcaption>}
+      {zoomed && (
+        <Lightbox label={label} onClose={() => setZoomed(false)}>
+          <span className="lightbox__frame" style={{ width: naturalWidth }}>
+            {children}
+          </span>
+        </Lightbox>
+      )}
+    </figure>
+  );
+}
+
+const ImageSize = createContext(null);
+
+// 画面全体の図に、区画の枠と番号を重ねる。番号は、図の後に続く見出し（.spot-guide の h3）の番号と同じ順に付ける
+//   <AnnotatedImage>
+//   ![…](/img/console/sound.webp)
+//   <Spot n={1} box={[62, 172, 1876, 270]} />
+//   </AnnotatedImage>
+function AnnotatedImage({ children }) {
+  const image = findImage(children);
+  if (!image) return null;
+  const width = Number(image.width);
+  const height = Number(image.height);
+  if (!width || !height) return null;
+  return (
+    <SizedPlate href={image.src} label={image.alt} caption={image.title} naturalWidth={width}>
+      <ImageSize.Provider value={{ width, height }}>
+        <span className="annotated-image">
+          <img src={image.src} alt={image.alt} width={width} height={height} loading="lazy" />
+          {findSpots(children)}
+        </span>
+      </ImageSize.Provider>
+    </SizedPlate>
+  );
+}
+
+function Spot({ n, box }) {
+  const size = useContext(ImageSize);
+  if (!size) return null;
+  const [x, y, w, h] = box;
+  return (
+    <span
+      className="annotated-image__spot"
+      style={{
+        left: percentOf(x, size.width),
+        top: percentOf(y, size.height),
+        width: percentOf(w, size.width),
+        height: percentOf(h, size.height),
+      }}
+    >
+      <span className="annotated-image__number">{n}</span>
+    </span>
+  );
+}
+
+// 画像の一部だけを、撮影の倍率のまま切り出して見せる。新しい画像のファイルは作らない
+//   <CropImage crop={[0, 416, 780, 130]}>
+//   ![…](/img/setup/sound-mode.png)
+//   </CropImage>
+function CropImage({ crop, children }) {
+  const image = findImage(children);
+  if (!image) return null;
+  const width = Number(image.width);
+  const height = Number(image.height);
+  if (!width || !height) return null;
+  const [x, y, w, h] = crop;
+  return (
+    <SizedPlate href={image.src} label={image.alt} caption={image.title} naturalWidth={w} className="figure--crop">
+      <span className="crop-image" style={{ aspectRatio: `${w} / ${h}` }}>
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={width}
+          height={height}
+          loading="lazy"
+          style={{ width: percentOf(width, w), left: `-${percentOf(x, w)}`, top: `-${percentOf(y, h)}` }}
+        />
+      </span>
+    </SizedPlate>
+  );
+}
+
 export default {
   ...MDXComponents,
   img: ZoomableImage,
   p: Paragraph,
   table: Table,
   Figure,
+  AnnotatedImage,
+  Spot,
+  CropImage,
 };
