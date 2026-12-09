@@ -18,7 +18,7 @@ import heroShowroom from '@site/static/img/overview/hero-showroom.webp';
 
   Audiorium は音響・照明・シェーダーによる視界エフェクトを自由に操作できるコンソールです。
 
-  いつもの動画視聴、音楽体験を一段上のものに引き上げます。
+  いつもの動画視聴、音楽鑑賞を一段上の体験に引き上げます。
 
   </div>
   <nav className="overview-entries" aria-label="最初に読むページ">
