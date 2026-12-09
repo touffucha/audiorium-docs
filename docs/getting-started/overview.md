@@ -16,9 +16,9 @@ import heroShowroom from '@site/static/img/overview/hero-showroom.webp';
   <h1 className="overview-hero__title"><span className="overview-hero__kind">音響・演出コンソール</span>{' '}<span className="overview-hero__name">Audiorium</span></h1>
   <div className="overview-hero__lead">
 
-  動画プレイヤーの音を、ワールドのスピーカーから鳴らします。
+  Audiorium は音響・照明・シェーダーによる視界エフェクトを自由に操作できるコンソールです。
 
-  ユーザーは、ワールド内のコンソールで音の響き・照明・視界エフェクトを操作します。
+  いつもの動画視聴、音楽体験を一段上のものに引き上げます。
 
   </div>
   <nav className="overview-entries" aria-label="最初に読むページ">
