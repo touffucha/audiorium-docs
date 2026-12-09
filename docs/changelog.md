@@ -226,7 +226,7 @@ Sound Mode タブの Reverb グラフを、音の広がりが直感的に分か�
 
 <div className="changelog-note">
 
-※設定手順は「[スイッチから操作する](./setup/switches.md)」を参照してください。
+※設定手順は「[LuraSwitch2 などから操作する](./setup/switches.md)」を参照してください。
 
 </div>
 
@@ -354,7 +354,7 @@ LuraSwitch2、UI の Button、自作の UdonSharp などから、FX Bypass・Rev
 
 ※スイッチの送り先として、`AudioriumSetup` の中に `SwitchEvents` オブジェクトを配置します（Add Audiorium 実行時および自動更新時に生成）。
 
-※設定手順は「[スイッチから操作する](./setup/switches.md)」を参照してください。
+※設定手順は「[LuraSwitch2 などから操作する](./setup/switches.md)」を参照してください。
 
 </div>
 

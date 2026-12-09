@@ -83,4 +83,4 @@ TMP Importer のウィンドウが表示された場合は、「Import TMP Essen
 | スピーカーを追加・削除する、音の届く範囲を変える | [スピーカー](../setup/speakers.md) |
 | 音のプリセットや視界エフェクトの初期設定を変える | [Sound Mode](../setup/sound-mode.md) / [視界エフェクト](../setup/visual-effects.md) |
 | 操作権限・Tips・操作音・音声バッファを変える | [詳細](../setup/advanced.md) |
-| 照明システムや外部スイッチ連携を追加する | [照明システム](../setup/lights.md) / [スイッチから操作する](../setup/switches.md) |
+| 照明システムや外部スイッチ連携を追加する | [照明システム](../setup/lights.md) / [LuraSwitch2 などから操作する](../setup/switches.md) |

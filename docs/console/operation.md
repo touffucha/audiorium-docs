@@ -16,7 +16,7 @@ description: コンソールの各タブの表示条件、反映範囲、操作�
 | Live | ワールド全体（GLOBAL） | 必要 | 照明システムが有効 |
 | Effects | 操作したユーザーの画面のみ（LOCAL） | 不要 | 「Effects を有効化」がオン |
 
-操作権限は [詳細](../setup/advanced.md#操作権限) で設定します。FX Bypass・Reverb・プリセットはワールド内のスイッチからも切り替えられます（[スイッチから操作する](../setup/switches.md)）。
+操作権限は [詳細](../setup/advanced.md#操作権限) で設定します。FX Bypass・Reverb・プリセットはワールド内のスイッチからも切り替えられます（[LuraSwitch2 などから操作する](../setup/switches.md)）。
 
 ## Sound Mode
 

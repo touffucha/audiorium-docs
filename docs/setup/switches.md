@@ -1,13 +1,13 @@
 ---
-title: スイッチから操作する
-sidebar_label: スイッチから操作する
+title: LuraSwitch2 などから操作する
+sidebar_label: LuraSwitch2 などから操作する
 description: ワールドに配置したスイッチやボタンから、コンソールを使わずに FX Bypass・Reverb Bypass・Reverb・プリセットを切り替える
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# スイッチから操作する
+# LuraSwitch2 などから操作する
 
 視界エフェクトや残響の停止（FX Bypass・Reverb Bypass）、Reverb、プリセットの切り替えを、ワールド内のスイッチやボタンに割り当てられます。イベント入口にスイッチを配置して、ユーザーがワンクリックで視界エフェクトや残響を切るような使い方ができます。
 
@@ -17,9 +17,9 @@ import TabItem from '@theme/TabItem';
 
 | イベント名 | 動作 | 反映範囲 | 操作権限 |
 | --- | --- | --- | --- |
-| `_FxBypassOn` | FX Bypass をオンにし、視界エフェクトを停止 | 押したユーザーの画面のみ | 不要 |
-| `_FxBypassOff` | FX Bypass をオフにし、視界エフェクトを再開 | 押したユーザーの画面のみ | 不要 |
-| `_FxBypassToggle` | FX Bypass のオン・オフを切り替え | 押したユーザーの画面のみ | 不要 |
+| `_FxBypassOn` | FX Bypass をオンにし、視界エフェクトを停止 | 押したユーザーのみ | 不要 |
+| `_FxBypassOff` | FX Bypass をオフにし、視界エフェクトを再開 | 押したユーザーのみ | 不要 |
+| `_FxBypassToggle` | FX Bypass のオン・オフを切り替え | 押したユーザーのみ | 不要 |
 | `_ReverbBypassOn` | Reverb Bypass をオンにし、残響を停止 | 押したユーザーのみ | 不要 |
 | `_ReverbBypassOff` | Reverb Bypass をオフにし、残響を再開 | 押したユーザーのみ | 不要 |
 | `_ReverbBypassToggle` | Reverb Bypass のオン・オフを切り替え | 押したユーザーのみ | 不要 |
