@@ -30,6 +30,8 @@ VCC で追加した後、Hierarchy の右クリックメニュー（またはメ
 | YamaPlayer | **YamaPlayer › Main (With screen and UI)** |
 | VizVid | **VizVid › Video Player (On-Screen Controls)** |
 
+※動作確認済みバージョンでのメニュー名です。バージョンによって名称が異なる場合は各プレイヤーのマニュアルを参照してください。
+
 続けて [Audiorium を配置して接続します](../getting-started/quick-start.md#audiorium-を配置する)。
 
 ## 別の動画プレイヤーに差し替える

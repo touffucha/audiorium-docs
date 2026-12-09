@@ -25,7 +25,7 @@ VRChat Creator Companion（VCC）で作成したワールドのプロジェク�
 
 :::warning インポート時の注意
 
-- **VizVid と VRC Light Volumes を両方導入する場合**：VRC Light Volumes を先に導入します。VizVid が先だとコンパイルエラーになります（[トラブルシューティング](../help/troubleshooting.md#vizvid-と-vrc-light-volumes-を入れるとコンパイルエラーになるセーフモード)）。
+- **VizVid と VRC Light Volumes を両方導入する場合**：VRC Light Volumes を先に導入します。動作確認済みバージョン（VizVid 1.8.3 / VRC Light Volumes 3.0.1）では、VizVid を先に導入するとコンパイルエラーになる場合があります（[トラブルシューティング](../help/troubleshooting.md#vizvid-と-vrc-light-volumes-を入れるとコンパイルエラーになるセーフモード)）。
 - **照明システムは本体の後に導入**：先にインポートすると、本体をインポートするまでコンパイルエラーになります（照明システム単体では動作しません）。
 - **サンプルシーンを開く場合**：AudioLink・VRC Light Volumes・LTCGI の 3 つをすべて追加します。不足していると一部 Prefab が Missing になります。
 

@@ -9,12 +9,6 @@ hide_table_of_contents: true
 
 <div className="changelog">
 
-<div className="changelog-upcoming">
-  <span className="changelog-upcoming__name">v1.0.0</span>
-  <span className="changelog-version__meta">発売準備中</span>
-  <span>β テストのフィードバックをもとに正式リリース版を仕上げています。</span>
-</div>
-
 <details id="v0.23" className="changelog-version changelog-version--latest" open>
 <summary>
   <span className="changelog-version__head">
@@ -51,13 +45,8 @@ hide_table_of_contents: true
   3. 本体（`Audiorium`）の unitypackage をインポートし、照明システムを導入している場合は続けて `AudioriumLightingSystem` をインポートします。
   4. 作業中の Scene を開きます。コンソール・台座・視界エフェクトが自動で v0.23 へ更新されるので、完了後に Scene を保存します。
 
-  `Assets/Audiorium` を削除して入れ直しても、Scene に配置済みのスピーカー・視聴位置・コンソール・照明の位置と回転、Inspector の各設定値はそのまま引き継がれます。
+  上記の手順で入れ直した場合、Scene に配置済みのスピーカー・視聴位置・コンソール・照明の位置と回転、Inspector の各設定値は引き継がれる設計です（念のため、作業前にプロジェクトのバックアップを取ることを推奨します）。
 
-  <div className="changelog-note">
-
-  ※v1.0.0 の発売以降はフォルダー構成を維持し、上書きインポートのみで更新できる運用にします。
-
-  </div>
 </div>
 
 ## サンプルシーン {#v023-samples}
@@ -105,7 +94,7 @@ hide_table_of_contents: true
 
 ### <span className="changelog-badge changelog-badge--add">追加</span> VRC Light Volumes 連動と「Scene で向きを表示」を追加
 
-照明システムの Inspector と各灯体の Inspector に「VRC Light Volumes」を追加しました（VRC Light Volumes 3 以降に対応）。オンにすると照明の光がライトショーに連動してアバターや対応シェーダーの壁・床に当たります。Scene に `LightVolumeManager` がある場合はデフォルトでオンになります。
+照明システムの Inspector と各灯体の Inspector に「VRC Light Volumes」を追加しました（VRC Light Volumes 3 系に対応。動作確認済みバージョンは「[動作環境と必要なパッケージ](./getting-started/requirements.md)」を参照）。オンにすると照明の光がライトショーに連動してアバターや対応シェーダーの壁・床に当たります。Scene に `LightVolumeManager` がある場合はデフォルトでオンになります。
 
 あわせて、配置時に照射方向を把握しやすくするため、選択した照明の向きを Scene ビューに線で表示する「Scene で向きを表示」を追加しました。
 
@@ -119,8 +108,8 @@ hide_table_of_contents: true
 
 従来の MODE A / B の切り替えを廃止し、曲の展開に自然に沿うようライトショーを作り直しました。
 
-- キックとスネアから拍を取り、A メロでもリズムに合わせて動き続けます。
-- 曲のブレイク（音の止まり）やサビの勢いに応じて、暗転や盛り上がりへ切り替わります。
+- 音声のリズム成分（キック・スネア帯域など）から拍を検出するようにし、落ち着いたパートでも動きが途切れにくくなりました。
+- 音の途切れや盛り上がりの変化に応じて、暗転や展開が切り替わるように調整しています。
 - 小規模な部屋でも壁際のムービングライトが自然に動くよう調整しています。
 
 ### <span className="changelog-badge changelog-badge--update">変更・改善</span> LED バーの造形・質感を刷新
@@ -145,7 +134,7 @@ LED バーの筐体モデルとレンズの質感を作り直しました。消�
 
 コンソールの枠と台座のマテリアルに、落ち着いた色味の「ダークウッド」を追加しました。
 
-また、枠や台座のマテリアルを手動で差し替えた場合は Inspector に「カスタム」と表示されるようになり、切り替えやパッケージ更新時に上書きされなくなりました。Inspector で選び直すと製品のマテリアルに戻せます。
+また、枠や台座のマテリアルを手動で差し替えた場合は Inspector に「カスタム」と表示されるようになり、設定の切り替えや自動更新時に製品マテリアルで上書きされないようにしました。Inspector で選び直すと製品のマテリアルに戻せます。
 
 <div className="changelog-media-grid">
 
@@ -181,7 +170,7 @@ Sound Mode タブの Reverb グラフを、音の広がりが直感的に分か�
 
 ### <span className="changelog-badge changelog-badge--add">追加</span> Inspector の表示言語に Scene 上のコンソール言語が連動
 
-編集時に画面を確認しやすくなるよう、`AudioriumSetup` の Inspector で Language を切り替えると Scene ビュー上のコンソール表示言語も連動するようにしました。VRChat 上では従来どおり各ユーザーの言語に合わせて表示されます。
+編集時に画面を確認しやすくなるよう、`AudioriumSetup` の Inspector で Language を切り替えると Scene ビュー上のコンソール表示言語も連動するようにしました。VRChat 上では従来どおり、対応言語の範囲で各ユーザーの言語設定に合わせて表示されます。
 
 ### <span className="changelog-badge changelog-badge--update">変更・改善</span> Inspector のテーマプレビューと文言を改善
 
@@ -314,9 +303,9 @@ v0.14 の 2 つの unitypackage を上書きインポートすると、以前の
 
 <div className="changelog-note">
 
-※スピーカーと照明の配置、Inspector の設定はそのまま残ります。
+※スピーカーと照明の配置、Inspector の設定は引き継がれる設計です（作業前のバックアップを推奨します）。
 
-※v0.10 で使っていたファイルの一部はプロジェクトに残りますが、動作には影響しません。
+※v0.10 で使用していたファイルの一部がプロジェクトに残りますが、v0.14 時点の動作には通常影響ありません。
 
 </div>
 
@@ -387,7 +376,7 @@ LuraSwitch2、UI の Button、自作の UdonSharp などから、FX Bypass・Rev
 - Inspector を開いただけで Scene が変更済みの状態になる問題を修正しました。
 - Unity エディターのテーマを Light にしている場合、EQ のグラフと 0 dB の目盛りがほとんど見えない問題を修正しました。
 - Inspector のスライダーを動かした直後に、別のプリセットやオブジェクトを選択したり Ctrl+Z を押したりすると変更した値が消える場合がある問題を修正しました。
-- プリセット名・説明、入場時の警告、視界エフェクトの注意文に、コンソールの TextMesh Pro フォントにない文字を入力するとエラーが発生する問題を修正しました（フォントに含まれない文字は VRChat 標準フォントで表示されます）。
+- プリセット名・説明、入場時の警告、視界エフェクトの注意文に、コンソールの TextMesh Pro フォントにない文字を入力するとエラーが発生する問題を修正しました（フォントに含まれない文字は、VRChat 側で対応している文字であれば VRChat 標準フォントで補完表示されます）。
 
 </div>
 

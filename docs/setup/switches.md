@@ -46,6 +46,8 @@ import TabItem from '@theme/TabItem';
 
 [LuraSwitch2](https://booth.pm/ja/items/1969082) を導入したプロジェクトで行います。
 
+※以下の手順・項目名は執筆時点で確認した LuraSwitch2 の構成例です。バージョンによってパスや項目名が異なる場合は、[LuraSwitch2 のマニュアル](https://lurathunder.github.io/lura-switch-docs/) をあわせて確認してください。
+
 <div className="paren-list">
 
 1. Project の `Assets/QuickBrown/LuraSwitch2/01_PREFAB/01_Switch` から、好みのスイッチの Prefab（例：`Switch_PostEffect`）を Scene に配置します。
@@ -63,7 +65,7 @@ import TabItem from '@theme/TabItem';
 
 </div>
 
-- External に設定したスイッチにはオン・オフの状態表示は行われません。Sync Mode は変更不要です。
+- LuraSwitch2 の External モードでは、通常オン・オフの状態表示は行われません（Sync Mode の変更は不要です）。
 - スイッチの見た目の変更は [LuraSwitch2 のマニュアル](https://lurathunder.github.io/lura-switch-docs/) を参照してください。
 
 <details>

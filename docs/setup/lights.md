@@ -60,7 +60,7 @@ description: 照明システム（拡張パッケージ）の配置、照明の�
 
 ## VRC Light Volumes との連動
 
-照明システムの Inspector で「VRC Light Volumes」をオンにすると、照明の光がライトショーに合わせてアバターや対応シェーダーの壁・床に当たります（VRC Light Volumes 3 以降が必要。Scene に `LightVolumeManager` がある場合はデフォルトでオン）。
+照明システムの Inspector で「VRC Light Volumes」をオンにすると、照明の光がライトショーに合わせてアバターや対応シェーダーの壁・床に当たります（VRC Light Volumes 3 系が必要。動作確認済みバージョンは [動作環境と必要なパッケージ](../getting-started/requirements.md) を参照。Scene に `LightVolumeManager` がある場合はデフォルトでオン）。
 
 個別の照明の Inspector にある「VRC Light Volumes」で灯体ごとにオン・オフを切り替えられます（オンにする照明が多いほど描画が重くなります）。Scene 全体で VRC Light Volumes のライトが 128 個を超えると Inspector に警告が表示され、超過分は光りません。
 

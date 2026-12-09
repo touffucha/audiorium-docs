@@ -35,7 +35,7 @@ description: Inspector に表示される警告と、よくある問題の原因
 
 **原因**：照明システム単体では動作せず、本体より先にインポートすると本体を導入するまで UdonSharp のコンパイルエラーが出ます。
 
-**対処方法**：本体をインポートするとエラーは解消します。その後 **Tools › Audiorium › Add Audiorium** を実行します（手順：[インストール](../getting-started/install.md#インポートの順番)）。
+**対処方法**：本体をインポートし、コンパイルが完了すると照明システム起因のエラーは解消されます。その後 **Tools › Audiorium › Add Audiorium** を実行します（手順：[インストール](../getting-started/install.md#インポートの順番)）。
 
 ### LTCGI を導入するとコンパイルエラーが出る
 
@@ -45,7 +45,7 @@ description: Inspector に表示される警告と、よくある問題の原因
 
 ### VizVid と VRC Light Volumes を入れるとコンパイルエラーになる（セーフモード）
 
-**原因**：VizVid が入ったプロジェクトに後から VRC Light Volumes を追加すると、VizVid 側でコンパイルエラーが発生します（Audiorium の問題ではありません）。次のようなエラーが出ます。
+**原因**：動作確認済みバージョン（VizVid 1.8.3 / VRC Light Volumes 3.0.1）では、VizVid が入ったプロジェクトに後から VRC Light Volumes を追加すると、VizVid 側でコンパイルエラーが発生する場合があります。次のようなエラーが出ます。
 
 ```text
 ScreenConfiguratorEditor.cs(114,32): error CS1061: 'ScreenConfigurator' does not contain a definition for 'CreateLightVolume'
@@ -57,7 +57,7 @@ ScreenConfiguratorEditor.cs(114,32): error CS1061: 'ScreenConfigurator' does not
 2. VCC または ALCOM のパッケージ管理画面から、VizVid を除去します。
 3. プロジェクトを再度開き、正常に開くことを確認します。
 4. VCC または ALCOM で改めて VizVid をインストールします。
-5. Unity 側で Ctrl+R などでリフレッシュします。VizVid がインポートされ、エラーが解消した状態で作業を始められます。
+5. Unity 側で Ctrl+R などでリフレッシュし、VizVid の再インポート後に該当エラーが消えていることを確認します。
 
 ## 配置・接続時の問題
 
@@ -101,7 +101,7 @@ ScreenConfiguratorEditor.cs(114,32): error CS1061: 'ScreenConfigurator' does not
 
 ### コンソールの文字やアイコンが欠けて見える
 
-**原因**：ワールドが原点（0, 0, 0）から離れすぎており、描画精度が落ちています。
+**原因**：ワールドが原点（0, 0, 0）から離れすぎていることなどにより、描画精度が落ちている場合があります。
 
 **対処方法**：動画プレイヤーと `AudioriumSetup`（またはワールド全体）を原点付近へ移動します。
 
@@ -140,7 +140,7 @@ Unity 標準の Standard シェーダーは対応していません。光を映�
 **対処方法**：
 
 - **Inspector に警告が出ている**：警告の「TMP Essentials を導入」を押します。
-- **導入後も文字が四角のまま**：Unity を再起動します（TextMesh Pro の不具合によるものです）。
+- **導入後も文字が四角のまま**：Unity を再起動します（TMP Essentials 導入直後は Unity 側でフォントが正しく反映されない場合があります）。
 
 ### プリセットの名前を変更できない
 
