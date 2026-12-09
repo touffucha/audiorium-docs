@@ -13,7 +13,8 @@ html[data-theme='dark'] {
   --color-sky-200: #dde3e8;
   --color-stone-400: #aeaba3;
   --color-stone-500: #6f6c65;
-  --color-stone-550: #666b70;
+  /* 説明の字。明るい地（背景・帯）の上で 4.5:1 を超える明るさ */
+  --color-stone-550: #62676c;
   --color-stone-700: #45423c;
   --color-ink-900: #1b1a18;
   --color-yellow-400: #e6d532;
@@ -52,6 +53,12 @@ html[data-theme='dark'] {
   --space-6: 48px;
   --space-7: 64px;
   --space-8: 96px;
+
+  /* 余白の拍子：区画の中 16px、表の行の上下 12px、h3 の間 40px、h2 の間 64px */
+  --space-block: var(--space-3);
+  --space-row: 12px;
+  --space-h3: 40px;
+  --space-h2: var(--space-7);
 
   --radius-sm: 0;
   --cut: 14px;
@@ -98,6 +105,7 @@ html[data-theme='dark'] {
   --ifm-font-family-monospace: var(--font-mono);
   --ifm-font-size-base: var(--font-size-base);
   --ifm-line-height-base: 1.8;
+  --ifm-paragraph-margin-bottom: var(--space-block);
   --ifm-heading-font-weight: 500;
   --ifm-font-weight-base: 400;
   --ifm-font-weight-bold: 700;
@@ -397,14 +405,67 @@ body {
   }
 }
 
+/* 題の直後の段落は導入のリード文にする：一回り大きく、行間を広く */
+.markdown > header + p {
+  margin-bottom: var(--space-5);
+  font-size: var(--font-size-lg);
+  line-height: 1.7;
+}
+
+/* リード文は字が大きいので、節の長さが列の幅を超えやすい。列が 56em より狭いときは節をまとめず流す */
+@container (max-width: 56em) {
+  .markdown > header + p .clause {
+    display: inline;
+  }
+}
+
+/* 見出し：コンソールの形の決まりを借りる（色ではなく形）。
+   h2 は大きな太字に ◆、下に両端に小さな四角の付いた罫（罫は .markdown h2::after、画面に入ったときに左から引く）。
+   h3 は ■ を前に置き、線は引かない。印は 1 行目の字の中心にそろえる */
 .markdown h2 {
-  margin-top: var(--space-7);
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  margin: var(--space-h2) 0 var(--space-4);
+  padding: 0 0 var(--space-3) calc(13px + var(--space-3));
+  border-bottom: none;
+  color: var(--color-text);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.markdown h2::before {
+  content: '';
+  position: absolute;
+  top: calc(0.675em - 4.5px);
+  left: 2px;
+  width: 9px;
+  height: 9px;
+  background: var(--color-text);
+  transform: rotate(45deg);
 }
 
 .markdown h3 {
-  margin-top: var(--space-6);
+  position: relative;
+  margin: var(--space-h3) 0 var(--space-row);
+  padding-left: calc(6px + var(--space-2));
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.markdown h3::before {
+  content: '';
+  position: absolute;
+  top: calc(0.725em - 3px);
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--color-text);
+}
+
+.markdown h2 + h3 {
+  margin-top: var(--space-4);
 }
 
 /* 見出しの番号の下の手順の番号を (1) (2) (3) にして、番号が二重に見えないようにする（クイックスタート） */
@@ -445,23 +506,60 @@ body {
   border: none;
 }
 
-.markdown table {
+/* 表：列の幅に収まらないときは、表だけを横に送る（ページを横にはみ出させない） */
+.markdown .table-scroll {
+  margin-bottom: var(--space-block);
+  overflow-x: auto;
+}
+
+.markdown .table-scroll > table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  overflow: visible;
   font-size: var(--font-size-sm);
   border-collapse: collapse;
 }
 
-@media (min-width: 997px) {
-  .markdown table {
-    display: table;
-    width: 100%;
-  }
-}
-
 .markdown table th,
 .markdown table td {
-  border-right: none;
-  border-left: none;
+  padding: var(--space-row) var(--space-3);
+  border: 0;
   background: transparent;
+}
+
+/* 行の罫は行（tr）だけに引く。セルの罫を消し、見出しの直下で罫が二重にならないようにする */
+.markdown table tbody tr:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* 1 列目は項目の名前：太字で本文の左端にそろえる（狭い画面で横切れしないよう、文節の印で自然に折り返す） */
+.markdown table th:first-child,
+.markdown table td:first-child {
+  padding-left: 0;
+}
+
+.markdown table th:first-child {
+  white-space: nowrap;
+}
+
+.markdown table td:first-child {
+  font-weight: 700;
+}
+
+/* 一般ページの折りたたみ（details）：Docusaurus 標準の水色・角丸を消し、サイト共通の無彩色・角丸 0 にそろえる */
+.markdown details:not(.changelog-version) {
+  --docusaurus-details-decoration-color: var(--color-text);
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  background: var(--color-surface);
+  box-shadow: none;
+}
+
+.markdown details:not(.changelog-version) > div > div {
+  border-top-color: var(--color-border);
 }
 
 .markdown table tr {
@@ -474,8 +572,8 @@ body {
 }
 
 /* 見出しの下線のすぐ下に表が来ると罫が 2 本並ぶので、表の上の罫を消す */
-.markdown h2 + table thead tr,
-.markdown h2 + table tr:first-child {
+.markdown h2 + .table-scroll thead tr,
+.markdown h2 + .table-scroll tr:first-child {
   border-top: none;
 }
 
@@ -486,27 +584,96 @@ body {
   letter-spacing: 0.08em;
 }
 
-.theme-admonition {
-  border: none;
-  border-top: 1px solid var(--color-text);
-  border-bottom: 1px solid var(--color-border);
+/* 括弧の枠：コンソールの CURRENT STATE の枠と同じ、1 px の線と左上・右下の角の括弧。
+   押せない入れ物（更新履歴の版、更新の前に読むこと、注意の囲み）に使う。地の色は --bracket-fill で入れ物ごとに決める */
+.changelog .changelog-version,
+.changelog-callout,
+.markdown .theme-admonition.theme-admonition-warning,
+.markdown .theme-admonition.theme-admonition-danger {
+  --bracket-line: var(--color-border);
+  --bracket-corner: var(--color-text);
+  --bracket-fill: var(--color-surface);
+  background:
+    linear-gradient(var(--bracket-corner), var(--bracket-corner)) left top / 12px 2px no-repeat border-box,
+    linear-gradient(var(--bracket-corner), var(--bracket-corner)) left top / 2px 12px no-repeat border-box,
+    linear-gradient(var(--bracket-corner), var(--bracket-corner)) right bottom / 12px 2px no-repeat border-box,
+    linear-gradient(var(--bracket-corner), var(--bracket-corner)) right bottom / 2px 12px no-repeat border-box,
+    linear-gradient(var(--bracket-line), var(--bracket-line)) left top / 100% 1px no-repeat border-box,
+    linear-gradient(var(--bracket-line), var(--bracket-line)) left bottom / 100% 1px no-repeat border-box,
+    linear-gradient(var(--bracket-line), var(--bracket-line)) left top / 1px 100% no-repeat border-box,
+    linear-gradient(var(--bracket-line), var(--bracket-line)) right top / 1px 100% no-repeat border-box,
+    var(--bracket-fill);
+}
+
+/* 補足と注意：色を増やさず、形で見分ける。アイコンは出さない */
+.theme-admonition.alert {
+  --ifm-alert-foreground-color: var(--color-text);
+  margin: var(--space-block) 0 var(--space-4);
+  border: 0;
   border-radius: 0;
   box-shadow: none;
+  color: var(--color-text);
 }
 
-.alert--info,
-.alert--secondary,
-.alert--success,
-.alert--warning {
-  --ifm-alert-background-color: var(--color-surface);
-  --ifm-alert-border-color: var(--color-text);
-  --ifm-alert-foreground-color: var(--color-text);
+.theme-admonition [class*='admonitionIcon'] {
+  display: none;
 }
 
-.alert--danger {
-  --ifm-alert-background-color: var(--color-danger-surface);
-  --ifm-alert-border-color: var(--color-danger);
-  --ifm-alert-foreground-color: var(--color-text);
+.theme-admonition [class*='admonitionHeading'] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.theme-admonition [class*='admonitionContent'] > :last-child {
+  margin-bottom: 0;
+}
+
+/* 補足（note・tip・info）：左の 1 px の罫と、一回り小さい 2 番目の字の色。地も枠も付けない */
+.markdown .theme-admonition.theme-admonition-note,
+.markdown .theme-admonition.theme-admonition-tip,
+.markdown .theme-admonition.theme-admonition-info,
+.markdown .theme-admonition.theme-admonition-secondary,
+.markdown .theme-admonition.theme-admonition-success {
+  padding: 0 0 0 var(--space-3);
+  border-left: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* 注意（warning・danger）：括弧の枠に薄い地。赤は「重要」を示す見出しの前の ■ だけに使う */
+.markdown .theme-admonition.theme-admonition-warning,
+.markdown .theme-admonition.theme-admonition-danger {
+  padding: var(--space-4) var(--space-5);
+}
+
+.markdown .theme-admonition.theme-admonition-warning [class*='admonitionHeading'],
+.markdown .theme-admonition.theme-admonition-danger [class*='admonitionHeading'] {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-base);
+}
+
+.markdown .theme-admonition.theme-admonition-warning [class*='admonitionHeading']::before,
+.markdown .theme-admonition.theme-admonition-danger [class*='admonitionHeading']::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--color-danger);
+}
+
+@media (max-width: 600px) {
+  .markdown .theme-admonition.theme-admonition-warning,
+  .markdown .theme-admonition.theme-admonition-danger {
+    padding: var(--space-3);
+  }
 }
 
 .breadcrumbs__item--active .breadcrumbs__link {
@@ -563,6 +730,64 @@ body {
   --plate-line: var(--color-text);
 }
 
+/* 図：画像と説明を 1 つのまとまりにする。説明は画像の直下 8px、図と次の要素の間は 48px（8 : 48）。
+   説明が上下どちらの物か迷わないよう、図の上（前の文との間）より下を広く取る */
+.markdown .figure {
+  margin: var(--space-block) 0 var(--space-6);
+}
+
+.markdown .figure > .zoomable-image {
+  margin: 0;
+}
+
+.markdown .figure__caption {
+  max-width: 46em;
+  margin-top: var(--space-2);
+  color: var(--color-caption);
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+  text-align: left;
+}
+
+.markdown .figure__caption > p {
+  margin: 0;
+}
+
+/* 図の名前（2 列の対比など）：■ と名前、細い縦の罫で区切った短い補足 */
+.markdown .figure__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-2);
+  line-height: 1.5;
+}
+
+.markdown .figure__label-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.markdown .figure__label-name::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+}
+
+.markdown .figure__label-note {
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--color-border);
+  color: var(--color-caption);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+}
+
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
@@ -578,17 +803,21 @@ body {
   counter-reset: step;
 }
 
+/* クイックスタートの h2 は手順の番号：◆ の代わりに、番号の入った切り欠きの四角を置く（一般の h2 の ◆ の位置と回転を打ち消す） */
 .docs-doc-id-getting-started\/quick-start .markdown h2 {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  padding-left: 0;
   counter-increment: step;
 }
 
 .docs-doc-id-getting-started\/quick-start .markdown h2::before {
   content: counter(step);
+  position: static;
   display: inline-flex;
   flex: none;
+  transform: none;
   align-items: center;
   justify-content: center;
   width: 40px;
@@ -722,7 +951,7 @@ body {
 
 .pagination-nav__label {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-2);
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -743,6 +972,7 @@ body {
   flex: none;
   width: 8px;
   height: 8px;
+  margin-top: 0.55em;
   background: currentColor;
 }
 
@@ -815,20 +1045,18 @@ body {
   animation: fade-in 0.6s var(--ease-settle) both;
 }
 
-/* 見出しの下線は、画面に入ったときに左から引く */
-.markdown h2 {
-  position: relative;
-  border-bottom: none;
-}
-
+/* 見出しの下線：コンソールの区切りと同じ、両端に小さな四角の付いた罫。画面に入ったときに左から引く */
 .markdown h2::after {
   content: '';
   position: absolute;
   right: 0;
-  bottom: 0;
+  bottom: -2px;
   left: 0;
-  height: 1px;
-  background: var(--color-border);
+  height: 5px;
+  background:
+    linear-gradient(var(--color-text), var(--color-text)) left center / 5px 5px no-repeat,
+    linear-gradient(var(--color-text), var(--color-text)) right center / 5px 5px no-repeat,
+    linear-gradient(var(--color-border), var(--color-border)) center / 100% 1px no-repeat;
   transform-origin: left;
   transition: transform 0.9s var(--ease-out);
 }
@@ -997,23 +1225,8 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
 }
 
 /* 更新履歴：コンソールの形の決まりを借りる（色ではなく形）。
-   押せない入れ物は 1 px の線と左上・右下の角の括弧、押せる物（目次）は右上を切り欠く、名前の前に ■、区切りの罫は両端に小さな四角。
-   色は無彩色の明暗だけで、「更新の前に読むこと」の赤だけを足す */
-.changelog {
-  --changelog-frame-line: var(--color-border);
-  --changelog-frame-bracket: var(--color-text);
-  --changelog-frame-fill: var(--color-surface);
-  --changelog-frame:
-    linear-gradient(var(--changelog-frame-bracket), var(--changelog-frame-bracket)) left top / 12px 2px no-repeat border-box,
-    linear-gradient(var(--changelog-frame-bracket), var(--changelog-frame-bracket)) left top / 2px 12px no-repeat border-box,
-    linear-gradient(var(--changelog-frame-bracket), var(--changelog-frame-bracket)) right bottom / 12px 2px no-repeat border-box,
-    linear-gradient(var(--changelog-frame-bracket), var(--changelog-frame-bracket)) right bottom / 2px 12px no-repeat border-box,
-    linear-gradient(var(--changelog-frame-line), var(--changelog-frame-line)) left top / 100% 1px no-repeat border-box,
-    linear-gradient(var(--changelog-frame-line), var(--changelog-frame-line)) left bottom / 100% 1px no-repeat border-box,
-    linear-gradient(var(--changelog-frame-line), var(--changelog-frame-line)) left top / 1px 100% no-repeat border-box,
-    linear-gradient(var(--changelog-frame-line), var(--changelog-frame-line)) right top / 1px 100% no-repeat border-box,
-    var(--changelog-frame-fill);
-}
+   見出し・表・補足・図はほかのページと同じ型で、ここには版の枠・目次・種別の印など更新履歴だけの差分を置く。
+   押せない入れ物は括弧の枠（--bracket-*）、押せる物（目次）は右上を切り欠く。色は無彩色の明暗だけで、「更新の前に読むこと」の赤だけを足す */
 
 /* 次の版：まだ出ていないので、地を塗らない細い枠に薄い字で置く */
 .changelog-upcoming {
@@ -1047,7 +1260,6 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
   padding: var(--space-5) var(--space-6) var(--space-6);
   border: 0;
   border-radius: 0;
-  background: var(--changelog-frame);
   box-shadow: none;
 }
 
@@ -1178,10 +1390,9 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
 
 /* 更新の前に読むこと：版の枠と同じ括弧の枠に薄い地を敷き、赤は「重要」の ■ だけ */
 .changelog-callout {
-  --changelog-frame-fill: var(--color-band-global);
+  --bracket-fill: var(--color-band-global);
   margin: 0 0 var(--space-5);
   padding: var(--space-4) var(--space-5);
-  background: var(--changelog-frame);
 }
 
 .changelog-callout__title {
@@ -1215,54 +1426,23 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
   margin-bottom: var(--space-1);
 }
 
-/* 分類の見出し（h2）：大きな太字に ◆、下にコンソールの区切りと同じ、両端に小さな四角の付いた罫。罫は画面に入ったときに左から引く */
-.changelog h2 {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: var(--space-7) 0 var(--space-4);
-  padding: 0 0 var(--space-3);
-  color: var(--color-text);
-  font-size: var(--font-size-xl);
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.changelog h2::before {
-  content: '';
-  flex: none;
-  width: 9px;
-  height: 9px;
-  margin: 0 3px;
-  background: var(--color-text);
-  transform: rotate(45deg);
-}
-
-.changelog h2::after {
-  bottom: -2px;
-  height: 5px;
-  background:
-    linear-gradient(var(--color-text), var(--color-text)) left center / 5px 5px no-repeat,
-    linear-gradient(var(--color-text), var(--color-text)) right center / 5px 5px no-repeat,
-    linear-gradient(var(--color-border), var(--color-border)) center / 100% 1px no-repeat;
-}
-
-/* 項目の見出し（h3）：本文より一段大きい太字。種別はその上に、コンソールの行のラベルのような小さな字で置く */
-.changelog h3 {
+/* 分類の見出し（h2）は、ほかのページと同じ型（◆ と両端に四角の付いた罫）。
+   項目の見出し（h3）だけ、種別の印を上に置くので ■ を付けず、項目の間を細い罫で区切る */
+.markdown .changelog h3 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) var(--space-3);
   margin: var(--space-5) 0 var(--space-3);
-  padding-top: var(--space-5);
+  padding: var(--space-5) 0 0;
   border-top: 1px solid var(--color-border);
-  color: var(--color-text);
-  font-size: var(--font-size-lg);
-  font-weight: 700;
-  line-height: 1.45;
 }
 
-.changelog h2 + h3 {
+.markdown .changelog h3::before {
+  content: none;
+}
+
+.markdown .changelog h2 + h3 {
   margin-top: var(--space-4);
   padding-top: 0;
   border-top: none;
@@ -1309,21 +1489,17 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
   background: var(--color-danger);
 }
 
-/* 不具合修正：項目が多いので、小見出しは本文と同じ大きさの太字に ■ を添えるだけにする */
-.changelog .changelog-section--fix h3 {
-  gap: var(--space-2);
+/* 不具合修正：項目が多いので、小見出しは本文と同じ大きさの太字に、ほかのページの h3 と同じ ■ を添えるだけにする */
+.markdown .changelog .changelog-section--fix h3 {
+  display: block;
   margin: var(--space-5) 0 var(--space-2);
-  padding-top: 0;
+  padding: 0 0 0 calc(6px + var(--space-2));
   border-top: none;
   font-size: var(--font-size-base);
 }
 
-.changelog .changelog-section--fix h3::before {
+.markdown .changelog .changelog-section--fix h3::before {
   content: '';
-  flex: none;
-  width: 6px;
-  height: 6px;
-  background: var(--color-text);
 }
 
 .changelog .changelog-section--fix ul {
@@ -1344,7 +1520,7 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
   margin: var(--space-3) 0 var(--space-2);
 }
 
-.changelog-media-grid > p {
+.markdown .changelog-media-grid > .figure {
   margin: 0;
 }
 
@@ -1358,8 +1534,9 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
   width: 100%;
 }
 
+/* 2 枚並べた図の説明：図の型と同じく、画像の直下 8px、次の要素まで 48px */
 .changelog-caption {
-  margin: 0 0 var(--space-4);
+  margin: 0 0 var(--space-6);
   color: var(--color-caption);
   font-size: var(--font-size-sm);
 }
@@ -1390,12 +1567,12 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
     padding-left: var(--space-4);
   }
 
-  .changelog h2 {
+  .markdown .changelog h2 {
     margin-top: var(--space-6);
     font-size: var(--font-size-lg);
   }
 
-  .changelog h3 {
+  .markdown .changelog h3 {
     font-size: var(--font-size-base);
   }
 }
@@ -1417,5 +1594,180 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
 
   .changelog-media-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* 概要：写真の帯、名前とリード、入口 3 つ。写真は枠なし（画面の撮影は二重の縁の枠あり） */
+.overview-hero {
+  margin: 0 0 var(--space-7);
+}
+
+.overview-hero__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  margin: 0 0 var(--space-5);
+  background: var(--color-curtain);
+}
+
+.markdown .overview-hero__label {
+  margin: 0 0 var(--space-2);
+  color: var(--color-caption);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  line-height: 1.4;
+}
+
+.markdown .overview-hero__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  margin: 0 0 var(--space-4);
+  line-height: 1.2;
+}
+
+.overview-hero__kind {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.overview-hero__name {
+  font-size: var(--font-size-3xl);
+  letter-spacing: 0.02em;
+}
+
+/* リード：remark の文節区切り（<wbr>）で自然に折り返す */
+.markdown .overview-hero__lead > p {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  line-height: 1.7;
+}
+
+.markdown .overview-hero__lead > p + p {
+  margin-top: var(--space-1);
+}
+
+/* 入口：ページ送りと同じ、右上を切り欠いた線の枠に ■ と名前。指すと左から塗りが満ちる */
+.overview-entries {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.markdown .entry-tab {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-5) var(--space-3) var(--space-3);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color 0.3s var(--ease-out);
+}
+
+.markdown .entry-tab::before,
+.markdown .entry-tab::after {
+  content: '';
+  position: absolute;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+
+.markdown .entry-tab::before {
+  inset: 0;
+  z-index: -2;
+  background: var(--color-text);
+}
+
+.markdown .entry-tab::after {
+  inset: 1px;
+  z-index: -1;
+  background:
+    linear-gradient(var(--color-text), var(--color-text)) left / 0% 100% no-repeat,
+    var(--color-surface);
+  transition: background-size 0.42s var(--ease-out);
+}
+
+.markdown .entry-tab:hover {
+  color: var(--color-on-primary);
+  text-decoration: none;
+}
+
+.markdown .entry-tab:hover::after {
+  background-size: 100% 100%, auto;
+}
+
+.entry-tab__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.entry-tab__name::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+}
+
+.entry-tab__note {
+  padding-left: calc(8px + var(--space-2));
+  color: var(--color-caption);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  transition: color 0.3s var(--ease-out);
+}
+
+.markdown .entry-tab:hover .entry-tab__note {
+  color: inherit;
+}
+
+/* コンソールと Inspector：2 列で対比する。狭い画面では縦に積む */
+.overview-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-5);
+  align-items: start;
+  margin: var(--space-block) 0 var(--space-6);
+}
+
+.markdown .overview-pair > .figure {
+  margin: 0;
+}
+
+@container (max-width: 48em) {
+  .overview-entries {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .overview-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-hero__name {
+    font-size: var(--font-size-2xl);
+  }
+
+  .pagination-nav__link {
+    padding-right: var(--space-6);
+  }
+
+  .pagination-nav__link--prev {
+    padding-right: var(--space-3);
+    padding-left: var(--space-6);
   }
 }

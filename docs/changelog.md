@@ -67,9 +67,9 @@ hide_table_of_contents: true
 
 <div className="changelog-media-grid">
 
-![一新された展示室の全景](/img/changelog/v022-showroom-wide.webp "full")
+![一新された展示室の全景](/img/changelog/v022-showroom-wide.webp#full)
 
-![コンソールとスクリーン周りの視点](/img/changelog/v022-showroom-console.webp "full")
+![コンソールとスクリーン周りの視点](/img/changelog/v022-showroom-console.webp#full)
 
 </div>
 
@@ -100,9 +100,7 @@ hide_table_of_contents: true
 
 また、1 台ずつ配置しなくてもすぐ演出を組めるよう、`Assets/Audiorium/LightingSystem/Prefabs/Presets/` に完成セットの Prefab を 3 種類（`LightSet_Simple`・`LightSet_Standard`・`LightSet_LiveHouse`）追加しました。Scene へドラッグするだけで、既存の配置を消さずにライトショーへ自動で接続されます。
 
-![パーライトとブラインダーを含む照明システムの Inspector](/img/lights/inspector-many.png)
-
-<p className="changelog-caption">パーライトとブラインダーが一覧に追加された照明システムの Inspector</p>
+![パーライトとブラインダーを含む照明システムの Inspector](/img/lights/inspector-many.png "パーライトとブラインダーが一覧に追加された照明システムの Inspector")
 
 ### <span className="changelog-badge changelog-badge--add">追加</span> VRC Light Volumes 連動と「Scene で向きを表示」を追加
 
@@ -128,9 +126,7 @@ hide_table_of_contents: true
 
 LED バーの筐体モデルとレンズの質感を作り直しました。消灯時のレンズも空間の霧に自然に馴染むよう調整しています。
 
-![作り直した LED バーのレンズと筐体のディテール](/img/changelog/v022-batten.webp)
-
-<p className="changelog-caption">筐体とレンズの造形・質感を刷新した LED バー</p>
+![作り直した LED バーのレンズと筐体のディテール](/img/changelog/v022-batten.webp "筐体とレンズの造形・質感を刷新した LED バー")
 
 ### <span className="changelog-badge changelog-badge--update">変更・改善</span> 入場時の光過敏の警告の動作を変更
 
@@ -152,9 +148,9 @@ LED バーの筐体モデルとレンズの質感を作り直しました。消�
 
 <div className="changelog-media-grid">
 
-![床置きモデルのダークウッドマテリアル](/img/changelog/v022-darkwood-stand.webp "full")
+![床置きモデルのダークウッドマテリアル](/img/changelog/v022-darkwood-stand.webp#full)
 
-![枠背面のダークウッドマテリアルとロゴ](/img/changelog/v022-darkwood-frame.webp "full")
+![枠背面のダークウッドマテリアルとロゴ](/img/changelog/v022-darkwood-frame.webp#full)
 
 </div>
 
@@ -170,9 +166,7 @@ Sound Mode タブの Reverb グラフを、音の広がりが直感的に分か�
 
 また、HF Decay の上限を Decay と同じ長さに揃え、Cathedral プリセットの初期値も合わせました。
 
-![新しい Reverb グラフを備えたコンソールの Sound Mode タブ](/img/console/sound.webp)
-
-<p className="changelog-caption">左下の Reverb グラフを「残響の山」表示へ刷新した Sound Mode タブ</p>
+![新しい Reverb グラフを備えたコンソールの Sound Mode タブ](/img/console/sound.webp "左下の Reverb グラフを「残響の山」表示へ刷新した Sound Mode タブ")
 
 ### <span className="changelog-badge changelog-badge--update">変更・改善</span> Tips の対象項目と台詞を見直し
 
@@ -192,9 +186,7 @@ Sound Mode タブの Reverb グラフを、音の広がりが直感的に分か�
 
 テーマのプレビュー表示を見やすく刷新し、Inspector 全体の文言を統一しました。Reverb が Off のプリセットでは Decay と HF Decay を操作不可にしています。
 
-![刷新された 16 種類のテーマプレビュー一覧](/img/setup/console-themes.png)
-
-<p className="changelog-caption">見やすく刷新されたコンソールのテーマプレビュー（全 16 種類）</p>
+![刷新された 16 種類のテーマプレビュー一覧](/img/setup/console-themes.png "見やすく刷新されたコンソールのテーマプレビュー（全 16 種類）")
 
 ### <span className="changelog-badge changelog-badge--update">変更・改善</span> 利用規約の免責表記を改訂
 
@@ -294,9 +286,7 @@ Sound Mode タブの Reverb グラフを、音の広がりが直感的に分か�
 
 コンソール上の各項目にカーソルを合わせると、ミニキャラが吹き出しで操作内容を説明する Tips モードを追加しました。
 
-![コンソールの Tips モードでミニキャラが項目を説明している画面](/img/changelog/v014-tips.webp)
-
-<p className="changelog-caption">カーソルを合わせた項目をミニキャラが吹き出しで説明する Tips モード</p>
+![コンソールの Tips モードでミニキャラが項目を説明している画面](/img/changelog/v014-tips.webp "カーソルを合わせた項目をミニキャラが吹き出しで説明する Tips モード")
 
 <div className="changelog-note">
 

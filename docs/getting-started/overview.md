@@ -2,25 +2,53 @@
 title: 概要
 sidebar_position: 1
 description: Audiorium の概要と主な機能
+hide_title: true
+hide_table_of_contents: true
 ---
 
-# 概要
+import Link from '@docusaurus/Link';
+import { links } from '@site/src/links';
+import heroShowroom from '@site/static/img/overview/hero-showroom.webp';
 
-Audiorium は、VRChat のワールドに配置する音響・演出コンソールです。
-動画プレイヤーの音を、ワールドのスピーカーから鳴らします。
-ユーザーは、ワールド内のコンソールで音の響き・照明・視界エフェクトを操作します。
+<div className="overview-hero">
+  <img className="overview-hero__photo" src={heroShowroom} alt="サンプルシーンの展示室。スクリーンの手前にコンソールが置かれている" width="1008" height="441" />
+  <p className="overview-hero__label">AUDIO / VISUAL CONTROL</p>
+  <h1 className="overview-hero__title"><span className="overview-hero__kind">音響・演出コンソール</span>{' '}<span className="overview-hero__name">Audiorium</span></h1>
+  <div className="overview-hero__lead">
 
-購入前に、[公開ワールド](https://vrchat.com/home/launch?worldId=wrld_3b124d05-d1c4-4ae3-a216-0b58c5f82ab9)で操作を試せます。
+  動画プレイヤーの音を、ワールドのスピーカーから鳴らします。
+
+  ユーザーは、ワールド内のコンソールで音の響き・照明・視界エフェクトを操作します。
+
+  </div>
+  <nav className="overview-entries" aria-label="最初に読むページ">
+    <Link className="entry-tab" to="/docs/getting-started/requirements"><span className="entry-tab__name">はじめる</span><span className="entry-tab__note">動作環境と導入手順</span></Link>
+    <Link className="entry-tab" to="/docs/console/operation"><span className="entry-tab__name">コンソールの操作</span><span className="entry-tab__note">ユーザーが触る画面</span></Link>
+    <a className="entry-tab" href={links.world} target="_blank" rel="noopener noreferrer"><span className="entry-tab__name">公開ワールドで試す</span><span className="entry-tab__note">VRChat で動作を確認</span></a>
+  </nav>
+</div>
 
 ## コンソールと Inspector
 
-![コンソール](/img/console/sound.webp "full")
+<div className="overview-pair">
 
-ユーザーがワールド内で操作するコンソールです。詳細は [コンソールの操作](../console/operation.md) を参照してください。
+<Figure label="コンソール" note="ユーザーが操作">
 
-![AudioriumSetup の Inspector。スピーカーセクションを開いた状態](/img/setup/speakers.png "full")
+![コンソールの Sound Mode タブ](/img/console/sound.webp#full)
 
-ワールド制作者が Unity で使う、`AudioriumSetup` の Inspector です。設定手順は [セットアップ](../setup/video-player.md) を参照してください。
+ワールド内で音の響きや演出を操作する画面です。詳細は [コンソールの操作](../console/operation.md) を参照してください。
+
+</Figure>
+
+<Figure label="Inspector" note="制作者が設定">
+
+![AudioriumSetup の Inspector 全体](/img/setup/inspector-map.png#full)
+
+Unity でワールドに合わせて設定する画面です。手順は [セットアップ](../setup/video-player.md) を参照してください。
+
+</Figure>
+
+</div>
 
 - **表示言語**：Inspector の Language で切り替えます（English・日本語・简体中文・한국어）。切り替えると、Scene 上のコンソールの表示言語も連動して変わります（VRChat 内では、各ユーザーの言語設定に合わせて表示されます）。
 

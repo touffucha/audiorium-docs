@@ -13,7 +13,7 @@ hide_table_of_contents: true
 
 YamaPlayer か VizVid を Scene に配置し、位置と向きを決めます（配置手順：[動画プレイヤーを配置する](../setup/video-player.md#動画プレイヤーを配置する)）。スピーカーとコンソールは、動画プレイヤーのスクリーンを基準に配置されます。
 
-![Scene に YamaPlayer を配置して選択した状態。Hierarchy に YamaPlayer、Scene ビューに動画プレイヤーの画面が表示されている。Audiorium を配置する前](/img/quick-start/player-placed.png "full")
+![Scene に YamaPlayer を配置して選択した状態。Hierarchy に YamaPlayer、Scene ビューに動画プレイヤーの画面が表示されている。Audiorium を配置する前](/img/quick-start/player-placed.png#full)
 
 ## Audiorium を配置する
 
