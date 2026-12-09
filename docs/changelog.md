@@ -27,11 +27,7 @@ hide_table_of_contents: true
     <span>v0.14 以前からの更新手順</span>
   </div>
 
-  v0.14 以前の版が入ったプロジェクトへそのまま上書きインポートすると、外したテーマのファイルが残りテーマの一覧に混ざります。
-  空の Scene を開いて `Assets/Audiorium` を削除し、本体、照明システム（導入時）の順にインポートした後、作業中の Scene を開いて保存してください。
   詳しい手順は <a href="#v023-update">v0.23 の更新手順</a> を参照してください。
-
-  外したテーマ（11 種類）を選んでいた Scene は、更新後に `AudioriumSetup` の Inspector の「Audiorium コンソール」でテーマを選び直してください。
 
 </div>
 
@@ -39,34 +35,7 @@ hide_table_of_contents: true
 
 ### <span className="changelog-badge changelog-badge--update">変更・改善</span> テーマ 16 種類のうち 11 種類を入れ替え
 
-コンソールの配色（テーマ）のうち 11 種類を入れ替えました。
-テーマ数は 16 種類、デフォルトは Graphite のままです。
-どのテーマも、Unity の実際の描画で文字と背景のコントラストを確かめています（WCAG を元にした基準）。
-
-![v0.24 のコンソールテーマ全 16 種類の一覧](/img/changelog/v024-console-themes.webp#full "v0.24 のコンソールテーマ（全 16 種類）")
-
-| 新しいテーマ（11 種類） | 配色 |
-| --- | --- |
-| Hangar | 無彩色の炭色に合図の黄 |
-| Screenlight | 紺に上から光が差す |
-| Observatory | 濃い藍から地平へ明るくなる、淡い金 |
-| Daybreak | 菫色から藤色の夜明けの空、白い光 |
-| Clearing | 深い森の緑に上から光、日差しの淡い白 |
-| Studio | 白から明るい灰の撮影背景、黒 |
-| Concrete | 明るい灰に深い赤 |
-| Sepia | 褪せた紙の色の濃淡 |
-| Moonbase | 中央が光る白にコバルトブルー |
-| Music Box | 淡いピンクにラズベリー |
-| Leaf | 水玉の空色に若葉の緑 |
-
-- 残したテーマ（5 種類）：Graphite、Slate、White、Mist、Pigeon
-- 外したテーマ（11 種類）：Pure Black、Smoke、Navy、Deep Sea、Forest、Umber、Bordeaux、Aubergine、Aurora、Twilight、Ember
-
-<div className="changelog-note">
-
-※テーマの一覧は「[Audiorium コンソール](./setup/console.md)」でも確認できます。
-
-</div>
+![v0.24 のコンソールテーマ全 16 種類の一覧](/img/changelog/v024-console-themes.webp#full)
 
 </details>
 
