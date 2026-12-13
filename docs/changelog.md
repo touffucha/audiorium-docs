@@ -9,11 +9,50 @@ hide_table_of_contents: true
 
 <div className="changelog">
 
-<details id="v0.24" className="changelog-version changelog-version--latest" open>
+<details id="v0.25" className="changelog-version changelog-version--latest" open>
+<summary>
+  <span className="changelog-version__head">
+    <span className="changelog-version__name">v0.25</span>
+    <span className="changelog-version__meta changelog-version__meta--latest">最新</span>
+    <span className="changelog-version__meta">β</span>
+    <span className="changelog-version__meta">2026-12-14</span>
+    <VersionLink id="v0.25" />
+  </span>
+  <span className="changelog-version__lead">照明システムのビームの見え方を調整し、コンソールの表示不具合を修正しました。</span>
+</summary>
+
+<div id="v025-update" className="changelog-callout">
+  <div className="changelog-callout__title">
+    <span className="changelog-badge changelog-badge--notice">重要</span>
+    <span>v0.14 以前からの更新手順</span>
+  </div>
+
+  詳しい手順は <a href="#v023-update">v0.23 の更新手順</a> を参照してください。
+
+</div>
+
+## 照明システム {#v025-lighting}
+
+### <span className="changelog-badge changelog-badge--update">変更・改善</span> ビームの中に入ったときの見え方を調整
+
+ビームの中に入ったときに縁の見え方が変わらないよう、柔らかさを外から見たときと同じにしました。
+
+<div className="changelog-section--fix">
+
+## 不具合修正 {#v025-fixes}
+
+### コンソール
+
+- 半透明にした VRChat のパーソナルミラー越しにコンソールを見ると、画面外周の黒い縁だけが鏡の手前に表示される問題を修正しました。
+
+</div>
+
+</details>
+
+<details id="v0.24" className="changelog-version">
 <summary>
   <span className="changelog-version__head">
     <span className="changelog-version__name">v0.24</span>
-    <span className="changelog-version__meta changelog-version__meta--latest">最新</span>
     <span className="changelog-version__meta">β</span>
     <span className="changelog-version__meta">2026-12-09</span>
     <VersionLink id="v0.24" />
