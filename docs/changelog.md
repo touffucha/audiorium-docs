@@ -31,10 +31,31 @@ hide_table_of_contents: true
 
 </div>
 
-- 照明システムを軽量化
-- 音声処理を軽量化
-- 照明のビームの中に入ったときの見え方を調整
-- 半透明のパーソナルミラー越しにコンソールを見ると、画面の黒い縁だけが鏡の手前に表示される問題を修正
+## 照明システム {#v026-lighting}
+
+### <span className="changelog-badge changelog-badge--update">変更・改善</span> ビームの描画と連動処理を軽量化
+
+ムービングライトとパーライトのビームの描画と、VRC Light Volumes 連動時の負荷を軽減しました。
+
+### <span className="changelog-badge changelog-badge--update">変更・改善</span> ビームの中に入ったときの見え方を調整
+
+ビームの縁の見え方を、外から見たときと揃えました。
+
+## スピーカーと音 {#v026-audio}
+
+### <span className="changelog-badge changelog-badge--update">変更・改善</span> 音声処理を軽量化
+
+処理の負荷とメモリ使用量を減らしました。
+
+<div className="changelog-section--fix">
+
+## 不具合修正 {#v026-fixes}
+
+### コンソール
+
+- 半透明にした VRChat のパーソナルミラー越しにコンソールを見ると、画面外周の黒い縁だけが鏡の手前に表示される問題を修正しました。
+
+</div>
 
 </details>
 
