@@ -10,7 +10,7 @@ description: AudioriumSetup の Inspector の「Sound Mode」セクション。�
 
 ## デフォルトプリセット
 
-<CropImage crop={[0, 0, 780, 77]}>
+<CropImage crop={[0, 0, 763, 77]}>
 
 ![Sound Mode セクションの「デフォルトプリセット」](/img/setup/sound-mode.png)
 
@@ -20,7 +20,7 @@ description: AudioriumSetup の Inspector の「Sound Mode」セクション。�
 
 ## プリセットを編集する
 
-<CropImage crop={[0, 75, 780, 341]}>
+<CropImage crop={[0, 75, 763, 341]}>
 
 ![プリセットの一覧。Cinema を選択した状態](/img/setup/sound-mode.png)
 
@@ -30,7 +30,7 @@ description: AudioriumSetup の Inspector の「Sound Mode」セクション。�
 
 ### 名前と説明
 
-<CropImage crop={[0, 416, 780, 130]}>
+<CropImage crop={[0, 416, 763, 130]}>
 
 ![「プリセット名」「説明 1 行目」「説明 2 行目」](/img/setup/sound-mode.png)
 
@@ -42,7 +42,7 @@ description: AudioriumSetup の Inspector の「Sound Mode」セクション。�
 
 ### Volume・EQ
 
-<CropImage crop={[0, 546, 780, 410]}>
+<CropImage crop={[0, 546, 763, 410]}>
 
 ![Volume と EQ](/img/setup/sound-mode.png)
 
@@ -56,7 +56,7 @@ description: AudioriumSetup の Inspector の「Sound Mode」セクション。�
 
 ### Reverb
 
-<CropImage crop={[0, 956, 780, 273]}>
+<CropImage crop={[0, 956, 763, 273]}>
 
 ![Reverb](/img/setup/sound-mode.png)
 

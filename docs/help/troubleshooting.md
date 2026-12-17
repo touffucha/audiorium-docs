@@ -117,7 +117,7 @@ Unity 標準の Standard シェーダーは対応していません。光を映�
 
 ### Play モードで音が鳴らない
 
-**原因**：動画の外部 URL は Play モードでは再生できません（VRChat SDK 3.10.6 時点）。
+**原因**：動画の外部 URL は Play モードでは再生できません（VRChat SDK 3.10.7 時点）。
 
 **対処方法**：ビルドして VRChat で確認します（[クイックスタート](../getting-started/quick-start.md#ビルドして-vrchat-で確認する)）。
 

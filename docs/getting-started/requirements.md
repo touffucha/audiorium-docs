@@ -11,7 +11,7 @@ description: Audiorium の動作環境と、構成ごとの必要な外部パッ
 | 項目 | 動作確認済みバージョン |
 | --- | --- |
 | Unity | 2022.3.22f1 |
-| VRChat SDK - Worlds | 3.10.6 |
+| VRChat SDK - Worlds | 3.10.7 |
 | プラットフォーム | PC（Windows）。Quest（Android）には対応していません |
 
 ## 外部依存パッケージ
@@ -24,7 +24,7 @@ description: Audiorium の動作環境と、構成ごとの必要な外部パッ
 | パッケージ | 動作確認済み | 本体のみ | 照明システムあり | サンプルシーン | 入手先 |
 | --- | --- | --- | --- | --- | --- |
 | **動画プレイヤー** | どちらか 1 つ | 必須 | 必須 | 必須 |  |
-| └ YamaPlayer | 1.5.19 |  |  |  | [BOOTH](https://booth.pm/ja/items/4768863) |
+| └ YamaPlayer | 1.5.22 |  |  |  | [BOOTH](https://booth.pm/ja/items/4768863) |
 | └ VizVid | 1.8.3 |  |  |  | [BOOTH](https://booth.pm/ja/items/5056077) |
 | AudioLink | 3.1.2 | 必須（※） | 必須 | 必須 | [GitHub](https://github.com/llealloo/audiolink) |
 | LTCGI | 1.7.4 | 任意 | 必須 | 必須 | [GitHub](https://github.com/PiMaker/ltcgi#download) |

@@ -60,6 +60,6 @@ Unity でワールドに合わせて設定する画面です。手順は [セッ
 | 音の響きをプリセットで切り替える | [Sound Mode](../setup/sound-mode.md) |
 | スピーカーごとに EQ・Reverb・音量を調整する | [コンソールの操作](../console/operation.md#speaker-eq) |
 | コンソールの配色と台を選択する | [Audiorium コンソール](../setup/console.md) |
-| ムービングライトの色と動きを操作する（照明システムが必要） | [照明システム](../setup/lights.md) |
+| ビームライトの色・動き・速さや照明演出を操作する（照明システムが必要） | [照明システム](../setup/lights.md) |
 | 音に連動する視界エフェクトを切り替える | [視界エフェクト](../setup/visual-effects.md) |
 | コンソールを操作できるユーザーを限定する | [詳細](../setup/advanced.md#操作権限) |

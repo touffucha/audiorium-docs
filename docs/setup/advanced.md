@@ -10,7 +10,7 @@ description: AudioriumSetup の Inspector の「詳細」セクション。初�
 
 ## コンソール
 
-<CropImage crop={[0, 0, 780, 194]}>
+<CropImage crop={[0, 0, 763, 194]}>
 
 ![詳細セクションの「コンソール」。デフォルト画面・操作権限・Tips を有効にする](/img/setup/advanced.png)
 
@@ -50,7 +50,7 @@ Sound Mode・Speaker EQ・Live の操作はワールド全体に反映されま�
 
 ## UI 操作音
 
-<CropImage crop={[0, 194, 780, 250]}>
+<CropImage crop={[0, 194, 763, 250]}>
 
 ![詳細セクションの「UI 操作音」。Volume と 5 つの音声ファイルの欄](/img/setup/advanced.png)
 
@@ -60,7 +60,7 @@ Sound Mode・Speaker EQ・Live の操作はワールド全体に反映されま�
 
 ## 音声
 
-<CropImage crop={[0, 444, 780, 137]}>
+<CropImage crop={[0, 444, 763, 137]}>
 
 ![詳細セクションの「音声」。音声バッファの 3 つの選択肢](/img/setup/advanced.png)
 

@@ -28,7 +28,7 @@ description: AudioriumSetup の Inspector の「スピーカー」セクショ�
 
 ## 追加と削除
 
-<CropImage crop={[0, 0, 780, 255]}>
+<CropImage crop={[0, 0, 763, 255]}>
 
 ![スピーカーセクションの一覧と「+」「−」。動画プレイヤーに接続した直後](/img/setup/speakers.png)
 
@@ -44,7 +44,7 @@ description: AudioriumSetup の Inspector の「スピーカー」セクショ�
 
 ## 位置を調整する
 
-<CropImage crop={[0, 143, 780, 141]}>
+<CropImage crop={[0, 143, 763, 141]}>
 
 ![スピーカーの一覧の右側の欄と、一覧の下の「ギズモを表示」](/img/setup/speakers.png)
 

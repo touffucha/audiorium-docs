@@ -69,7 +69,7 @@ TMP Importer のウィンドウが表示された場合は、「Import TMP Essen
 
 ## ビルドして VRChat で確認する
 
-動画の外部 URL は Unity の Play モードでは再生できません（VRChat SDK 3.10.6 時点）。**VRChat SDK › Show Control Panel** の「Builder」タブにある「Build & Test」または「Build & Publish」で動作を確認します。
+動画の外部 URL は Unity の Play モードでは再生できません（VRChat SDK 3.10.7 時点）。**VRChat SDK › Show Control Panel** の「Builder」タブにある「Build & Test」または「Build & Publish」で動作を確認します。
 
 ---
 
