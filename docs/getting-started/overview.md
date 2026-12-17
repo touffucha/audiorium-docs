@@ -28,7 +28,7 @@ import heroShowroomWide from '@site/static/img/overview/hero-showroom-wide.webp'
   <nav className="overview-entries" aria-label="最初に読むページ">
     <Link className="entry-tab" to="/docs/getting-started/requirements"><span className="entry-tab__name">はじめる</span><span className="entry-tab__note">動作環境と導入手順</span></Link>
     <Link className="entry-tab" to="/docs/console/operation"><span className="entry-tab__name">コンソールの操作</span><span className="entry-tab__note">来訪者が触る画面</span></Link>
-    <a className="entry-tab entry-tab--primary" href={links.world} target="_blank" rel="noopener noreferrer"><span className="entry-tab__name">公開ワールドで試す<svg className="entry-tab__external" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 6.5 9.5M11 10.5V13H3V5h2.5" /></svg></span><span className="entry-tab__note">VRChat でコンソールを操作</span></a>
+    <a className="entry-tab entry-tab--external" href={links.world} target="_blank" rel="noopener noreferrer"><span className="entry-tab__name">公開ワールドで試す<svg className="entry-tab__external" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 6.5 9.5M11 10.5V13H3V5h2.5" /></svg></span><span className="entry-tab__note">VRChat でコンソールを操作</span></a>
   </nav>
 </div>
 
