@@ -7,26 +7,24 @@ description: Audiorium をワールドから取り外す手順と、一時的に
 
 # ワールドから削除する
 
+Audiorium をワールドから外すには、**① Scene から完全に取り外す** 方法と、**② 配置や設定を残したまま一時的に無効化する** 方法の 2 通りがあります。どちらの場合も、動画プレイヤーの音源設定は接続前の状態へ戻ります。
+
 ## Scene から取り外す
 
 Hierarchy で `AudioriumSetup` を削除します（Ctrl+Z で元に戻せます）。
 
 ![Hierarchy の AudioriumSetup](/img/setup/hierarchy.png)
 
-- **一緒に削除されるオブジェクト**：スピーカー、コンソール、照明、入場時の警告など、`AudioriumSetup` 内のオブジェクト（手動で中に配置したものも含みます）
-- **残るオブジェクト**：`AudioriumSetup` の外にあるオブジェクト、および外部設定で配置された AudioLink・LTCGI（Scene ルートにあります）
+- **一緒に削除されるもの**：スピーカー、コンソール、照明、入場時の警告など、`AudioriumSetup` 配下のオブジェクト（手動で中に入れたものも含む）
+- **Scene に残るもの**：`AudioriumSetup` の外にあるオブジェクト、および外部設定で配置された AudioLink・LTCGI（Scene ルートにあります。不要であれば個別に削除してください）
 
-削除すると、Audiorium が変更した動画プレイヤーの音源設定は接続前の設定へ復元されます（外部設定で追加した AudioLink・LTCGI などは Scene に残るため、必要に応じて確認してください）。
-
-## プロジェクトから削除する
+### プロジェクトからも削除する
 
 Scene から取り外した後、Project ウィンドウで `Assets/Audiorium` フォルダーを削除します。
 
 ## 削除せずに一時的に無効化する
 
-| 方法 | ビルドしたワールド |
+| 方法 | ビルドしたワールドでの扱い |
 | --- | --- |
 | `AudioriumSetup` の GameObject を無効にする | 無効のまま含まれます（Audiorium は動作しません） |
-| `AudioriumSetup` のタグを `EditorOnly` にする | 含まれません |
-
-どちらの方法でも、ビルド時は Audiorium が動画プレイヤーの音源へ介入せず、動画プレイヤー側の設定がそのまま使われます。
+| `AudioriumSetup` のタグを `EditorOnly` にする | ビルドに含まれません |

@@ -1798,9 +1798,40 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
   }
 }
 
-/* 概要：写真の帯、名前とリード、入口 3 つ。写真は枠なし（画面の撮影は二重の縁の枠あり） */
+/* 概要：写真の帯、名前とリード、入口 3 つ。写真は細線＋マット＋対角 L ブラケットで額装 */
 .overview-hero {
   margin: 0 0 var(--space-7);
+}
+
+.overview-hero__frame {
+  position: relative;
+  padding: 6px;
+  margin: 0 0 var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.overview-hero__frame::before,
+.overview-hero__frame::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--color-text);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.overview-hero__frame::before {
+  left: -6px;
+  top: -6px;
+  border-width: 2px 0 0 2px;
+}
+
+.overview-hero__frame::after {
+  right: -6px;
+  bottom: -6px;
+  border-width: 0 2px 2px 0;
 }
 
 .overview-hero__photo {
@@ -1809,7 +1840,7 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
   height: auto;
   aspect-ratio: 16 / 7;
   object-fit: cover;
-  margin: 0 0 var(--space-5);
+  margin: 0;
   background: var(--color-curtain);
 }
 

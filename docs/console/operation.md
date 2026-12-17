@@ -7,16 +7,17 @@ description: コンソールの各タブの表示条件、反映範囲、操作�
 
 # コンソールの操作
 
-ワールド内のコンソールに表示されるタブは、ワールドの設定によって変わります。
+ワールド内のコンソールは、**最大 4 つのタブ**（Sound Mode・Speaker EQ・Live・Effects）で構成されます。
+上の 3 タブはワールド全体（GLOBAL）に反映され、Effects タブだけは操作した本人の画面（LOCAL）にのみ反映されます。
 
 | タブ | 反映範囲 | 操作権限 | 表示条件 |
 | --- | --- | --- | --- |
-| Sound Mode | ワールド全体（GLOBAL） | 必要 | 常に表示 |
-| Speaker EQ | ワールド全体（GLOBAL） | 必要 | 常に表示 |
-| Live | ワールド全体（GLOBAL） | 必要 | 照明システムが有効 |
-| Effects | 操作したユーザーの画面のみ（LOCAL） | 不要 | 「Effects を有効化」がオン |
+| **Sound Mode** | ワールド全体（GLOBAL） | 必要 | 常に表示 |
+| **Speaker EQ** | ワールド全体（GLOBAL） | 必要 | 常に表示 |
+| **Live** | ワールド全体（GLOBAL） | 必要 | 照明システムが有効 |
+| **Effects** | 操作した来訪者の画面のみ（LOCAL） | 不要 | 「Effects を有効化」がオン＋AudioLink あり |
 
-操作権限は [詳細](../setup/advanced.md#操作権限) で設定します。FX Bypass・Reverb・プリセットはワールド内のスイッチからも切り替えられます（[LuraSwitch2 などから操作する](../setup/switches.md)）。
+※ 操作権限は [詳細](../setup/advanced.md#操作権限) で設定します。FX Bypass・Reverb・プリセットはワールド内のスイッチからも切り替えられます（[LuraSwitch2 などから操作する](../setup/switches.md)）。
 
 ## Sound Mode
 
@@ -41,11 +42,11 @@ description: コンソールの各タブの表示条件、反映範囲、操作�
 
 ### Slot A–C
 
-調整した音を「保存」で保存し、呼び出せる枠です。呼び出すとワールド全体に反映されます。保存内容は保存したユーザー本人だけが利用でき、次回入場時も残ります。
+調整した音を「保存」して呼び出せる個人枠です。呼び出すとワールド全体に反映されます。保存内容は本人だけが利用でき、次回入場時も残ります。
 
 ### CURRENT STATE
 
-いまワールドに適用されているプリセットと、残響の種類が表示されます。
+いまワールドに適用されているプリセットと残響の種類を表示します。
 
 ### REVERB
 
@@ -55,7 +56,7 @@ description: コンソールの各タブの表示条件、反映範囲、操作�
 
 </CropImage>
 
-残響の種類を選びます。Room・Hall・Cathedral の順に長く響き、Off は残響なしです。ボタンの下のグラフは、残響の大きさと長さを表します。
+残響の種類を選びます（Room・Hall・Cathedral の順に長く響き、Off で残響なし）。下のグラフは残響の大きさと長さを表します。
 
 <CropImage crop={[985, 648, 960, 360]}>
 
@@ -63,13 +64,13 @@ description: コンソールの各タブの表示条件、反映範囲、操作�
 
 </CropImage>
 
-各スライダーで、残響の量や長さを調整します。項目の意味は、Inspector の [Reverb](../setup/sound-mode.md#reverb) と同じです。
+各スライダーで残響の量や長さを調整します。項目の意味は Inspector の [Volume・EQ・Reverb](../setup/sound-mode.md#volumeeqreverb) と同じです。
 
 </div>
 
 ## Speaker EQ
 
-スピーカーごとに音質と音量を調整します。
+スピーカーごとに音質・音量・残響を調整します。
 
 <AnnotatedImage>
 
@@ -85,21 +86,21 @@ description: コンソールの各タブの表示条件、反映範囲、操作�
 
 ### SPEAKERS
 
-調整するスピーカーを選びます。上の図は、真上から見たスピーカーの配置です。ボタンに「L R」があるスピーカーは、左右 2 つの出力をまとめて調整します。
+調整するスピーカーを選びます（上の図は真上から見たスピーカー配置）。「L R」表記のスピーカーは左右 2 つの出力をまとめて調整します。
 
 ### EQ・VOLUME・REVERB
 
-選んだスピーカー（左上に名前を表示）の音を調整します。LOW CUT・HIGH CUT は指定した周波数より低い音・高い音をカットし、LOW Q・HIGH Q はその周波数付近の強調の度合いを決めます。VOLUME と REVERB は、このスピーカーの音量と残響の量です。
+選んだスピーカー（左上に名前を表示）の音を調整します。LOW CUT・HIGH CUT は指定周波数より低い／高い音をカットし、LOW Q・HIGH Q はカット付近の強調度合いを決めます。VOLUME と REVERB はこのスピーカーの音量と残響の量です。
 
 ### MASTER
 
-FILTER は、すべてのスピーカーにかかるフィルターです。中央で Off、左へ動かすと高音が、右へ動かすと低音がカットされます。EQ Bypass を押すと、すべてのスピーカーの EQ を一時的に無効にします。
+FILTER は全スピーカーにかかるフィルターです（中央で Off、左で高音カット、右で低音カット）。EQ Bypass を押すと全スピーカーの EQ を一時的に無効にします。
 
 </div>
 
 ## Live
 
-別売またはフルセットに含まれる [照明システム](../setup/lights.md) を配置すると表示されます。
+拡張パッケージの [照明システム](../setup/lights.md) を配置すると表示されます。
 
 <AnnotatedImage>
 
@@ -116,25 +117,25 @@ FILTER は、すべてのスピーカーにかかるフィルターです。中�
 
 ### SOUND
 
-Filter は全体の音にかかるフィルターです。Low・Kill・High は、押している間だけ低音・全体・高音を切ります。
+Filter は全体の音にかかるフィルターです。Low・Kill・High は押している間だけ低音・全体・高音を切ります。
 
 ### LIGHTS
 
-照明の色を、カラーホイールか、Auto とプリセット 6 色のボタンで選びます。
+照明の色を、カラーホイールまたは Auto・プリセット 6 色のボタンで選びます。
 
 ### PATTERN
 
-照明の動きを、Auto と 7 種類（Fan・Cross・Tent・Wave・Circle・Sweep・Pillar）から選びます。SPEED で動きの速さを変えます。
+照明の動きを Auto と 7 種類（Fan・Cross・Tent・Wave・Circle・Sweep・Pillar）から選び、SPEED で動きの速さを変えます。
 
 ### CUE
 
-Blinder・Wash・Blackout・Strobe は、押している間だけ有効になります。照明の点滅への配慮には [入場時の光過敏の警告](../setup/entry-notice.md) を利用できます。
+Blinder・Wash・Blackout・Strobe は押している間だけ有効になります。点滅への配慮には [入場時の光過敏の警告](../setup/entry-notice.md) を利用できます。
 
 </div>
 
 ## Effects
 
-視界エフェクトと LTCGI の光を調整します。操作したユーザーの画面にのみ反映されます。
+視界エフェクトと LTCGI の光を調整します。操作した本人の画面にのみ反映されます。
 
 <AnnotatedImage>
 
@@ -151,7 +152,7 @@ Blinder・Wash・Blackout・Strobe は、押している間だけ有効になり
 
 ### BEAT
 
-AudioLink に反応して、視界にエフェクトを発生させます（Tremor・Radial・Chroma・Glitch）。チェックを入れると有効になり、横のスライダーで強さを調整します。
+AudioLink に反応する視界エフェクト（Tremor・Radial・Chroma・Glitch）を、チェックと強さスライダーで調整します。
 
 ### LOOK
 
@@ -161,14 +162,14 @@ AudioLink に反応して、視界にエフェクトを発生させます（Trem
 
 | 項目 | 内容 |
 | --- | --- |
-| LTCGI | 動画スクリーンの光を対応シェーダーの壁や床に反映します（LTCGI Light で明るさを調整）。Scene に LTCGI がある場合のみ表示されます |
-| Echo | 動画プレイヤーのスクリーンに、AudioLink 連動のエフェクトを追加します |
-| Invert | AudioLink に反応して、白い立方体をランダムに出現させます |
+| **LTCGI** | 動画スクリーンの光を対応シェーダーの壁や床に反映（LTCGI Light で明るさ調整。Scene に LTCGI がある場合のみ表示） |
+| **Echo** | 動画プレイヤーのスクリーンに AudioLink 連動のエフェクトを追加 |
+| **Invert** | AudioLink に反応して白い立方体をランダムに出現 |
 
 ### FX Bypass
 
-LTCGI を除くすべてのエフェクトを、一時的に無効にします。
+LTCGI を除くすべてのエフェクトを一時的に無効にします。
 
 </div>
 
-視界エフェクトは画面酔いを起こすことがあります。右上の注意文の表示は [視界エフェクト](../setup/visual-effects.md) で設定します。
+視界エフェクトは画面酔いを起こすことがあります。右上の注意文は [視界エフェクト](../setup/visual-effects.md) で設定できます。
