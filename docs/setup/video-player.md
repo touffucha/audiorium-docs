@@ -10,7 +10,7 @@ Hierarchy で `AudioriumSetup` を選択し、Inspector の「動画プレイヤ
 
 ![動画プレイヤーセクション](/img/setup/player.png)
 
-| Inspector の項目 | 役割 |
+| 項目 | 役割 |
 | --- | --- |
 | **動画プレイヤー** | 接続先の動画プレイヤー（Hierarchy からドラッグ＆ドロップで接続・差し替え） |
 | **スクリーン** | スピーカーとコンソール配置の基準になる画面（接続時に自動選択。未接続時は非表示） |
@@ -23,7 +23,7 @@ Hierarchy で `AudioriumSetup` を選択し、Inspector の「動画プレイヤ
 
 :::
 
-VCC で導入した後、Hierarchy の右クリックメニュー（またはメニューの **GameObject**）から配置します。
+導入後、Hierarchy の右クリックメニュー（またはメニューの **GameObject**）から配置します。
 
 | 動画プレイヤー | 配置メニュー |
 | --- | --- |
@@ -34,13 +34,13 @@ VCC で導入した後、Hierarchy の右クリックメニュー（またはメ
 
 ## 別の動画プレイヤーに差し替える
 
-同じ Scene 内にある別の対応動画プレイヤー（YamaPlayer / VizVid）を、`AudioriumSetup` の Inspector の「動画プレイヤー」欄へドラッグします（YamaPlayer と VizVid 間の差し替えも可能です）。
+同じ Scene 内にある別の対応動画プレイヤー（YamaPlayer / VizVid）を、Hierarchy から `AudioriumSetup` の Inspector の「動画プレイヤー」欄へドラッグします（YamaPlayer と VizVid 間の差し替えも可能です）。
 
 - スピーカー・コンソール・視聴位置は現在位置のまま維持されます。離れた場所のプレイヤーへ差し替えた場合は、`AudioriumSetup` も移動し、[外部設定](./external.md) の接続状態を確認してください。
 
 ## スクリーンを変更する
 
-基準にしたいスクリーンの GameObject（Mesh Renderer）を、`AudioriumSetup` の Inspector の「スクリーン」欄へドラッグします。
+基準にしたいスクリーンの GameObject（Mesh Renderer）を、Hierarchy から `AudioriumSetup` の Inspector の「スクリーン」欄へドラッグします。
 
 ## 動画プレイヤーを移動した場合
 

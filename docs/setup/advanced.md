@@ -16,7 +16,7 @@ Hierarchy で `AudioriumSetup` を選択し、Inspector の「詳細」セクシ
 
 </CropImage>
 
-| 項目 | 内容・初期値 |
+| 項目 | 内容 |
 | --- | --- |
 | **デフォルト画面** | ワールド入場時に最初に表示するタブ（Scene ビューの表示も連動） |
 | **操作権限** | ワールド全体に影響するタブ（Sound Mode・Speaker EQ・Live）を操作できる来訪者 |
@@ -42,7 +42,7 @@ Effects タブは操作した本人の画面にのみ効くため権限の対象
 
 <CropImage crop={[0, 0, 962, 172]}>
 
-![操作権限のないユーザーのコンソール。GLOBAL の下に「権限がありません」](/img/console/sound-locked.webp)
+![操作権限のない来訪者のコンソール。GLOBAL の下に「権限がありません」](/img/console/sound-locked.webp)
 
 </CropImage>
 

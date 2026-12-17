@@ -51,7 +51,7 @@ YamaPlayer または VizVid を Scene に配置し、スクリーンの位置と
 
 - **TMP Importer が表示された場合**：「Import TMP Essentials」を押してください（導入後も文字化けする場合は [トラブルシューティング](../help/troubleshooting.md#コンソールの文字が表示されない)）。
 - **`AudioriumSetup` の Inspector 上部に黄色の警告が出た場合**：警告内の案内または [トラブルシューティング](../help/troubleshooting.md) に従って対処してください。
-- **`AudioriumSetup` 配下のオブジェクト**：灰色で非アクティブのものも含め、手動で移動・削除しないでください。
+- **スピーカー・コンソール・視聴位置以外の `AudioriumSetup` 配下のオブジェクト**：灰色で非アクティブのものも含め、手動で移動・削除しないでください。
 
 :::
 
@@ -65,7 +65,7 @@ Hierarchy で動画プレイヤーを選択したまま **Tools › Audiorium �
 ## スピーカーとコンソールの位置を合わせる
 
 ワールドの広さや客席に合わせて、Scene ビューで移動・回転します。
-Hierarchy から探す必要はなく、**Hierarchy で `AudioriumSetup` を選び、Inspector から対象を選択**できます。
+Hierarchy から探す必要はなく、`AudioriumSetup` の Inspector から対象を選択できます。
 
 | 対象 | `AudioriumSetup` の Inspector からの選択方法 |
 | --- | --- |
@@ -81,16 +81,4 @@ Hierarchy から探す必要はなく、**Hierarchy で `AudioriumSetup` を選�
 **VRChat SDK › Show Control Panel** の「Builder」タブにある「Build & Test」または「Build & Publish」で動作を確認します。
 ※ 動画の外部 URL は Unity の Play モードでは再生できません。
 
----
-
-### 次のステップ（任意）
-
-基本的な導入はここまでで完了です。見た目や設定を変更する場合は、以下を参照してください。
-
-| 目的 | 参照先 |
-| --- | --- |
-| スピーカーの増減・音の届く範囲を変える | [スピーカー](../setup/speakers.md) |
-| 音のプリセットをカスタマイズする | [Sound Mode](../setup/sound-mode.md) |
-| コンソールの配色・台座・マテリアルを変える | [Audiorium コンソール](../setup/console.md) |
-| 操作権限・Tips・操作音・音声バッファを変える | [詳細](../setup/advanced.md) |
-| 照明システムや外部スイッチ連携を追加する | [照明システム](../setup/lights.md) / [LuraSwitch2 などから操作する](../setup/switches.md) |
+詳細な設定は、左メニューの「セットアップ」各ページを参照してください。

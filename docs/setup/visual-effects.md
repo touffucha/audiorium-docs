@@ -7,7 +7,7 @@ description: AudioriumSetup の Inspector の「視界エフェクト」セク�
 # 視界エフェクト
 
 コンソールの Effects タブの表示有無・入場時の初期状態・画面酔いの注意文を設定するセクションです。
-視界エフェクトは**操作した来訪者本人の画面にのみ**反映されます（各エフェクトの内容：[コンソールの操作](../console/operation.md#effects)）。
+視界エフェクトは操作した来訪者本人の画面にのみ反映されます（各エフェクトの内容：[コンソールの操作](../console/operation.md#effects)）。
 
 設定は Hierarchy で `AudioriumSetup` を選択し、Inspector の「視界エフェクト」から行います。
 
@@ -17,14 +17,14 @@ description: AudioriumSetup の Inspector の「視界エフェクト」セク�
 
 次の 2 つが両方満たされているとき、コンソールに Effects タブが表示されます。
 
-1. ここの「Effects を有効化」がオン（初期値：オン）
+1. 視界エフェクトセクションの「Effects を有効化」がオン（初期値：オン）
 2. Scene に AudioLink が配置されている（[外部設定](./external.md) で「AudioLink」をオンにすると配置されます）
 
 ## 設定項目
 
 | 項目 | 内容 |
 | --- | --- |
-| **デフォルト › Effects を有効にする** | ワールド入場時に BEAT・LOOK・WORLD の各効果をオンで開始するか（初期値：オフ）。オンにすると有効にしておく効果を選べます |
+| **デフォルト › Effects を有効にする** | ワールド入場時に BEAT・LOOK・WORLD（LTCGI を除く）の各効果をオンで開始するか（初期値：オフ）。オンにすると有効にしておく効果を選べます |
 | **デフォルト › LTCGI を有効にする** | 入場時に LTCGI の画面の光をオンにするか（初期値：オン。LTCGI 導入時のみ表示） |
 | **画面酔いの注意 › 表示 / 注意文** | Effects タブ右上の注意文（初期値：表示オン）。注意文は Inspector の「Language」が日本語なら日本語、それ以外なら英語を編集します |
 

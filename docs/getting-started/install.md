@@ -7,11 +7,11 @@ description: Audiorium をワールドのプロジェクトにインポートす
 # インストール
 
 VRChat Creator Companion（VCC）で作成したワールドのプロジェクトへ、必要なパッケージと Audiorium をインポートします。
-**次の順番でインポートすれば、依存関係によるコンパイルエラーを避けて導入できます。**（各パッケージの入手先は [動作環境と必要なパッケージ](./requirements.md)）
+次の順番でインポートすると、依存関係によるコンパイルエラーを避けて導入できます（各パッケージの入手先：[動作環境と必要なパッケージ](./requirements.md)）。
 
 ## インポートの順番
 
-| 順番 | パッケージ | 対象 |
+| 順番 | パッケージ | 条件 |
 | --- | --- | --- |
 | 1 | AudioLink・VRC Light Volumes・LTCGI（VCC で追加） | 構成に応じて必要（[早見表](./requirements.md#外部依存パッケージ)） |
 | 2 | 動画プレイヤー（[YamaPlayer](https://github.com/koorimizuw/YamaPlayer/wiki/YamaPlayer-%E5%B0%8E%E5%85%A5%E6%89%8B%E9%A0%86) または [VizVid](https://xtlcdn.github.io/VizVid/docs/simple_ja.html)） | 必須 |
@@ -28,7 +28,7 @@ VRChat Creator Companion（VCC）で作成したワールドのプロジェク�
 
 :::tip 既存のワールドプロジェクトへ導入する場合
 
-既存アセットとの干渉でエラーが出たときに原因を切り分けやすくするため、1 つずつインポートすることをおすすめします。
+既存アセットとの干渉でエラーが出たときに原因を切り分けやすくするため、1 つずつインポートすることを推奨します。
 
 :::
 
@@ -45,4 +45,5 @@ VRChat Creator Companion（VCC）で作成したワールドのプロジェク�
 Unity 上部メニューの **Tools › Audiorium** に **Add Audiorium** が表示されれば完了です（照明システム導入時は **Add Lights** も表示されます）。
 
 - 表示されない場合：[トラブルシューティング](../help/troubleshooting.md#tools--audiorium-のメニューが表示されない)
-- 次のステップ：[クイックスタート](./quick-start.md)（Scene への配置と動作確認）
+
+導入が完了したら、[クイックスタート](./quick-start.md) へ進みます。

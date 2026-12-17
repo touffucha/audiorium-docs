@@ -6,11 +6,11 @@ description: Inspector に表示される警告と、よくある問題の原因
 
 # トラブルシューティング
 
-うまく動かないときは、まず **Hierarchy で `AudioriumSetup` を選択し、Inspector 上部（Language の下）に黄色の警告が出ていないか** 確認してください。警告が出ていない場合は、下の症状一覧から該当する項目を探します。
+問題が発生した場合は、まず Hierarchy で `AudioriumSetup` を選択し、Inspector 上部（Language の下）に黄色の警告が出ていないか確認してください。警告がない場合は、下の症状一覧から該当する項目を確認します。
 
 ## Inspector に警告が表示される
 
-| 警告 | 原因 | 対処方法 |
+| 警告 | 原因 | 対処 |
 | --- | --- | --- |
 | ビルド先が PC（Windows）ではありません | ビルド先が Android 等になっている | **File › Build Settings** で PC（Windows）に切り替え（PC 専用） |
 | TMP Essentials がプロジェクトにないため、コンソールの文字が表示されません | TMP Essentials が未導入 | 警告内の「TMP Essentials を導入」を押す |
@@ -69,7 +69,7 @@ ScreenConfiguratorEditor.cs(114,32): error CS1061: 'ScreenConfigurator' does not
 
 対応しているのは YamaPlayer と VizVid です。「動画プレイヤー」欄へドラッグしてダイアログが出る場合は以下を確認してください。
 
-| 表示 | 原因 | 対処方法 |
+| 表示 | 原因 | 対処 |
 | --- | --- | --- |
 | この Scene にある、音源を持つ対応動画プレイヤーを 1 台選択してください。 | 未対応オブジェクト、または別 Scene にある | YamaPlayer か VizVid のルート GameObject をドラッグする |
 | ほかの Audiorium がこの動画プレイヤーに接続しています。 | `AudioriumSetup` が複製などで 2 つある | 不要な `AudioriumSetup` を削除する |
@@ -94,7 +94,7 @@ ScreenConfiguratorEditor.cs(114,32): error CS1061: 'ScreenConfigurator' does not
 ### LTCGI や VRC Light Volumes の光が、ワールドの壁や床に映らない
 
 - **原因**：Unity 標準の Standard シェーダーは未対応です。
-- **対処**：光を映したいマテリアルを対応シェーダー（Filamented、Mochie Standard など）へ切り替え、LTCGI と VRC Light Volumes を有効にしてください（サンプルシーンは Filamented を使用）。動画の光を映す場合は、[外部設定](../setup/external.md#ltcgi-を使うときの注意点) で LTCGI が接続されていることも確認します。
+- **対処**：光を映したいマテリアルを対応シェーダー（Filamented、Mochie Standard など）へ切り替え、LTCGI と VRC Light Volumes を有効にしてください（サンプルシーンは Filamented を使用）。動画の光を映す場合は、[外部設定](../setup/external.md#ltcgi-の注意点) で LTCGI が接続されていることも確認します。
   - [LTCGI 対応シェーダー一覧](https://ltcgi.dev/Getting%20Started/Installation/Compatible_Shaders)（英語）
   - [Filamented：Standard マテリアルの一括置換](https://gitlab.com/s-ilent/filamented/-/wikis/ja/1.-%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB#マテリアルの一括置換) / [LTCGI・VRC Light Volumes の設定](https://gitlab.com/s-ilent/filamented/-/wikis/ja/4.-%E5%A4%96%E9%83%A8%E3%83%84%E3%83%BC%E3%83%AB%E9%80%A3%E6%90%BA#vrc-light-volumes-vrclv)
   - [Mochie Standard：一括置換](https://github.com/MochiesCode/Mochies-Unity-Shaders/wiki/Utilities#swap-shaders)（英語） / [LTCGI・VRC Light Volumes の設定](https://github.com/MochiesCode/Mochies-Unity-Shaders/wiki/Standard-Shader#ltcgi)（英語）
@@ -121,7 +121,8 @@ ScreenConfiguratorEditor.cs(114,32): error CS1061: 'ScreenConfigurator' does not
 
 ### プリセットの名前を変更できない
 
-- **原因**：名前が空、ほかのプリセットと重複、またはカードに収まらない長さのため元に戻されています（[Sound Mode](../setup/sound-mode.md#名前と説明)）。
+- **原因**：名前が空欄、ほかのプリセットと重複、またはカードに収まらない長さのため元に戻されています。
+- **対処**：重複しない短い名前を入力してください（[Sound Mode](../setup/sound-mode.md#名前と説明)）。
 
 ## お問い合わせ
 

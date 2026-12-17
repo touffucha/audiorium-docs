@@ -9,17 +9,17 @@ import TabItem from '@theme/TabItem';
 
 # LuraSwitch2 などから操作する
 
-ワールドに置いたスイッチやボタンから、コンソールを使わずに **視界エフェクトの停止・残響の停止・Reverb 切替・プリセット切替** を行えます。
+ワールドに置いたスイッチやボタンから、コンソールを使わずに視界エフェクトの停止・残響の停止・Reverb 切替・プリセット切替を行えます。
 イベント入口に「視界エフェクトを切る」「自分だけ残響を切る」スイッチを置く用途に向いています。
 
 :::info 全体像
 
-1. 下の表から **呼び出したいイベント名** を決める
-2. スイッチ側の送り先に `AudioriumSetup` 内の **`SwitchEvents`** を指定し、イベント名を設定する
+1. 下の表から呼び出したいイベント名を決める
+2. スイッチ側の送り先に `AudioriumSetup` 内の `SwitchEvents` を指定し、イベント名を設定する
 
 :::
 
-## 切り替えられる操作
+## 対応イベント一覧
 
 スイッチ 1 つにつき、次のイベント名を 1 つ指定します（大文字・小文字と先頭の `_` を完全一致で入力）。
 
@@ -46,8 +46,6 @@ import TabItem from '@theme/TabItem';
 どの方法でも、送り先は Hierarchy の `AudioriumSetup` 内にある `SwitchEvents` です（見当たらない場合は [動画プレイヤー](video-player.md) が接続されているか確認してください）。
 
 ![Hierarchy で AudioriumSetup を開き、中の SwitchEvents を赤枠で示している](/img/setup/switches-hierarchy.png)
-
-使用するスイッチの種類を選んで手順を確認してください。
 
 <Tabs>
 <TabItem value="lura" label="LuraSwitch2" default>

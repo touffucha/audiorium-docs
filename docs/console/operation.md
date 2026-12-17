@@ -7,8 +7,8 @@ description: コンソールの各タブの表示条件、反映範囲、操作�
 
 # コンソールの操作
 
-ワールド内のコンソールは、**最大 4 つのタブ**（Sound Mode・Speaker EQ・Live・Effects）で構成されます。
-上の 3 タブはワールド全体（GLOBAL）に反映され、Effects タブだけは操作した本人の画面（LOCAL）にのみ反映されます。
+ワールド内のコンソールは、最大 4 つのタブ（Sound Mode・Speaker EQ・Live・Effects）で構成されます。
+Sound Mode・Speaker EQ・Live はワールド全体（GLOBAL）に反映され、Effects は操作した来訪者の画面（LOCAL）にのみ反映されます。
 
 | タブ | 反映範囲 | 操作権限 | 表示条件 |
 | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ description: コンソールの各タブの表示条件、反映範囲、操作�
 | **Live** | ワールド全体（GLOBAL） | 必要 | 照明システムが有効 |
 | **Effects** | 操作した来訪者の画面のみ（LOCAL） | 不要 | 「Effects を有効化」がオン＋AudioLink あり |
 
-※ 操作権限は [詳細](../setup/advanced.md#操作権限) で設定します。FX Bypass・Reverb・プリセットはワールド内のスイッチからも切り替えられます（[LuraSwitch2 などから操作する](../setup/switches.md)）。
+※ 操作権限は [詳細](../setup/advanced.md#操作権限) で設定します。一部の操作は外部スイッチからも切り替えられます（[LuraSwitch2 などから操作する](../setup/switches.md)）。
 
 ## Sound Mode
 
@@ -164,7 +164,7 @@ AudioLink に反応する視界エフェクト（Tremor・Radial・Chroma・Glit
 | --- | --- |
 | **LTCGI** | 動画スクリーンの光を対応シェーダーの壁や床に反映（LTCGI Light で明るさ調整。Scene に LTCGI がある場合のみ表示） |
 | **Echo** | 動画プレイヤーのスクリーンに AudioLink 連動のエフェクトを追加 |
-| **Invert** | AudioLink に反応して白い立方体をランダムに出現 |
+| **Invert** | AudioLink に反応して白い立方体をランダムに表示 |
 
 ### FX Bypass
 

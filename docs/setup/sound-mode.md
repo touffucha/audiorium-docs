@@ -53,7 +53,7 @@ description: AudioriumSetup の Inspector の「Sound Mode」セクション。�
 
 </CropImage>
 
-| 項目 | 調整の目安・制約 |
+| 項目 | 内容 |
 | --- | --- |
 | **Level** | プリセット全体の音量（`0.0 dB` の縦棒が原音のまま） |
 | **Low Cut / High Cut** | 指定した周波数より低い音／高い音をカットします（`Q` はカット付近の強調度合いで、`1.0` が強調なし） |

@@ -26,7 +26,7 @@ Audiorium の動作環境と、構成ごとに必要な外部パッケージの�
 | **動画プレイヤー** | どちらか 1 つ | 必須 | 必須 | 必須 | |
 | └ YamaPlayer | 1.5.22 | | | | [BOOTH](https://booth.pm/ja/items/4768863) |
 | └ VizVid | 1.8.3 | | | | [BOOTH](https://booth.pm/ja/items/5056077) |
-| AudioLink | 3.1.2 | 必須（※） | 必須 | 必須 | [GitHub](https://github.com/llealloo/audiolink) |
+| AudioLink | 3.1.2 | 推奨（※） | 必須 | 必須 | [GitHub](https://github.com/llealloo/audiolink) |
 | LTCGI | 1.7.4 | 任意 | 必須 | 必須 | [GitHub](https://github.com/PiMaker/ltcgi#download) |
 | VRC Light Volumes | 3.0.1 | LTCGI 使用時は必須 | 必須 | 必須 | [GitHub](https://github.com/REDSIM/VRCLightVolumes) |
 
@@ -41,7 +41,7 @@ Audiorium の動作環境と、構成ごとに必要な外部パッケージの�
 
 :::
 
-| 未導入のパッケージ | 使えなくなる機能 |
+| 未導入のパッケージ | 制限される機能 |
 | --- | --- |
 | AudioLink | 視界エフェクト（Effects タブ全体）、Speaker EQ のスペクトル表示、照明システムの音連動 |
 | LTCGI | 動画スクリーンの光を壁・床に映す表現、Effects タブの LTCGI 項目 |

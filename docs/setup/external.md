@@ -11,17 +11,17 @@ Hierarchy で `AudioriumSetup` を選択し、Inspector の「外部設定」か
 
 ![外部設定セクション。AudioLink がオン、LTCGI がオフ、照明システムがオン](/img/setup/external.png)
 
-## オン・オフで変わること
+## 各項目の動作
 
-| 項目 | オンにすると | オフにすると |
+| 項目 | オン時 | オフ時 |
 | --- | --- | --- |
 | **AudioLink** | Scene に AudioLink がなければ配置し、動画プレイヤーの音を接続します | 接続を解除します（AudioLink 本体は Scene に残ります） |
 | **LTCGI** | Scene に LTCGI がなければ配置し、動画プレイヤーの画面を接続します | 接続を解除します（LTCGI 本体は Scene に残ります） |
 | **照明システム** | ムービング（吊り）1 台・ライトショー・入場時の光過敏の警告を配置します（[照明システム](./lights.md)） | 配置と設定を残したまま無効化し、ビルドから除外します |
 
-## LTCGI を使うときの注意点
+## LTCGI の注意点
 
-Scene に LTCGI があり「Effects を有効化」がオンのとき、コンソールの Effects タブから来訪者ごとに LTCGI のオン・オフと明るさを操作できます。
+Scene に LTCGI と AudioLink があり、[視界エフェクト](./visual-effects.md) の「Effects を有効化」がオンのとき、コンソールの Effects タブから来訪者ごとに LTCGI のオン・オフと明るさを操作できます。
 
 :::warning VRC Light Volumes がないとコンパイルエラーになります
 

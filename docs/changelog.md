@@ -33,12 +33,12 @@ hide_table_of_contents: true
 
 ## 照明システム {#v026-lighting}
 
-- **ムービングライト・パーライトのビーム描画と、VRC Light Volumes 連動時の処理負荷を軽減しました。**
-- **ビームの中に入ったときの縁の見え方を、外から見たときと揃えました。**
+- ムービングライト・パーライトのビーム描画と、VRC Light Volumes 連動時の処理負荷を軽減しました。
+- ビームの中に入ったときの縁の見え方を、外から見たときと揃えました。
 
 ## スピーカー・音響 {#v026-audio}
 
-- **音声処理の負荷とメモリ使用量を軽減しました。**
+- 音声処理の負荷とメモリ使用量を軽減しました。
 
 <div className="changelog-section--fix">
 
@@ -73,7 +73,7 @@ hide_table_of_contents: true
 
 ## コンソール {#v024-console}
 
-- **テーマ 16 種類のうち 11 種類を入れ替えました。**
+- テーマ 16 種類のうち 11 種類を入れ替えました。
 
 ![v0.24 のコンソールテーマ全 16 種類の一覧](/img/changelog/v024-console-themes.webp#full)
 
@@ -134,14 +134,7 @@ hide_table_of_contents: true
 <p className="changelog-caption">一新されたサンプルシーンの展示室（左：全景／右：コンソールとスクリーン周り）</p>
 
 - **YamaPlayer 用と VizVid 用の 4 シーンを同梱しました。**
-  - 本体 2 シーン・照明システム 2 シーンの計 4 シーン構成とし、動画プレイヤーと `AudioriumSetup` を接続済みで格納しています（`Assets/Audiorium/Samples/Scenes/`、詳細：[サンプルシーン](./getting-started/sample-scene.md)）。
-
-| サンプルシーン | 動画プレイヤー | シーンファイル | 同梱パッケージ |
-| --- | --- | --- | --- |
-| 照明システムなし | YamaPlayer | `AudioriumNoLighting_YamaPlayer.unity` | Audiorium（本体） |
-| 照明システムなし | VizVid | `AudioriumNoLighting_VizVid.unity` | Audiorium（本体） |
-| 照明システムあり | YamaPlayer | `Audiorium_YamaPlayer.unity` | AudioriumLightingSystem（照明システム） |
-| 照明システムあり | VizVid | `Audiorium_VizVid.unity` | AudioriumLightingSystem（照明システム） |
+  - 本体 2 シーン・照明システム 2 シーンの計 4 シーン構成とし、動画プレイヤーと `AudioriumSetup` を接続済みで格納しています（詳細：[サンプルシーン](./getting-started/sample-scene.md)）。
 
 ## 照明システム {#v023-lighting}
 
@@ -151,25 +144,23 @@ hide_table_of_contents: true
 
 ![パーライトとブラインダーを含む照明システムの Inspector](/img/lights/inspector-many.png "パーライトとブラインダーが一覧に追加された照明システムの Inspector")
 
-- **VRC Light Volumes 連動と「Scene で向きを表示」を追加しました。**
-  - 照明システムと各灯体の Inspector から VRC Light Volumes 連動を切り替えられます（Scene に `LightVolumeManager` がある場合は初期値オン。詳細：[照明システム](./setup/lights.md)）。
-  - 選択した照明の照射方向を Scene ビューに線で表示する「Scene で向きを表示」を追加しました。
+- **VRC Light Volumes との連動に対応しました。**
+  - 照明システムと各灯体の Inspector から連動のオン・オフを切り替えられます（Scene に `LightVolumeManager` がある場合は初期値オン。詳細：[照明システム](./setup/lights.md)）。
+- 選択した照明の照射方向を Scene ビューに線で表示する「Scene で向きを表示」を追加しました。
 - **ライトショーの制御を刷新しました。**
   - 従来の MODE A / B の切り替えを廃止し、曲の拍・盛り上がり・暗転に合わせて自然に展開するよう調整しました。
   - 小規模な部屋でも壁際のムービングライトが自然に動くよう調整しています。
-- **LED バーの筐体モデルとレンズの質感を作り直しました。**
+- LED バーの筐体モデルとレンズの質感を作り直しました。
 
 ![作り直した LED バーのレンズと筐体のディテール](/img/changelog/v022-batten.webp "筐体とレンズの造形・質感を刷新した LED バー")
 
 - **入場時の光過敏の警告の動作を変更しました。**
   - 通行止めコライダーを廃止し、来訪者が同意ボタンを押すまでライトショーと視界エフェクトを停止する方式に変更しました（詳細：[入場時の光過敏の警告](./setup/entry-notice.md)）。
-- **照明システムの待機中・描画負荷を軽減しました。**
-  - 消灯中や警告同意前の不要な更新を止め、ビーム描画や VRC Light Volumes 連動時の負荷を軽減しました。
+- 照明システムの待機中・描画負荷を軽減しました。
 
 ## コンソール {#v023-console}
 
-- **枠・台座のマテリアルに「ダークウッド」を追加し、カスタムマテリアルを保護するようにしました。**
-  - 手動でマテリアルを差し替えた場合は Inspector に「カスタム」と表示され、設定変更や自動更新時に上書きされなくなります。
+- 枠・台座のマテリアルに「ダークウッド」を追加しました。
 
 <div className="changelog-media-grid">
 
@@ -181,19 +172,20 @@ hide_table_of_contents: true
 
 <p className="changelog-caption">追加された「ダークウッド」マテリアル（左：床置きモデル／右：枠背面）</p>
 
-- **コンソール画面に液晶ガラスの質感を追加しました。**
+- **手動で差し替えたカスタムマテリアルを保護するようにしました。**
+  - Inspector に「カスタム」と表示され、設定変更や自動更新時に製品マテリアルで上書きされなくなります。
+- コンソール画面に液晶ガラスの質感を追加しました。
 - **Sound Mode タブの Reverb グラフを刷新し、HF Decay の上限を変更しました。**
   - 音の広がりが直感的に分かる「残響の山」表示へ作り直し、HF Decay の上限を Decay に揃えました。
 
 ![新しい Reverb グラフを備えたコンソールの Sound Mode タブ](/img/console/sound.webp "左下の Reverb グラフを「残響の山」表示へ刷新した Sound Mode タブ")
 
-- **Tips の対象項目と台詞・ツールチップを見直しました。**
-- **コンソール UI と視界エフェクト平常時の負荷を軽減しました。**
-  - 開いていないタブ・コンソールから離れている間の更新や、視界エフェクト未使用時の GPU 負荷を抑えました。
+- Tips の対象項目と台詞・ツールチップを見直しました。
+- コンソール UI と視界エフェクト平常時の負荷を軽減しました。
 
 ## スピーカー・音響 {#v023-audio}
 
-- **再生中・動画停止中ともに音声処理の負荷を軽減しました。**
+- 再生中・動画停止中ともに音声処理の負荷を軽減しました。
 
 ## 外部連携 {#v023-integrations}
 
@@ -202,15 +194,11 @@ hide_table_of_contents: true
 
 ## セットアップ・システム {#v023-system}
 
-- **配布パッケージのフォルダー構成を整理しました。**
-  - 二重になっていた `Assets/Audiorium/Assets/` を廃止し、`Prefabs`・`Runtime`・`Editor`・`LightingSystem`・`Samples` 構成へ整理しました。
-- **Inspector の表示言語に Scene 上のコンソール言語が連動するようにしました。**
-- **Inspector のテーマプレビューと文言を改善し、エディター動作を軽快化しました。**
-  - Reverb が Off のプリセットでは Decay と HF Decay を操作不可にし、オブジェクト数の多いワールド編集時の引っかかりを軽減しました。
-
-![刷新された 16 種類のテーマプレビュー一覧](/img/setup/console-themes.png "見やすく刷新されたコンソールのテーマプレビュー（全 16 種類）")
-
-- **同梱している利用規約（`License/LICENSE.txt`）の免責表記を改訂しました。**
+- 配布パッケージのフォルダー構成を整理しました（二重になっていた `Assets/Audiorium/Assets/` を廃止）。
+- Inspector の表示言語に Scene 上のコンソール言語が連動するようにしました。
+- Inspector のテーマプレビューと文言を見直し、Reverb が Off のプリセットでは Decay と HF Decay を操作不可にしました。
+- エディター編集時の動作負荷を軽減しました。
+- 同梱している利用規約（`License/LICENSE.txt`）の免責表記を改訂しました。
 
 <div className="changelog-section--fix">
 
@@ -232,7 +220,6 @@ hide_table_of_contents: true
 - 入場時にコンソールが非表示の場合、Slot と Tips の保存した設定が復元されない不具合を修正しました。
 - 言語を切り替えても、表示中の Tips の吹き出しが前の言語のまま残る不具合を修正しました。
 - VR 環境で視界エフェクト・Echo・Invert が正しく描画されない不具合を修正しました。
-- 視界エフェクトの描画範囲外にカメラがあるときも不要な描画処理が行われる不具合を修正しました。
 
 ### 照明システム
 
@@ -275,8 +262,8 @@ hide_table_of_contents: true
 
 ![コンソールの Tips モードでミニキャラが項目を説明している画面](/img/changelog/v014-tips.webp "カーソルを合わせた項目をミニキャラが吹き出しで説明する Tips モード")
 
-- **枠・台座のマテリアルに「木目」を追加し、「枠のみ」モデルでもマテリアルを選択できるようにしました。**
-- **VR 環境でのコンソール文字の視認性を改善しました。**
+- 枠・台座のマテリアルに「木目」を追加し、「枠のみ」モデルでもマテリアルを選択できるようにしました。
+- VR 環境でのコンソール文字の視認性を改善しました。
 
 ## 外部連携
 
@@ -289,7 +276,8 @@ hide_table_of_contents: true
   - v0.14 を上書きインポートすると、配置済みのコンソール・台座・視界エフェクトを自動で更新します（作業前のバックアップを推奨します）。
 - **Add Audiorium 実行時の動作を変更しました。**
   - 動画プレイヤー選択中なら自動接続、未選択なら未接続の `AudioriumSetup` を配置して選択状態にします（1 Scene に 1 つまで）。
-- **Inspector の初期言語設定を Unity 表示言語に連動させ、Play モード中の誤操作を防ぐ保護を追加しました。**
+- Inspector の初期言語設定を Unity の表示言語に連動させました。
+- Play モード中に誤って設定を変更しないよう、Inspector の操作を保護しました。
 
 <div className="changelog-section--fix">
 
