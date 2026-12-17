@@ -1798,81 +1798,100 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
   }
 }
 
-/* 概要：写真の帯、名前とリード、入口 3 つ。写真は細線＋マット＋対角 L ブラケットで額装 */
+/* 概要：写真をサイドバーの右から画面の右端まで、上端から敷く。名前とリードは、写真の下側の暗がりに載せる */
+/* パンくずは、ほかのページと同じ位置のまま写真に重ねる。写真は色の設定に関わらず暗いので、文字と矢印は白に固定する */
+.docs-doc-id-getting-started\/overview .theme-doc-breadcrumbs {
+  position: absolute;
+  z-index: 1;
+}
+
+.docs-doc-id-getting-started\/overview .breadcrumbs__link {
+  color: #fff;
+}
+
+.docs-doc-id-getting-started\/overview a.breadcrumbs__link:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+
+.docs-doc-id-getting-started\/overview .breadcrumbs__item:not(:last-child)::after {
+  filter: brightness(0) invert(1);
+  opacity: 0.7;
+}
+
+.docs-doc-id-getting-started\/overview main[class*='docMainContainer'] {
+  overflow-x: clip;
+}
+
+.docs-doc-id-getting-started\/overview main[class*='docMainContainer'] > .container {
+  padding-top: var(--space-5) !important;
+}
+
 .overview-hero {
+  container-type: inline-size;
   margin: 0 0 var(--space-7);
 }
 
-.overview-hero__frame {
+/* 本文は main の中央にあるので、左右へ同じだけはみ出させる */
+.overview-hero__stage {
+  --bleed: calc(100vw - var(--doc-sidebar-width));
   position: relative;
-  padding: 6px;
-  margin: 0 0 var(--space-5);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-}
-
-.overview-hero__frame::before,
-.overview-hero__frame::after {
-  content: '';
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border-color: var(--color-text);
-  border-style: solid;
-  pointer-events: none;
-}
-
-.overview-hero__frame::before {
-  left: -6px;
-  top: -6px;
-  border-width: 2px 0 0 2px;
-}
-
-.overview-hero__frame::after {
-  right: -6px;
-  bottom: -6px;
-  border-width: 0 2px 2px 0;
-}
-
-.overview-hero__photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 7;
-  object-fit: cover;
-  margin: 0;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  width: var(--bleed);
+  height: clamp(520px, 74svh, 920px);
+  margin: calc(-1 * var(--space-5)) calc(50% - var(--bleed) / 2) var(--space-5);
   background: var(--color-curtain);
 }
 
-.markdown .overview-hero__label {
-  margin: 0 0 var(--space-2);
-  color: var(--color-caption);
-  font-family: var(--font-display);
-  font-size: var(--font-size-xs);
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  line-height: 1.4;
+/* 天井を少し切って、コンソールを文字より上に出す */
+.markdown .overview-hero__photo {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -2;
+  width: 100%;
+  height: 114%;
+  object-fit: cover;
+  margin: 0;
+}
+
+/* 写真は色の設定に関わらず暗いので、幕と文字の色も固定する */
+.overview-hero__stage::after {
+  content: '';
+  position: absolute;
+  inset: 58% 0 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-curtain) 55%, transparent) 40%, color-mix(in srgb, var(--color-curtain) 78%, transparent) 75%, var(--color-curtain));
+}
+
+.overview-hero__text {
+  width: 100cqi;
+  margin: 0 auto;
+  padding-bottom: var(--space-5);
+  color: #fff;
 }
 
 .markdown .overview-hero__title {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 var(--space-3);
-  margin: 0 0 var(--space-4);
-  line-height: 1.2;
+  gap: 0 var(--space-4);
+  margin: 0 0 var(--space-3);
+  color: inherit;
+  line-height: 1.15;
 }
 
 .overview-hero__kind {
   font-family: var(--font-sans);
-  font-size: var(--font-size-lg);
+  font-size: clamp(var(--font-size-lg), 2.2vw, var(--font-size-2xl));
   font-weight: 500;
   letter-spacing: 0.04em;
 }
 
 .overview-hero__name {
-  font-size: var(--font-size-3xl);
-  letter-spacing: 0.02em;
+  font-size: clamp(var(--font-size-3xl), 5.4vw, 92px);
+  letter-spacing: 0.01em;
 }
 
 /* リード：remark の文節区切り（<wbr>）で自然に折り返す */
@@ -1982,6 +2001,13 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
 @container (max-width: 48em) {
   .overview-entries {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 996px) {
+  .overview-hero__stage {
+    --bleed: 100vw;
+    height: clamp(560px, 86svh, 720px);
   }
 }
 

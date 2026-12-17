@@ -9,19 +9,21 @@ hide_table_of_contents: true
 import Link from '@docusaurus/Link';
 import { links } from '@site/src/links';
 import heroShowroom from '@site/static/img/overview/hero-showroom.webp';
+import heroShowroomWide from '@site/static/img/overview/hero-showroom-wide.webp';
 
 <div className="overview-hero">
-  <div className="overview-hero__frame">
-    <img className="overview-hero__photo" src={heroShowroom} alt="公開ワールドの展示室。青い映像を映したスクリーンの手前にコンソールがあり、照明システムのビームが左右から交差している" width="1008" height="441" />
-  </div>
-  <p className="overview-hero__label">AUDIO / VISUAL CONTROL</p>
-  <h1 className="overview-hero__title"><span className="overview-hero__kind">音響・演出コンソール</span>{' '}<span className="overview-hero__name">Audiorium</span></h1>
-  <div className="overview-hero__lead">
+  <div className="overview-hero__stage">
+    <img className="overview-hero__photo" src={heroShowroom} srcSet={`${heroShowroom} 2016w, ${heroShowroomWide} 3360w`} sizes="100vw" alt="公開ワールドの展示室。青い映像を映したスクリーンの手前にコンソールがあり、照明システムのビームが左右から交差している" width="2016" height="882" />
+    <div className="overview-hero__text">
+      <h1 className="overview-hero__title"><span className="overview-hero__kind">音響・演出コンソール</span>{' '}<span className="overview-hero__name">Audiorium</span></h1>
+      <div className="overview-hero__lead">
 
   Audiorium は音響・照明・シェーダーによる視界エフェクトを自由に操作できるコンソールです。
 
   いつもの動画視聴、音楽鑑賞を一段上の体験に引き上げます。
 
+      </div>
+    </div>
   </div>
   <nav className="overview-entries" aria-label="最初に読むページ">
     <Link className="entry-tab" to="/docs/getting-started/requirements"><span className="entry-tab__name">はじめる</span><span className="entry-tab__note">動作環境と導入手順</span></Link>
