@@ -9,11 +9,75 @@ hide_table_of_contents: true
 
 <div className="changelog">
 
-<details id="v0.26" className="changelog-version changelog-version--latest" open>
+<details id="v1.0.0" className="changelog-version changelog-version--latest" open>
+<summary>
+  <span className="changelog-version__head">
+    <span className="changelog-version__name">v1.0.0</span>
+    <span className="changelog-version__meta changelog-version__meta--latest">最新</span>
+    <span className="changelog-version__meta">2026-12-17</span>
+    <VersionLink id="v1.0.0" />
+  </span>
+  <span className="changelog-version__lead">Audiorium の正式リリース版です。β v0.26 以降、照明システムの Auto 演出の改善、テーマの入れ替え、サンプルシーンの更新、Inspector の更新通知の追加、各所の不具合修正を行いました。</span>
+</summary>
+
+<div id="v100-update" className="changelog-callout">
+  <div className="changelog-callout__title">
+    <span className="changelog-badge changelog-badge--notice">重要</span>
+    <span>β 版からの更新手順</span>
+  </div>
+
+  作業前にプロジェクトのバックアップを取り、`Assets/Audiorium` 内に置いた自作ファイルを別のフォルダーへ移してください。
+
+  1. 作業中のシーンを保存し、空のシーンを開きます。
+  2. Project ウィンドウで `Assets/Audiorium` フォルダーを削除します。
+  3. 本体をインポートします。照明システムも使う場合は、本体に続けてインポートしてください。
+  4. 元のシーンを開き、自動更新が完了したらシーンを保存します。
+
+</div>
+
+## 照明システム {#v100-lighting}
+
+- Auto でサビに入ると、ムービングライトのビームが扇状に開き、白い光に舞台側から順に色が戻るようにしました。
+- Auto の A メロで、キックへの反応を速め、床置きのムービングライトもキックに合わせて光るようにしました。
+- Auto で、ボーカルだけが残る短い間をブレイクとして検出するようにしました。
+- 曲の切り替えやシークの直後に、前の曲の反応が残らないようにしました。
+- 照明システムと VRC Light Volumes 連動時の処理を見直し、不要な更新や描画計算を省きました。
+
+## コンソール {#v100-console}
+
+- テーマの「White」を「Navy」に入れ替えました（全 16 種類）。「White」を選んでいた場合は、更新後に既定の「Graphite」になります。
+
+## スピーカー・音響 {#v100-audio}
+
+- Sound Mode の初期プリセット「Cinema」で、Subwoofer の設定を調整しました。
+
+## サンプルシーン {#v100-samples}
+
+- 展示室のコンソール台座、ステージ周り、壁面の駆動部を更新し、床下に支柱を追加しました。
+- 照明システム付きのサンプルシーンで、キックに合わせて床下の縁の光が舞台側から後方へ流れ、縁の光と照明のビームが水面に映り込むようにしました。
+- YamaPlayer 用サンプルシーンの待機画面を更新し、プレイリストを外しました。
+
+## セットアップ・システム {#v100-system}
+
+- 新しいバージョンが公開されたとき、`AudioriumSetup` と照明システムの Inspector の上部に更新履歴へのリンクを表示するようにしました。
+- 同梱の README とライセンス表記を正式版向けに改訂しました。
+
+<div className="changelog-section--fix">
+
+## 不具合修正 {#v100-fixes}
+
+- パーライトを正面から見たとき、光の中に丸い切れ目が見える不具合を修正しました。
+- コンソールの Speaker EQ タブで、選択中のスピーカー名や長いスピーカー名が「L R」表示と重なる不具合を修正しました。
+- Inspector の Sound Mode で、Level スライダーの 0 dB 目盛りがつまみの中心からずれて表示される不具合を修正しました。
+
+</div>
+
+</details>
+
+<details id="v0.26" className="changelog-version">
 <summary>
   <span className="changelog-version__head">
     <span className="changelog-version__name">v0.26</span>
-    <span className="changelog-version__meta changelog-version__meta--latest">最新</span>
     <span className="changelog-version__meta">β</span>
     <span className="changelog-version__meta">2026-12-15</span>
     <VersionLink id="v0.26" />
