@@ -2,6 +2,7 @@
 import { themes as prismThemes } from 'prism-react-renderer';
 import lineBreaks from './src/remark/line-breaks.js';
 import searchIndex from './src/plugins/search-index.js';
+import latestVersion from './src/plugins/latest-version.js';
 import { links } from './src/links.js';
 
 
@@ -33,7 +34,7 @@ const config = {
     },
   ],
 
-  plugins: [searchIndex],
+  plugins: [searchIndex, latestVersion],
   clientModules: [
     './src/clientModules/linkPreview.js',
     './src/clientModules/motion.js',
