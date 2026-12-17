@@ -12,7 +12,7 @@ import heroShowroom from '@site/static/img/overview/hero-showroom.webp';
 
 <div className="overview-hero">
   <div className="overview-hero__frame">
-    <img className="overview-hero__photo" src={heroShowroom} alt="公開ワールドの展示室。スクリーンの手前にコンソール、左右に駆動機構と照明が配置されている" width="1008" height="441" />
+    <img className="overview-hero__photo" src={heroShowroom} alt="公開ワールドの展示室。青い映像を映したスクリーンの手前にコンソールがあり、照明システムのビームが左右から交差している" width="1008" height="441" />
   </div>
   <p className="overview-hero__label">AUDIO / VISUAL CONTROL</p>
   <h1 className="overview-hero__title"><span className="overview-hero__kind">音響・演出コンソール</span>{' '}<span className="overview-hero__name">Audiorium</span></h1>
