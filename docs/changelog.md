@@ -20,21 +20,6 @@ hide_table_of_contents: true
   <span className="changelog-version__lead">Audiorium の正式リリース版です。β v0.26 以降、照明システムの Auto 演出の改善、テーマの入れ替え、サンプルシーンの更新、Inspector の更新通知の追加、各所の不具合修正を行いました。</span>
 </summary>
 
-<div id="v100-update" className="changelog-callout">
-  <div className="changelog-callout__title">
-    <span className="changelog-badge changelog-badge--notice">重要</span>
-    <span>β 版からの更新手順</span>
-  </div>
-
-  作業前にプロジェクトのバックアップを取り、`Assets/Audiorium` 内に置いた自作ファイルを別のフォルダーへ移してください。
-
-  1. 作業中のシーンを保存し、空のシーンを開きます。
-  2. Project ウィンドウで `Assets/Audiorium` フォルダーを削除します。
-  3. 本体をインポートします。照明システムも使う場合は、本体に続けてインポートしてください。
-  4. 元のシーンを開き、自動更新が完了したらシーンを保存します。
-
-</div>
-
 ## 照明システム {#v100-lighting}
 
 - Auto でサビに入ると、ムービングライトのビームが扇状に開き、白い光に舞台側から順に色が戻るようにしました。
