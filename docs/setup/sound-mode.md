@@ -6,9 +6,7 @@ description: AudioriumSetup の Inspector の「Sound Mode」セクション。�
 
 # Sound Mode
 
-コンソールの Sound Mode タブに並ぶ 5 つの音の響き（Cinema・Concert・Lounge・Submerged・Radio）は、初期状態でバランス調整済みです。
-**入場時の初期プリセットを変えたいときや、ワールドに合わせて中身をカスタマイズしたいときだけ編集します。**
-
+コンソールの Sound Mode タブに並ぶ 5 つの音の響き（Cinema・Concert・Lounge・Submerged・Radio）の初期選択と内容を編集します。
 設定は Hierarchy で `AudioriumSetup` を選択し、Inspector の「Sound Mode」セクションから行います。
 
 ## デフォルトプリセット

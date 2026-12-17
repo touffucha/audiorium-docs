@@ -18,7 +18,7 @@ VRChat Creator Companion（VCC）で作成したワールドのプロジェク�
 | 3 | Audiorium の unitypackage（本体） | 必須 |
 | 4 | AudioriumLightingSystem の unitypackage（照明システム） | 購入した場合 |
 
-:::warning 順番を間違えると止まるポイント
+:::warning インポート時の注意
 
 - **VizVid と VRC Light Volumes を両方使う場合**：必ず **VRC Light Volumes を先に**導入してください。VizVid を先に入れるとコンパイルエラーになる場合があります（対処：[トラブルシューティング](../help/troubleshooting.md#vizvid-と-vrc-light-volumes-を入れるとコンパイルエラーになるセーフモード)）。
 - **照明システムは本体の後に導入**：本体より先にインポートすると、本体を入れるまでコンパイルエラーになります。
@@ -32,7 +32,7 @@ VRChat Creator Companion（VCC）で作成したワールドのプロジェク�
 
 :::
 
-## TMP Essentials の導入（表示された場合のみ）
+## TMP Essentials の導入
 
 インポート中に TMP Importer が表示されたら、「Import TMP Essentials」を押してください（未導入だとコンソールの文字が表示されません）。
 

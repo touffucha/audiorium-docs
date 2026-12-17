@@ -6,10 +6,7 @@ description: AudioriumSetup の Inspector の「詳細」セクション。初�
 
 # 詳細
 
-ワールドの運用に合わせて、**① コンソールの初期表示と操作権限**、**② UI 操作音**、**③ 音声バッファ（遅延と安定性）** の 3 系統を設定します。
-いずれも初期設定のまま動作するため、運用に合わせて変えたい項目だけ調整してください。
-
-設定は Hierarchy で `AudioriumSetup` を選択し、Inspector の「詳細」セクションから行います。
+Hierarchy で `AudioriumSetup` を選択し、Inspector の「詳細」セクションでコンソールの初期表示・操作権限・Tips、UI 操作音、音声バッファを設定します。
 
 ## コンソール（初期画面・操作権限・Tips）
 

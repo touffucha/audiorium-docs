@@ -12,14 +12,14 @@ import TabItem from '@theme/TabItem';
 ワールドに置いたスイッチやボタンから、コンソールを使わずに **視界エフェクトの停止・残響の停止・Reverb 切替・プリセット切替** を行えます。
 イベント入口に「視界エフェクトを切る」「自分だけ残響を切る」スイッチを置く用途に向いています。
 
-:::info 設定の全体像（2 ステップ）
+:::info 全体像
 
 1. 下の表から **呼び出したいイベント名** を決める
 2. スイッチ側の送り先に `AudioriumSetup` 内の **`SwitchEvents`** を指定し、イベント名を設定する
 
 :::
 
-## 1. 切り替えられる操作（イベント名一覧）
+## 切り替えられる操作
 
 スイッチ 1 つにつき、次のイベント名を 1 つ指定します（大文字・小文字と先頭の `_` を完全一致で入力）。
 
@@ -41,7 +41,7 @@ import TabItem from '@theme/TabItem';
 - **Reverb Bypass**：押した本人の耳だけ残響を切ります（コンソール上にボタンはなく外部スイッチ専用）。状態は次回入場時も維持され、オフに戻すとその時点の部屋の Reverb が反映されます。
 - **操作権限**：[詳細](advanced.md#操作権限) に従います。権限のない来訪者がワールド全体向けのスイッチを押しても変化しません。
 
-## 2. 設定手順
+## 設定手順
 
 どの方法でも、送り先は Hierarchy の `AudioriumSetup` 内にある `SwitchEvents` です（見当たらない場合は [動画プレイヤー](video-player.md) が接続されているか確認してください）。
 
@@ -76,7 +76,7 @@ import TabItem from '@theme/TabItem';
 <details>
 <summary>持ち運べるスイッチボード（SwitchBoard）にする（任意）</summary>
 
-LuraSwitch2 の SwitchBoard に上のスイッチを載せると、手に持って運べるボードになります（コンソール全操作を持ち運ぶ場合はモデルを [「手持ち」か「置き台」](console.md#選べる項目) にします）。
+LuraSwitch2 の SwitchBoard に上のスイッチを載せると、手に持って運べるボードになります（コンソール全操作を持ち運ぶ場合はモデルを [「手持ち」か「置き台」](console.md#設定項目) にします）。
 
 <div className="paren-list">
 
@@ -153,7 +153,7 @@ public class FxBypassSwitch : UdonSharpBehaviour
 </TabItem>
 </Tabs>
 
-## 動作しない場合のチェックリスト
+## 動作しない場合
 
 Build & Test で VRChat に入って確認し、反応しない場合は次を確認してください。
 

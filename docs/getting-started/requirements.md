@@ -6,8 +6,8 @@ description: Audiorium の動作環境と、構成ごとの必要な外部パッ
 
 # 動作環境と必要なパッケージ
 
-Audiorium を導入する前に、Unity のバージョンと必要な外部パッケージを確認します。
-**迷った場合は、お使いの動画プレイヤー（YamaPlayer か VizVid）に加えて、AudioLink・LTCGI・VRC Light Volumes の 3 つをすべて入れておくと全機能とサンプルシーンがそのまま使えます。**
+Audiorium の動作環境と、構成ごとに必要な外部パッケージの一覧です。
+動画プレイヤー（YamaPlayer か VizVid）に加えて AudioLink・LTCGI・VRC Light Volumes の 3 つを導入すると、全機能とサンプルシーンを利用できます。
 
 ## 動作環境
 
