@@ -46,7 +46,7 @@ const sidebars = {
     },
     'changelog',
     ...(links.booth ? [{ type: 'link', label: 'BOOTH', href: links.booth }] : []),
-    { type: 'link', label: '公開ワールド', href: links.world },
+    { type: 'link', label: '公開ワールドで試す', href: links.world, className: 'sidebar-world-mobile' },
   ],
 };
 

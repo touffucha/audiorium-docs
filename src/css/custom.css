@@ -281,6 +281,11 @@ body {
   .navbar {
     display: none;
   }
+
+  /* デスクトップでは固定領域（.sidebar-world）に公開ワールドへの誘導を常駐させるため、メニュー末尾の項目は隠す */
+  .sidebar-world-mobile {
+    display: none;
+  }
 }
 
 .sidebar-header {
@@ -1316,6 +1321,113 @@ html[data-theme='dark'] .navbar__logo img {
   filter: invert(1);
 }
 
+/* サイドバー下部の公開ワールド誘導：メニューの表示領域を保ちつつ常に目に入るよう、1 行の反転枠で固定する */
+.sidebar-world {
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.sidebar-world__link {
+  --cut: 10px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-on-primary);
+  text-decoration: none;
+  transition: color 0.3s var(--ease-out);
+}
+
+.sidebar-world__link::before,
+.sidebar-world__link::after {
+  content: '';
+  position: absolute;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+
+.sidebar-world__link::before {
+  inset: 0;
+  z-index: -2;
+  background: var(--color-primary);
+}
+
+.sidebar-world__link::after {
+  inset: 1px;
+  z-index: -1;
+  background:
+    linear-gradient(var(--color-surface), var(--color-surface)) left / 0% 100% no-repeat,
+    var(--color-primary);
+  transition: background-size 0.42s var(--ease-out);
+}
+
+.sidebar-world__link:hover {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.sidebar-world__link:hover::after {
+  background-size: 100% 100%, auto;
+}
+
+.sidebar-world__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.sidebar-world__title::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+}
+
+.sidebar-world__icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+/* モバイルドロワー内の公開ワールドリンク：反転枠で際立たせ、ホバー時もコントラストを保つ */
+@media (max-width: 996px) {
+  .theme-doc-sidebar-item-link-level-1.sidebar-world-mobile {
+    margin-top: var(--space-3);
+    padding: 0 var(--space-2);
+  }
+
+  .theme-doc-sidebar-item-link-level-1.sidebar-world-mobile .menu__link {
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 700;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+    transition: color 0.3s var(--ease-out);
+  }
+
+  .theme-doc-sidebar-item-link-level-1.sidebar-world-mobile .menu__link::before {
+    inset: 1px;
+    background: var(--color-surface);
+    clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+  }
+
+  .theme-doc-sidebar-item-link-level-1.sidebar-world-mobile .menu__link:hover {
+    color: var(--color-text);
+  }
+}
+
 .theme-switch {
   display: flex;
   gap: var(--space-1);
@@ -1983,6 +2095,60 @@ html[data-theme='dark'] .theme-doc-sidebar-item-link .menu__link--active {
 
 .markdown .entry-tab:hover .entry-tab__note {
   color: inherit;
+}
+
+/* 公開ワールドへの入口：面を反転させて主導線として際立たせ、ホバー時は左から背景面が満ちて反転する */
+.markdown .entry-tab--primary {
+  padding-right: var(--space-4);
+  color: var(--color-on-primary);
+}
+
+.markdown .entry-tab--primary::before {
+  background: var(--color-primary);
+}
+
+.markdown .entry-tab--primary::after {
+  background:
+    linear-gradient(var(--color-surface), var(--color-surface)) left / 0% 100% no-repeat,
+    var(--color-primary);
+}
+
+.markdown .entry-tab--primary:hover {
+  color: var(--color-text);
+}
+
+.markdown .entry-tab--primary .entry-tab__note {
+  color: var(--color-on-primary);
+  opacity: 0.84;
+  transition: color 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
+}
+
+.markdown .entry-tab--primary:hover .entry-tab__note {
+  color: var(--color-caption);
+  opacity: 1;
+}
+
+.entry-tab__external {
+  margin-left: auto;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-world__link,
+  .sidebar-world__link::after,
+  .theme-doc-sidebar-item-link-level-1.sidebar-world-mobile .menu__link,
+  .markdown .entry-tab--primary,
+  .markdown .entry-tab--primary::after,
+  .markdown .entry-tab--primary .entry-tab__note {
+    transition: none;
+  }
 }
 
 /* コンソールと Inspector：2 列で対比する。狭い画面では縦に積む */
